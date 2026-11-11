@@ -1,0 +1,30 @@
+{
+  "model": "microsoft/wavlm-base-plus",
+  "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+  "license": "CC-BY-SA-3.0 (explicit License link in author model card)",
+  "license_source_url": "https://github.com/microsoft/UniSpeech/blob/8f8cbd22d352fc59dfd5bf19de979b05bb5c7938/LICENSE",
+  "attribution": "Microsoft WavLM, Sanyuan Chen et al.; Hugging Face conversion contributed by cywang and patrickvonplaten. Original encoder unmodified; Hearlo trains a separate linear filler-classification head.",
+  "source_url": "https://huggingface.co/microsoft/wavlm-base-plus/tree/4c66d4806a428f2e922ccfa1a962776e232d487b",
+  "files": {
+    "README.md": {
+      "sha256": "d417fc16b08e2f66f0af6b371e47a5f9f1f596f6c1c593f1214d360c41d7a27e",
+      "bytes": 3904
+    },
+    "LICENSE": {
+      "sha256": "74295d561f60f770a4aa7525b71c0d119ec70422e9f5c601ee3c77e1b7822c91",
+      "bytes": 21153
+    },
+    "config.json": {
+      "sha256": "fea6df1c2700a3954fc07e70588aecc9055eeb28db2ff57151a2db0d19180ed4",
+      "bytes": 2232
+    },
+    "preprocessor_config.json": {
+      "sha256": "99272fe8ccfab114b68b478681ea47ee3a1ce62bb788cb92dd6e4f69fb1f1da2",
+      "bytes": 215
+    },
+    "pytorch_model.bin": {
+      "sha256": "3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51",
+      "bytes": 377617425
+    }
+  }
+}

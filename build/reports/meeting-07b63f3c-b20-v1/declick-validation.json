@@ -1,0 +1,14 @@
+{
+  "original_b20_recording_and_candidate_seconds": 115.86,
+  "native_fixed_arrival_replay_exact": true,
+  "all_88_hard_switch_edge_differences_restored_to_source": true,
+  "additional_affected_frames": 0,
+  "http_candidate_range": true,
+  "isolated_feedback_post_and_rejection_checks": true,
+  "test_feedback_in_production": false,
+  "browser_three_way_position_switch_and_navigation": true,
+  "browser_automatic_playback": false,
+  "human_candidate_listening_completed": false,
+  "product_tests_rerun": false,
+  "reason": "Product code unchanged"
+}

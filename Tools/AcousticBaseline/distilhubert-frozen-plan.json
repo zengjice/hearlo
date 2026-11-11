@@ -1,0 +1,38 @@
+{
+  "hypothesis": "Frozen speech-pretrained features may separate fillers and protected audio better than the current randomly initialized TCN; this is an offline quality reference, not a streaming upper bound.",
+  "model": "ntu-spml/distilhubert",
+  "revision": "fa87d96265d6b7af66e112faff6ff44df419cec9",
+  "weights_sha256": "77ad8f985c97750d8d27d6950c917800d80732a141370bf316058bded71a6cbe",
+  "dataset_sha256": "4e3307baaec16a7ef381455af9039bcaca287ddc708edb38bf6a8febe5d4db5b",
+  "feature_window": "4s central region with up to 1s on each side; full bidirectional attention and convolution group normalization over the input window; author processor do_normalize=false; 20ms stride, 25ms convolution receptive field",
+  "encoder": "frozen final-layer features; eval mode; float32; local MPS, CPU parity check",
+  "head": "normalized linear 768->5; original five labels retained; absent er/erm remains unvalidated",
+  "label_mapping": "20ms training frame valid only when both original 10ms labels agree; odd tail excluded from training; evaluation repeats each 20ms probability over original 10ms grid",
+  "training": {
+    "seed": 24,
+    "epochs": 12,
+    "steps_per_epoch": 100,
+    "batch_frames": 4096,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "class_weights": "min(4,sqrt(max_count/count))",
+    "normalization": "training frames only"
+  },
+  "selection": "Save all epoch heads; evaluate the three lowest weighted development CE heads; choose maximum development clean events at <=1 normal overlap run/hour, tie-break lower development CE then higher threshold. The proxy constraint is not human semantic damage. Pilot never selects checkpoint or threshold.",
+  "thresholds": [
+    0.5,
+    0.7,
+    0.8,
+    0.9,
+    0.95,
+    0.98,
+    0.99,
+    0.995
+  ],
+  "renderer": "Existing 3 consecutive 10ms frames, -18dB, 5ms attack/10ms release, 100ms buffer; counterfactual immediate frame availability ONLY for offline quality reference, never measured timing. Also report actual required source context.",
+  "decision": "Improvement at comparable normal attenuation supports adaptation/fine-tuning; a failed linear probe does not reject pretrained fine-tuning. No result enables live filtering.",
+  "human_review": "deferred",
+  "chinese_quality_verified": false,
+  "mvp_acceptance_verified": false
+}

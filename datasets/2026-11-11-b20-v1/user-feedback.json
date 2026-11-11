@@ -1,0 +1,10 @@
+{
+  "schema": "hearlo-user-meeting-feedback-v1",
+  "source_zip_sha256": "a040df5d13c57372c4926bd96f1c60dc2bb37215b73e06cc1bcd22ca9500906e",
+  "recorded_at": "2026-11-11T06:38:19.059837+00:00",
+  "source": "user message in current conversation",
+  "verbatim": "有两个问题：\n1. 有些填充音的处理静音后还带有破音\n2. 大概可能还有50%没有识别出来或者识别的位置不够准\n这份样本是很好的样本，因为出现额音的地方非常多。",
+  "interpretation": "Subjective whole-recording feedback. Estimated 50% combines missed and poorly located events; not measured recall. No interval annotations.",
+  "training_gate": false,
+  "quality_accepted": false
+}

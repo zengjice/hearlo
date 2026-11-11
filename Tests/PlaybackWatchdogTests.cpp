@@ -1,0 +1,66 @@
+#include "PlaybackWatchdog.hpp"
+#include <cstdlib>
+#include <iostream>
+
+namespace {
+using hearlo::PlaybackWatchdog;
+using hearlo::WorkerEvent;
+using hearlo::WorkerEventKind;
+void require(bool value, const char* message) {
+    if (!value) { std::cerr << "FAIL: " << message << '\n'; std::exit(1); }
+}
+template <typename F> void rejects(F action, const char* message) {
+    bool failed = false;
+    try { action(); } catch (const std::runtime_error&) { failed = true; }
+    require(failed, message);
+}
+PlaybackWatchdog running() {
+    PlaybackWatchdog watch(0, 1);
+    watch.observe({WorkerEventKind::prepared}, .1);
+    watch.observe({WorkerEventKind::started}, .2);
+    watch.observe({WorkerEventKind::progress, 1, 512}, .3);
+    return watch;
+}
+}
+
+int main() {
+    PlaybackWatchdog startup(0);
+    require(!startup.expired(4.99) && startup.expired(5), "Startup has a finite five-second deadline");
+    auto watch = running();
+    require(watch.progressed() && watch.frames() == 512, "Callbacks establish actual playback progress");
+    for (auto kind : {WorkerEventKind::started, WorkerEventKind::membership, WorkerEventKind::processing,
+                      WorkerEventKind::controlStage})
+        watch.observe({kind}, .7);
+    watch.observe({WorkerEventKind::progress, 1, 512}, .79);
+    require(watch.expired(.8), "Duplicate callbacks and control chatter cannot renew playback");
+    rejects([&] { watch.observe({WorkerEventKind::progress, 1, 1024}, .81); }, "Late progress cannot revive an expired worker");
+    watch = running();
+    watch.observe({WorkerEventKind::progress, 1, 1024}, .7);
+    require(!watch.expired(1.19) && watch.expired(1.2), "Only advancing frames extend the deadline");
+    rejects([&] { watch.observe({WorkerEventKind::progress, 1, 512}, .8); }, "Backwards callback time is rejected");
+    rejects([&] { watch.observe({WorkerEventKind::processing, 2}, .8); }, "Stale control epochs are rejected");
+    rejects([&] { watch.observe({WorkerEventKind::controlStage, 2}, .8); }, "Stale stage epochs are rejected");
+    startup.observe({WorkerEventKind::controlStage}, 4.9);
+    require(startup.expired(5), "Initial discovery is valid but cannot extend startup");
+    PlaybackWatchdog activating(0);
+    activating.observe({WorkerEventKind::prepared}, .1);
+    activating.observe({WorkerEventKind::controlStage}, .59);
+    require(activating.expired(.6), "Stage notifications cannot extend activation");
+    watch = running();
+    watch.observe({WorkerEventKind::finished}, .4);
+    rejects([&] { watch.observe({WorkerEventKind::membership}, .41); }, "Membership cannot change a finished route");
+    rejects([&] { watch.observe({WorkerEventKind::controlStage}, .41); }, "Stages cannot change a finished route");
+    watch.observe({WorkerEventKind::rebuilt, 2, 0, 1, false, true}, .45);
+    watch.observe({WorkerEventKind::prepared, 2}, .6);
+    watch.observe({WorkerEventKind::started, 2}, .7);
+    require(watch.expired(.8), "Rebuild startup inherits the last real callback deadline");
+    watch = running();
+    watch.observe({WorkerEventKind::finished}, .4);
+    rejects([&] { watch.observe({WorkerEventKind::rebuilt, 2, 0, 1, false, false}, .45); }, "Old route must be released before rebuilding");
+    watch.observe({WorkerEventKind::rebuilt, 2, 0, 1, false, true}, .45);
+    watch.observe({WorkerEventKind::started, 2}, .5);
+    watch.observe({WorkerEventKind::progress, 2, 512}, .55);
+    watch.observe({WorkerEventKind::finished, 2}, .6);
+    rejects([&] { watch.observe({WorkerEventKind::rebuilt, 3, 0, 2, false, true}, .65); }, "Rebuild count remains bounded");
+    std::cout << "PASS: native startup/playback deadlines, control chatter, stream isolation and bounded rebuilds\n";
+}

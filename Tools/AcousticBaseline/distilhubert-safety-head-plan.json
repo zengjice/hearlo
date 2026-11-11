@@ -1,0 +1,48 @@
+{
+  "hypothesis": "A separately trained filler main class and training-only hard-normal penalties may improve protection beyond subtype competition; compare three fixed heads on identical finetuned encoder features.",
+  "dataset_sha256": "4e3307baaec16a7ef381455af9039bcaca287ddc708edb38bf6a8febe5d4db5b",
+  "encoder_checkpoint_sha256": "270228cbe9a4b82a81803c4c80158ff1c8e2cd8603ed599a8fab5b0d47ff5eec",
+  "mining_head_checkpoint": "build/models/distilhubert-finetuned-v1/epoch-16.pt",
+  "mining_head_checkpoint_sha256": "270228cbe9a4b82a81803c4c80158ff1c8e2cd8603ed599a8fab5b0d47ff5eec",
+  "arms": [
+    "five_class_uniform",
+    "three_class_uniform",
+    "three_class_hard_normal"
+  ],
+  "training": {
+    "seed": 24,
+    "epochs": 100,
+    "steps_per_epoch": 100,
+    "batch_frames": 4096,
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "optimizer": "AdamW"
+  },
+  "normalization": "Shared train-only mean/std from finetuned features",
+  "class_weights": "Original five-class capped inverse-sqrt weights; keep every filler frame weight at 4 even after merging, to avoid changing its cost with class count",
+  "label_mapping": "Merge original valid paired labels >=2 into filler; retain normal, uncertain, -100 exclusions, all original events and protection masks. No inference-time probability summing.",
+  "hard_normal": {
+    "split": "train",
+    "min_probability": 0.5,
+    "min_run_frames_20ms": 3,
+    "exclude_target_margin_ms": 200,
+    "loss_multiplier": 4,
+    "requirements": "Both 10ms source labels normal and normal_mask true; both uncertain_mask false; outside all original target intervals plus margin. Teacher argmax filler. Uses no development or pilot mining."
+  },
+  "sampling": "Same uniform training-frame indices in all arms; apply extra hard-normal loss weight only in third arm; no oversampling",
+  "thresholds": [
+    0.5,
+    0.7,
+    0.8,
+    0.9,
+    0.95,
+    0.98,
+    0.99,
+    0.995
+  ],
+  "selection": "Within each arm select three smallest ordinary weighted development CE checkpoints; select max clean events subject to <=1 normal-overlap run/hour, tie smaller same-arm CE then higher threshold. If none, diagnose minimum-CE checkpoint. Do not compare CE across different class counts. All pilot evaluations occur after all development selections.",
+  "scope": "Frozen noncausal encoder; offline oracle-availability gain quality only. Single seed; weak labels; no human semantic claim. Existing five-class model retained as an auxiliary subtype reference, no product integration.",
+  "decision": "Continue only if coverage improves at comparable protection; if penalties merely trade away targets, investigate data/domain transfer instead of enabling a threshold.",
+  "human_review": "deferred",
+  "mvp_acceptance_verified": false
+}

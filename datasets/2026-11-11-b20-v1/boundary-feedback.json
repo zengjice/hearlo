@@ -1,0 +1,10 @@
+{
+  "schema": "hearlo-user-boundary-feedback-v1",
+  "recorded_at": "2026-11-11T06:48:54.354229+00:00",
+  "source": "user message in current conversation",
+  "verbatim": "破音的问题好一些了。第二类问题很多时候就是边界上起点或者终点少了或者多了一点点；标注时往往可以通过波形变化程度看边界，建议用代码逻辑处理。",
+  "declick_subjective_improvement": true,
+  "complete_resolution_confirmed": false,
+  "precise_boundary_labels": false,
+  "training_gate": false
+}

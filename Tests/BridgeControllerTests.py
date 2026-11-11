@@ -1,0 +1,222 @@
+"""Exercise the native supervisor with owned subprocesses; no audio devices open."""
+import json
+import os
+from pathlib import Path
+import plistlib
+import select
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+import uuid
+
+
+def fake_worker():
+    args = sys.argv[1:]
+    assert args[0] == "tap"
+    options = dict(zip(args[1::2], args[2::2]))
+    assert options["--seconds"] == "0"
+    assert options["--control-stdin"] == "1"
+    assert options["--processing-enabled"] == "0"
+    model = options.get("--detector-model", "light")
+    strength = options["--processing-strength"]
+    assert strength == "strong"
+    assert int(options["--owner-pid"]) == os.getppid()
+    scenario = os.environ["HEARLO_TEST_WORKER_SCENARIO"]
+    epoch = 1
+
+    def emit(event, **fields):
+        print(json.dumps(dict(event=event, stream_epoch=epoch, **fields)), flush=True)
+
+    def finish(*_):
+        emit("finished")
+        sys.exit(0)
+
+    signal.signal(signal.SIGTERM, finish)
+    if scenario == "startup_stall":
+        time.sleep(10)
+        return
+    if scenario == "malformed":
+        print("not JSON", flush=True)
+    elif scenario == "overlong":
+        print("x" * 70000, flush=True)
+    elif scenario == "wrong_epoch":
+        print('{"event":"started","stream_epoch":9}', flush=True)
+    elif scenario == "stage_early":
+        for _ in range(150):
+            emit("control_stage", stage="app_discovery")
+            time.sleep(.05)
+    else:
+        if scenario == "stage_normal":
+            emit("control_stage", stage="app_discovery")
+            emit("control_stage", stage="tap_update")
+            emit("control_stage", stage="idle")
+        emit("route_prepared")
+        emit("started")
+        if scenario == "stage_invalid":
+            emit("control_stage", stage="PRIVATE_PATH_SENTINEL")
+        elif scenario == "stage_epoch":
+            print('{"event":"control_stage","stream_epoch":9,"stage":"app_discovery"}', flush=True)
+        elif scenario == "stage_after_finish":
+            emit("finished")
+            emit("control_stage", stage="app_discovery")
+        elif scenario == "stage_restart":
+            marker = Path(os.environ["HEARLO_TEST_STAGE_MARKER"])
+            if not marker.exists():
+                marker.write_text("first worker")
+                emit("control_stage", stage="app_discovery")
+        frames = requests = accepted = 0
+        revision = 1
+        enabled = False
+        sample_id = None
+        while True:
+            if select.select([sys.stdin], [], [], .05)[0]:
+                command = sys.stdin.readline().strip()
+                if command in ("sample", "finish", "mark"):
+                    if command == "sample":
+                        if sample_id:
+                            emit("effect_sample", sample={"state": "ready", "session_id": sample_id,
+                                "frames": 4800, "retained_segments": 1, "marker_count": int(command == "mark"), "error": None})
+                            time.sleep(.15)
+                        sample_id = str(uuid.uuid4())
+                        emit("effect_sample", sample={"state": "preparing", "session_id": sample_id,
+                            "frames": 0, "retained_segments": 0, "error": None})
+                        time.sleep(.05)
+                    emit("effect_sample", sample={"state": "capturing" if command == "sample" else "ending" if command == "mark" else "ready",
+                        "session_id": sample_id, "frames": 0 if command == "sample" else 4800,
+                        "retained_segments": 1, "marker_count": int(command == "mark"), "error": None})
+                    continue
+                if command != "ping":
+                    assert command in ("pause", "resume", "gentle", "strong", "mute", "qwen", "light"), command
+                    if command in ("qwen", "light"):
+                        model = "qwen-metal" if command == "qwen" else "light"
+                    else:
+                        enabled = command != "pause"
+                    if command in ("gentle", "strong", "mute"):
+                        strength = command
+                    revision += 1
+                    emit("processing_requested")
+                    if scenario == "controller_lease":
+                        with Path(os.environ["HEARLO_TEST_CONTROL_LOG"]).open("a") as log:
+                            log.write(command + "\n")
+            if scenario == "stage_chatter" and frames >= 9600:
+                emit("control_stage", stage="app_discovery")
+                continue
+            if scenario == "stage_normal":
+                emit("control_stage", stage="app_discovery")
+                emit("control_stage", stage="tap_update")
+                emit("control_stage", stage="idle")
+            if scenario == "stage_rebuild" and epoch == 1 and frames >= 9600:
+                emit("control_stage", stage="app_discovery")
+                emit("finished")
+                print(json.dumps(dict(event="route_rebuild", previous_stream_epoch=1,
+                    next_stream_epoch=2, old_route_released=True)), flush=True)
+                epoch = 2
+                frames = 0
+                emit("route_prepared")
+                emit("started")
+            if scenario != "static_callbacks":
+                frames += 4800
+            if enabled:
+                requests += 1
+                accepted += 1
+            emit("progress", frames=frames, layout_errors=0,
+                 nonzero_input_frames=frames, nonzero_output_frames=frames,
+                 analysis={"detector": {"state": "ready" if enabled else "disabled", "requests": requests,
+                                         "applied_model": model, "applied_control_revision": revision, "applied_strength": strength}},
+                 playback={"detection": {"accepted": accepted}})
+    time.sleep(10)
+
+
+def main():
+    probe = str(Path(sys.argv[1]).resolve())
+    results = []
+    with tempfile.TemporaryDirectory(prefix="hearlo-bridge-test-") as directory:
+        root = Path(directory)
+        app = root / "Fixture.app"
+        (app / "Contents/MacOS").mkdir(parents=True)
+        (app / "Contents/Info.plist").write_bytes(plistlib.dumps({
+            "CFBundleIdentifier": "com.gravtice.hearlo.tests.fixture", "CFBundleExecutable": "fixture",
+            "CFBundlePackageType": "APPL"}))
+        (app / "Contents/MacOS/fixture").write_text("#!/bin/sh\nexit 0\n")
+        (app / "Contents/MacOS/fixture").chmod(0o700)
+        worker = root / "worker"
+        worker.write_text("#!" + sys.executable + "\n" + Path(__file__).read_text())
+        worker.chmod(0o700)
+        scenarios = sys.argv[2:] if len(sys.argv) > 2 else ["normal", "strength", "sampling", "hang_worker", "malformed", "overlong", "wrong_epoch", "static_callbacks", "startup_stall",
+                         "stage_normal", "stage_chatter", "stage_invalid", "stage_early", "stage_epoch", "stage_rebuild", "stage_restart", "stage_after_finish", "launch_failure"]
+        for scenario in scenarios:
+            mode = ("hang_worker" if scenario == "stage_restart" else
+                    "normal" if scenario in ("stage_normal", "stage_rebuild") else
+                    scenario if scenario in ("normal", "strength", "sampling", "model_switch", "hang_worker", "controller_lease", "controller_lease_failure", "launch_failure") else "expect_failure")
+            started = time.monotonic()
+            worker_path = root / "missing-worker" if scenario == "launch_failure" else worker
+            completed = subprocess.run([probe, str(worker_path), str(app), mode, str(root / "controls.log")], capture_output=True,
+                text=True, timeout=25 if scenario == "controller_lease" else 15, env=dict(os.environ, HEARLO_TEST_WORKER_SCENARIO=scenario,
+                    HEARLO_TEST_CONTROL_LOG=str(root / "controls.log"),
+                    HEARLO_TEST_STAGE_MARKER=str(root / "stage-marker")))
+            report = json.loads(completed.stdout)
+            assert completed.returncode == 0 and report["status"] == "passed", (scenario, report, completed.stderr)
+            expected_error = {"malformed": "Malformed audio worker event",
+                "overlong": "Audio worker event exceeded its size limit",
+                "wrong_epoch": "Audio worker reported an unexpected stream epoch",
+                "static_callbacks": "Audio callback progress deadline expired",
+                "startup_stall": "Audio callback progress deadline expired",
+                "hang_worker": "Audio callback progress deadline expired",
+                "stage_chatter": "Audio callback progress deadline expired",
+                "stage_invalid": "Invalid audio control stage",
+                "stage_early": "Audio callback progress deadline expired",
+                "stage_after_finish": "Control stage changed after stopping",
+                "stage_epoch": "Audio worker reported an unexpected stream epoch",
+                "stage_restart": "Audio callback progress deadline expired"}.get(scenario)
+            if expected_error:
+                assert report["failure"]["error"] == expected_error, (scenario, report["failure"])
+            if scenario in ("static_callbacks", "hang_worker", "stage_chatter", "startup_stall", "stage_early", "stage_restart"):
+                captured = report["failure"]["failure_progress"]
+                if scenario in ("startup_stall", "stage_early"):
+                    assert captured["snapshot_age_us"] is None and captured["snapshot_event"] == "none", captured
+                    assert captured["watchdog_phase"] == "preparing" and not captured["progressed"], captured
+                else:
+                    assert captured["snapshot_event"] == "progress" and captured["watchdog_phase"] == "running", captured
+                    if scenario == "static_callbacks":
+                        assert 0 <= captured["snapshot_age_us"] < 200000 and captured["frames"] == 0, captured
+                    else:
+                        assert captured["snapshot_age_us"] >= 450000 and captured["progressed"], captured
+                if "after_stop" in report:
+                    assert report["after_stop"]["failure_progress"] == captured, report
+                if "restarted" in report:
+                    assert report["restarted"]["failure_progress"] is None, report
+            if scenario == "stage_chatter":
+                failure = report["failure"]
+                assert failure["control_stage"] == dict(stage="app_discovery", stream_epoch=1), failure
+                assert failure["probe"]["event"] == "progress" and failure["probe"]["frames"] == 9600, failure
+                assert 450000 <= failure["probe_age_us"] < 1000000, failure
+            elif scenario == "stage_normal":
+                assert report["initial"]["control_stage"] == dict(stage="idle", stream_epoch=1), report
+            elif scenario == "stage_rebuild":
+                assert report["initial"]["control_stage"] is None and report["initial"]["probe"]["stream_epoch"] == 2, report
+            elif scenario == "stage_restart":
+                assert report["failure"]["control_stage"] == dict(stage="app_discovery", stream_epoch=1), report
+                assert report["restarted"]["control_stage"] is None, report
+            elif scenario == "stage_early":
+                assert report["failure"]["control_stage"] == dict(stage="app_discovery", stream_epoch=1), report
+            pids = {entry["state"]["worker_pid"] for entry in report["trace"]} - {0}
+            for pid in pids:
+                try:
+                    os.kill(pid, 0)
+                except ProcessLookupError:
+                    pass
+                else:
+                    raise AssertionError(f"Owned worker {pid} survived {scenario}")
+            results.append(dict(scenario=scenario, seconds=round(time.monotonic() - started, 3),
+                                worker_pids=sorted(pids), status="passed",
+                                failure=report.get("failure", {}).get("error")))
+    print(json.dumps(dict(status="passed", synthetic=True, scenarios=results), indent=2))
+
+
+if __name__ == "__main__":
+    if os.environ.get("HEARLO_TEST_WORKER_SCENARIO"):
+        fake_worker()
+    else:
+        main()

@@ -1,0 +1,48 @@
+{
+  "hypothesis": "A broader pretrained English speech representation may improve filler/normal separation. Compare WavLM Base+ final-layer frozen features with the 100-epoch DistilHuBERT frozen probe on identical AMI splits, labels, head, training draws and renderer. Model depth, objective and pretraining corpus all differ; this is not a single-factor domain experiment.",
+  "model": "microsoft/wavlm-base-plus",
+  "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+  "weights_sha256": "3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51",
+  "dataset_sha256": "4e3307baaec16a7ef381455af9039bcaca287ddc708edb38bf6a8febe5d4db5b",
+  "feature_window": "4s central region with up to 1s on each side; full bidirectional attention and convolution group normalization over the input window; author processor do_normalize=false; 20ms stride, 25ms convolution receptive field",
+  "encoder": "frozen final-layer features; eval mode; float32; local MPS, CPU parity check",
+  "head": "normalized linear 768->5; original five labels retained; absent er/erm remains unvalidated",
+  "label_mapping": "20ms training frame valid only when both original 10ms labels agree; odd tail excluded from training; evaluation repeats each 20ms probability over original 10ms grid",
+  "training": {
+    "seed": 24,
+    "epochs": 100,
+    "steps_per_epoch": 100,
+    "batch_frames": 4096,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "class_weights": "min(4,sqrt(max_count/count))",
+    "normalization": "training frames only"
+  },
+  "selection": "Save all epoch heads; evaluate the three lowest weighted development CE heads; choose maximum development clean events at <=1 normal overlap run/hour, tie-break lower development CE then higher threshold. The proxy constraint is not human semantic damage. Pilot never selects checkpoint or threshold.",
+  "thresholds": [
+    0.5,
+    0.7,
+    0.8,
+    0.9,
+    0.95,
+    0.98,
+    0.99,
+    0.995
+  ],
+  "renderer": "Existing 3 consecutive 10ms frames, -18dB, 5ms attack/10ms release, 100ms buffer; counterfactual immediate frame availability ONLY for offline quality reference, never measured timing. Also report actual required source context.",
+  "decision": "If a development protection-constrained point has useful event coverage, evaluate bounded-future adaptation. If no such point exists, use the minimum development CE checkpoint only for predeclared pilot diagnosis, and assess whether partial fine-tuning/data coverage is justified by development quality; do not use pilot scores to select parameters. No real-time model is enabled.",
+  "human_review": "deferred",
+  "chinese_quality_verified": false,
+  "mvp_acceptance_verified": false,
+  "convergence_diagnostic": "Report best development CE epoch and the last 20 epochs; fixed update count alone does not prove convergence.",
+  "weights_file": "pytorch_model.bin",
+  "pilot_diagnostic_if_no_safe_point": true,
+  "limitations": [
+    "English only; absent er/erm positive training labels remain unvalidated.",
+    "Existing development and pilot sessions have been inspected previously and are not final blind sets.",
+    "AMI word boundaries are unreviewed weak labels. No human semantic error-rate claim.",
+    "Counterfactual immediate availability is used for offline comparison; actual source lookahead must be reported.",
+    "CC-BY-SA-3.0 according to the fixed author model card license link; retain attribution and license; no product distribution or teacher distillation in this experiment."
+  ]
+}

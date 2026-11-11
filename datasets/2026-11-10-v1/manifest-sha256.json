@@ -1,0 +1,11 @@
+{
+  "catalog.json": "66c9227336ab0c79c0267d753627fe226303fa2fc71670cc81e1f82dbac81b76",
+  "asset-index.json": "a4e874cbe65d9deb1b9355d28a914e3f605403cb31824d81dde128bc542cb0c0",
+  "evidence-index.json": "153eb634fb915111c4d761c0dd1ca1e2685fbb26cdd25d91fe5bf63b9ecd83a1",
+  "external-resources.json": "1a892dd8cd3c116cc85dabea222bb023d4f0afb215bd95e7eef457c4576e414d",
+  "manifests/chinese-reviewed.json": "c74219927dd97c8e79339b1960e02f94d2d6aec4bae819c18c4698019fef63e9",
+  "manifests/historical-datasets.json": "42cb2e00820b0acbc11e7e4bb4f853bb2c9598be4f387fa4373a4e7630e789d0",
+  "manifests/meeting-ec32e540.json": "d93bfb835d8f20b6d6ef365ca83d357c411cf1befc16fa855cac2f9df1616bd6",
+  "manifests/qwen-exposed-dev.json": "84de48d56b38027668087888d468827b5893447b5038dcf1e685e24c22f0c6df",
+  "manifests/qwen-legacy-train.json": "6951a7fa19f17086cd8f0aa9ce0e9296ce208d670f0e60e10b44f01cc4260538"
+}

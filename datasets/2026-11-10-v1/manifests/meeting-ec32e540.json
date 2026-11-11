@@ -1,0 +1,1177 @@
+{
+  "schema": "hearlo-data-view-v1",
+  "source_id": "EC32E540",
+  "role": "adaptation_train_only",
+  "audio": "audio/a0f4dda1eb7cfcb6479ff8f1869bf8ce8224fccd4662818489c62f5dcfe3871b.wav",
+  "sample_rate": 48000,
+  "channels": 2,
+  "samples": 4670400,
+  "source_supervision": [
+    {
+      "start": 0,
+      "end": 5664,
+      "label": "unknown"
+    },
+    {
+      "start": 5664,
+      "end": 249504,
+      "label": "keep"
+    },
+    {
+      "start": 249504,
+      "end": 251424,
+      "label": "unknown"
+    },
+    {
+      "start": 251424,
+      "end": 269664,
+      "label": "weaken"
+    },
+    {
+      "start": 269664,
+      "end": 271584,
+      "label": "unknown"
+    },
+    {
+      "start": 271584,
+      "end": 584544,
+      "label": "keep"
+    },
+    {
+      "start": 584544,
+      "end": 586464,
+      "label": "unknown"
+    },
+    {
+      "start": 586464,
+      "end": 595104,
+      "label": "weaken"
+    },
+    {
+      "start": 595104,
+      "end": 597024,
+      "label": "unknown"
+    },
+    {
+      "start": 597024,
+      "end": 692064,
+      "label": "keep"
+    },
+    {
+      "start": 692064,
+      "end": 696864,
+      "label": "unknown"
+    },
+    {
+      "start": 696864,
+      "end": 744864,
+      "label": "keep"
+    },
+    {
+      "start": 744864,
+      "end": 748704,
+      "label": "unknown"
+    },
+    {
+      "start": 748704,
+      "end": 901344,
+      "label": "keep"
+    },
+    {
+      "start": 901344,
+      "end": 903264,
+      "label": "unknown"
+    },
+    {
+      "start": 903264,
+      "end": 955104,
+      "label": "weaken"
+    },
+    {
+      "start": 955104,
+      "end": 957024,
+      "label": "unknown"
+    },
+    {
+      "start": 957024,
+      "end": 1087584,
+      "label": "keep"
+    },
+    {
+      "start": 1087584,
+      "end": 1091424,
+      "label": "unknown"
+    },
+    {
+      "start": 1091424,
+      "end": 1095264,
+      "label": "keep"
+    },
+    {
+      "start": 1095264,
+      "end": 1097184,
+      "label": "unknown"
+    },
+    {
+      "start": 1097184,
+      "end": 1118304,
+      "label": "weaken"
+    },
+    {
+      "start": 1118304,
+      "end": 1120224,
+      "label": "unknown"
+    },
+    {
+      "start": 1120224,
+      "end": 1405344,
+      "label": "keep"
+    },
+    {
+      "start": 1405344,
+      "end": 1416864,
+      "label": "unknown"
+    },
+    {
+      "start": 1416864,
+      "end": 1559904,
+      "label": "keep"
+    },
+    {
+      "start": 1559904,
+      "end": 1561824,
+      "label": "unknown"
+    },
+    {
+      "start": 1561824,
+      "end": 1591584,
+      "label": "weaken"
+    },
+    {
+      "start": 1591584,
+      "end": 1593504,
+      "label": "unknown"
+    },
+    {
+      "start": 1593504,
+      "end": 1734624,
+      "label": "keep"
+    },
+    {
+      "start": 1734624,
+      "end": 1742304,
+      "label": "unknown"
+    },
+    {
+      "start": 1742304,
+      "end": 1774944,
+      "label": "keep"
+    },
+    {
+      "start": 1774944,
+      "end": 1776864,
+      "label": "unknown"
+    },
+    {
+      "start": 1776864,
+      "end": 1793184,
+      "label": "weaken"
+    },
+    {
+      "start": 1793184,
+      "end": 1795104,
+      "label": "unknown"
+    },
+    {
+      "start": 1795104,
+      "end": 2229024,
+      "label": "keep"
+    },
+    {
+      "start": 2229024,
+      "end": 2230944,
+      "label": "unknown"
+    },
+    {
+      "start": 2230944,
+      "end": 2258784,
+      "label": "weaken"
+    },
+    {
+      "start": 2258784,
+      "end": 2260704,
+      "label": "unknown"
+    },
+    {
+      "start": 2260704,
+      "end": 2301984,
+      "label": "keep"
+    },
+    {
+      "start": 2301984,
+      "end": 2303904,
+      "label": "unknown"
+    },
+    {
+      "start": 2303904,
+      "end": 2307744,
+      "label": "keep"
+    },
+    {
+      "start": 2307744,
+      "end": 2309664,
+      "label": "unknown"
+    },
+    {
+      "start": 2309664,
+      "end": 2337504,
+      "label": "keep"
+    },
+    {
+      "start": 2337504,
+      "end": 2343264,
+      "label": "unknown"
+    },
+    {
+      "start": 2343264,
+      "end": 2392224,
+      "label": "keep"
+    },
+    {
+      "start": 2392224,
+      "end": 2396064,
+      "label": "unknown"
+    },
+    {
+      "start": 2396064,
+      "end": 2401824,
+      "label": "keep"
+    },
+    {
+      "start": 2401824,
+      "end": 2403744,
+      "label": "unknown"
+    },
+    {
+      "start": 2403744,
+      "end": 2413344,
+      "label": "weaken"
+    },
+    {
+      "start": 2413344,
+      "end": 2415264,
+      "label": "unknown"
+    },
+    {
+      "start": 2415264,
+      "end": 2584224,
+      "label": "keep"
+    },
+    {
+      "start": 2584224,
+      "end": 2586144,
+      "label": "unknown"
+    },
+    {
+      "start": 2586144,
+      "end": 2599584,
+      "label": "keep"
+    },
+    {
+      "start": 2599584,
+      "end": 2601504,
+      "label": "unknown"
+    },
+    {
+      "start": 2601504,
+      "end": 2650464,
+      "label": "keep"
+    },
+    {
+      "start": 2650464,
+      "end": 2652384,
+      "label": "unknown"
+    },
+    {
+      "start": 2652384,
+      "end": 2661984,
+      "label": "weaken"
+    },
+    {
+      "start": 2661984,
+      "end": 2663904,
+      "label": "unknown"
+    },
+    {
+      "start": 2663904,
+      "end": 2792640,
+      "label": "keep"
+    },
+    {
+      "start": 2792640,
+      "end": 2794560,
+      "label": "unknown"
+    },
+    {
+      "start": 2794560,
+      "end": 2811840,
+      "label": "keep"
+    },
+    {
+      "start": 2811840,
+      "end": 2813760,
+      "label": "unknown"
+    },
+    {
+      "start": 2813760,
+      "end": 2844384,
+      "label": "keep"
+    },
+    {
+      "start": 2844384,
+      "end": 2846304,
+      "label": "unknown"
+    },
+    {
+      "start": 2846304,
+      "end": 2883744,
+      "label": "weaken"
+    },
+    {
+      "start": 2883744,
+      "end": 2885664,
+      "label": "unknown"
+    },
+    {
+      "start": 2885664,
+      "end": 2898144,
+      "label": "keep"
+    },
+    {
+      "start": 2898144,
+      "end": 2912544,
+      "label": "unknown"
+    },
+    {
+      "start": 2912544,
+      "end": 3096864,
+      "label": "keep"
+    },
+    {
+      "start": 3096864,
+      "end": 3112224,
+      "label": "unknown"
+    },
+    {
+      "start": 3112224,
+      "end": 3141024,
+      "label": "keep"
+    },
+    {
+      "start": 3141024,
+      "end": 3142944,
+      "label": "unknown"
+    },
+    {
+      "start": 3142944,
+      "end": 3158304,
+      "label": "weaken"
+    },
+    {
+      "start": 3158304,
+      "end": 3160224,
+      "label": "unknown"
+    },
+    {
+      "start": 3160224,
+      "end": 3213984,
+      "label": "keep"
+    },
+    {
+      "start": 3213984,
+      "end": 3219744,
+      "label": "unknown"
+    },
+    {
+      "start": 3219744,
+      "end": 3269664,
+      "label": "keep"
+    },
+    {
+      "start": 3269664,
+      "end": 3271584,
+      "label": "unknown"
+    },
+    {
+      "start": 3271584,
+      "end": 3286944,
+      "label": "keep"
+    },
+    {
+      "start": 3286944,
+      "end": 3288864,
+      "label": "unknown"
+    },
+    {
+      "start": 3288864,
+      "end": 3292704,
+      "label": "keep"
+    },
+    {
+      "start": 3292704,
+      "end": 3299424,
+      "label": "unknown"
+    },
+    {
+      "start": 3299424,
+      "end": 3497184,
+      "label": "keep"
+    },
+    {
+      "start": 3497184,
+      "end": 3499104,
+      "label": "unknown"
+    },
+    {
+      "start": 3499104,
+      "end": 3506784,
+      "label": "weaken"
+    },
+    {
+      "start": 3506784,
+      "end": 3508704,
+      "label": "unknown"
+    },
+    {
+      "start": 3508704,
+      "end": 3557664,
+      "label": "keep"
+    },
+    {
+      "start": 3557664,
+      "end": 3559584,
+      "label": "unknown"
+    },
+    {
+      "start": 3559584,
+      "end": 3567264,
+      "label": "weaken"
+    },
+    {
+      "start": 3567264,
+      "end": 3569184,
+      "label": "unknown"
+    },
+    {
+      "start": 3569184,
+      "end": 3813024,
+      "label": "keep"
+    },
+    {
+      "start": 3813024,
+      "end": 3814944,
+      "label": "unknown"
+    },
+    {
+      "start": 3814944,
+      "end": 3829344,
+      "label": "weaken"
+    },
+    {
+      "start": 3829344,
+      "end": 3831264,
+      "label": "unknown"
+    },
+    {
+      "start": 3831264,
+      "end": 3932064,
+      "label": "keep"
+    },
+    {
+      "start": 3932064,
+      "end": 3933984,
+      "label": "unknown"
+    },
+    {
+      "start": 3933984,
+      "end": 3948384,
+      "label": "keep"
+    },
+    {
+      "start": 3948384,
+      "end": 3950304,
+      "label": "unknown"
+    },
+    {
+      "start": 3950304,
+      "end": 3952224,
+      "label": "keep"
+    },
+    {
+      "start": 3952224,
+      "end": 3954144,
+      "label": "unknown"
+    },
+    {
+      "start": 3954144,
+      "end": 3957984,
+      "label": "weaken"
+    },
+    {
+      "start": 3957984,
+      "end": 3959904,
+      "label": "unknown"
+    },
+    {
+      "start": 3959904,
+      "end": 4168224,
+      "label": "keep"
+    },
+    {
+      "start": 4168224,
+      "end": 4174944,
+      "label": "unknown"
+    },
+    {
+      "start": 4174944,
+      "end": 4293024,
+      "label": "keep"
+    },
+    {
+      "start": 4293024,
+      "end": 4294944,
+      "label": "unknown"
+    },
+    {
+      "start": 4294944,
+      "end": 4330464,
+      "label": "keep"
+    },
+    {
+      "start": 4330464,
+      "end": 4332384,
+      "label": "unknown"
+    },
+    {
+      "start": 4332384,
+      "end": 4341984,
+      "label": "keep"
+    },
+    {
+      "start": 4341984,
+      "end": 4352544,
+      "label": "unknown"
+    },
+    {
+      "start": 4352544,
+      "end": 4356384,
+      "label": "keep"
+    },
+    {
+      "start": 4356384,
+      "end": 4373664,
+      "label": "unknown"
+    },
+    {
+      "start": 4373664,
+      "end": 4449504,
+      "label": "keep"
+    },
+    {
+      "start": 4449504,
+      "end": 4451424,
+      "label": "unknown"
+    },
+    {
+      "start": 4451424,
+      "end": 4483104,
+      "label": "weaken"
+    },
+    {
+      "start": 4483104,
+      "end": 4485024,
+      "label": "unknown"
+    },
+    {
+      "start": 4485024,
+      "end": 4670400,
+      "label": "keep"
+    }
+  ],
+  "known_seconds": {
+    "weaken": 6.48,
+    "keep": 86.482,
+    "unknown": 4.338
+  },
+  "reviewed_parts": {
+    "part-01": {
+      "id": "part-01",
+      "coverage": "complete",
+      "listened": true,
+      "annotations": [
+        {
+          "id": "detector-01",
+          "start": 0,
+          "end": 4704,
+          "detector_ids": [
+            1
+          ],
+          "label": "unknown",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-02",
+          "start": 250464,
+          "end": 270624,
+          "detector_ids": [
+            2,
+            3,
+            4
+          ],
+          "label": "weaken",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        }
+      ],
+      "note": "",
+      "feedback_file": "meeting-bafb23e1c8945c3f9716237c3cc813e03a7b1ed858d6f1099c64a563acb73509.json",
+      "saved_at": "2026-11-09T16:29:39.299Z"
+    },
+    "part-02": {
+      "id": "part-02",
+      "coverage": "complete",
+      "listened": true,
+      "annotations": [
+        {
+          "id": "detector-05",
+          "start": 585504,
+          "end": 596064,
+          "detector_ids": [
+            5
+          ],
+          "label": "weaken",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-06",
+          "start": 693024,
+          "end": 695904,
+          "detector_ids": [
+            6
+          ],
+          "label": "unknown",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-07",
+          "start": 745824,
+          "end": 747744,
+          "detector_ids": [
+            7
+          ],
+          "label": "unknown",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-08",
+          "start": 902304,
+          "end": 956064,
+          "detector_ids": [
+            8
+          ],
+          "label": "weaken",
+          "origin": "prior_human_content",
+          "note": "",
+          "prior_content_confirmed": false,
+          "feedback_sha256": "9c5251e7df14634adc14113d3d8baa0d216e6f8ac0eb71f5c524909e930d9bd8"
+        }
+      ],
+      "note": "",
+      "feedback_file": "meeting-bafb23e1c8945c3f9716237c3cc813e03a7b1ed858d6f1099c64a563acb73509.json",
+      "saved_at": "2026-11-09T16:29:39.299Z"
+    },
+    "part-03": {
+      "id": "part-03",
+      "coverage": "complete",
+      "listened": true,
+      "annotations": [
+        {
+          "id": "detector-09",
+          "start": 1088544,
+          "end": 1090464,
+          "detector_ids": [
+            9
+          ],
+          "label": "unknown",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-10",
+          "start": 1096224,
+          "end": 1119264,
+          "detector_ids": [
+            10
+          ],
+          "label": "weaken",
+          "origin": "prior_human_content",
+          "note": "",
+          "prior_content_confirmed": false,
+          "feedback_sha256": "9c5251e7df14634adc14113d3d8baa0d216e6f8ac0eb71f5c524909e930d9bd8"
+        },
+        {
+          "id": "detector-11",
+          "start": 1406304,
+          "end": 1415904,
+          "detector_ids": [
+            11,
+            12,
+            13
+          ],
+          "label": "unknown",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        }
+      ],
+      "note": "",
+      "feedback_file": "meeting-bafb23e1c8945c3f9716237c3cc813e03a7b1ed858d6f1099c64a563acb73509.json",
+      "saved_at": "2026-11-09T16:29:39.299Z"
+    },
+    "part-04": {
+      "id": "part-04",
+      "coverage": "complete",
+      "listened": true,
+      "annotations": [
+        {
+          "id": "detector-14",
+          "start": 1560864,
+          "end": 1592544,
+          "detector_ids": [
+            14,
+            15
+          ],
+          "label": "weaken",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-16",
+          "start": 1735584,
+          "end": 1741344,
+          "detector_ids": [
+            16
+          ],
+          "label": "unknown",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-17",
+          "start": 1775904,
+          "end": 1794144,
+          "detector_ids": [
+            17
+          ],
+          "label": "weaken",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        }
+      ],
+      "note": "",
+      "feedback_file": "meeting-bafb23e1c8945c3f9716237c3cc813e03a7b1ed858d6f1099c64a563acb73509.json",
+      "saved_at": "2026-11-09T16:29:39.299Z"
+    },
+    "part-05": {
+      "id": "part-05",
+      "coverage": "complete",
+      "listened": true,
+      "annotations": [
+        {
+          "id": "detector-18",
+          "start": 2229984,
+          "end": 2259744,
+          "detector_ids": [
+            18,
+            19
+          ],
+          "label": "weaken",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-20",
+          "start": 2302944,
+          "end": 2308704,
+          "detector_ids": [
+            20
+          ],
+          "label": "keep",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-21",
+          "start": 2338464,
+          "end": 2342304,
+          "detector_ids": [
+            21
+          ],
+          "label": "unknown",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-22",
+          "start": 2393184,
+          "end": 2395104,
+          "detector_ids": [
+            22
+          ],
+          "label": "unknown",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-23",
+          "start": 2402784,
+          "end": 2414304,
+          "detector_ids": [
+            23
+          ],
+          "label": "weaken",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        }
+      ],
+      "note": "",
+      "feedback_file": "meeting-3be0d03134dd261483eac918c8229de036e09e5375d510e20cdde289b66c8c6e.json",
+      "saved_at": "2026-11-09T16:38:28.160Z"
+    },
+    "part-06": {
+      "id": "part-06",
+      "coverage": "complete",
+      "listened": true,
+      "annotations": [
+        {
+          "id": "detector-24",
+          "start": 2585184,
+          "end": 2600544,
+          "detector_ids": [
+            24,
+            25,
+            26
+          ],
+          "label": "keep",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-27",
+          "start": 2651424,
+          "end": 2662944,
+          "detector_ids": [
+            27
+          ],
+          "label": "weaken",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "cloud-15",
+          "start": 2793600,
+          "end": 2812800,
+          "label": "keep",
+          "origin": "cloud_coarse_proposal",
+          "note": "仅为可能漏检位置，需听音定位",
+          "detector_ids": [],
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-28",
+          "start": 2845344,
+          "end": 2884704,
+          "detector_ids": [
+            28
+          ],
+          "label": "weaken",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        }
+      ],
+      "note": "",
+      "feedback_file": "meeting-3be0d03134dd261483eac918c8229de036e09e5375d510e20cdde289b66c8c6e.json",
+      "saved_at": "2026-11-09T16:38:28.160Z"
+    },
+    "part-07": {
+      "id": "part-07",
+      "coverage": "complete",
+      "listened": true,
+      "annotations": [
+        {
+          "id": "detector-29",
+          "start": 2899104,
+          "end": 2911584,
+          "detector_ids": [
+            29,
+            30
+          ],
+          "label": "unknown",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-31",
+          "start": 3097824,
+          "end": 3111264,
+          "detector_ids": [
+            31
+          ],
+          "label": "unknown",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-32",
+          "start": 3141984,
+          "end": 3159264,
+          "detector_ids": [
+            32
+          ],
+          "label": "weaken",
+          "origin": "prior_human_content",
+          "note": "",
+          "prior_content_confirmed": true,
+          "feedback_sha256": "9c5251e7df14634adc14113d3d8baa0d216e6f8ac0eb71f5c524909e930d9bd8"
+        },
+        {
+          "id": "detector-33",
+          "start": 3214944,
+          "end": 3218784,
+          "detector_ids": [
+            33
+          ],
+          "label": "unknown",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-34",
+          "start": 3270624,
+          "end": 3287904,
+          "detector_ids": [
+            34
+          ],
+          "label": "keep",
+          "origin": "prior_human_content",
+          "note": "嗯",
+          "prior_content_confirmed": true,
+          "feedback_sha256": "9c5251e7df14634adc14113d3d8baa0d216e6f8ac0eb71f5c524909e930d9bd8"
+        },
+        {
+          "id": "detector-35",
+          "start": 3293664,
+          "end": 3298464,
+          "detector_ids": [
+            35
+          ],
+          "label": "unknown",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        }
+      ],
+      "note": "",
+      "feedback_file": "meeting-3be0d03134dd261483eac918c8229de036e09e5375d510e20cdde289b66c8c6e.json",
+      "saved_at": "2026-11-09T16:38:28.160Z"
+    },
+    "part-08": {
+      "id": "part-08",
+      "coverage": "complete",
+      "listened": true,
+      "annotations": [
+        {
+          "id": "detector-36",
+          "start": 3498144,
+          "end": 3507744,
+          "detector_ids": [
+            36
+          ],
+          "label": "weaken",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-37",
+          "start": 3558624,
+          "end": 3568224,
+          "detector_ids": [
+            37
+          ],
+          "label": "weaken",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-38",
+          "start": 3813984,
+          "end": 3830304,
+          "detector_ids": [
+            38
+          ],
+          "label": "weaken",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        }
+      ],
+      "note": "",
+      "feedback_file": "meeting-3be0d03134dd261483eac918c8229de036e09e5375d510e20cdde289b66c8c6e.json",
+      "saved_at": "2026-11-09T16:38:28.160Z"
+    },
+    "part-09": {
+      "id": "part-09",
+      "coverage": "complete",
+      "listened": true,
+      "annotations": [
+        {
+          "id": "detector-39",
+          "start": 3933024,
+          "end": 3949344,
+          "detector_ids": [
+            39
+          ],
+          "label": "keep",
+          "origin": "prior_human_content",
+          "note": "的",
+          "prior_content_confirmed": true,
+          "feedback_sha256": "9c5251e7df14634adc14113d3d8baa0d216e6f8ac0eb71f5c524909e930d9bd8"
+        },
+        {
+          "id": "detector-40",
+          "start": 3953184,
+          "end": 3958944,
+          "detector_ids": [
+            40
+          ],
+          "label": "weaken",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-41",
+          "start": 4169184,
+          "end": 4173984,
+          "detector_ids": [
+            41
+          ],
+          "label": "unknown",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-42",
+          "start": 4293984,
+          "end": 4331424,
+          "detector_ids": [
+            42,
+            43
+          ],
+          "label": "keep",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        }
+      ],
+      "note": "嗯",
+      "feedback_file": "meeting-3be0d03134dd261483eac918c8229de036e09e5375d510e20cdde289b66c8c6e.json",
+      "saved_at": "2026-11-09T16:38:28.160Z"
+    },
+    "part-10": {
+      "id": "part-10",
+      "coverage": "complete",
+      "listened": true,
+      "annotations": [
+        {
+          "id": "detector-44",
+          "start": 4342944,
+          "end": 4351584,
+          "detector_ids": [
+            44
+          ],
+          "label": "unknown",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-45",
+          "start": 4357344,
+          "end": 4372704,
+          "detector_ids": [
+            45,
+            46,
+            47
+          ],
+          "label": "unknown",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        },
+        {
+          "id": "detector-48",
+          "start": 4450464,
+          "end": 4484064,
+          "detector_ids": [
+            48,
+            49
+          ],
+          "label": "weaken",
+          "origin": "model_proposal",
+          "note": "",
+          "prior_content_confirmed": false
+        }
+      ],
+      "note": "",
+      "feedback_file": "meeting-3be0d03134dd261483eac918c8229de036e09e5375d510e20cdde289b66c8c6e.json",
+      "saved_at": "2026-11-09T16:38:28.160Z"
+    }
+  },
+  "grid_labels": "labels/b3133274f605feadf87bf3fdf2ae5f787ff106318b340f669600f3f807b7e54d.npz",
+  "original_evidence": [
+    "evidence/build/research/meeting-primary-adaptation-v1/review-snapshot.json",
+    "evidence/build/research/meeting-primary-adaptation-v1/labels.json",
+    "evidence/build/research/meeting-primary-adaptation-v1/label-audit.json"
+  ],
+  "split_rule": "Whole source used for training. Never split adjacent excerpts into independent test. Future meeting must be a new source.",
+  "original_recording_package": "recordings/b5061df59f229bfe480014f55567028489f225f7865c30dae25c4d4bc9d9c848.zip",
+  "package_source_origin48": 8655360
+}

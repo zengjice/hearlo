@@ -1,0 +1,272 @@
+{
+  "schema": "hearlo-recorded-ab-audition-v1",
+  "session_id": "07B63F3C-1958-4231-B36C-D8D32E9F506F",
+  "source_zip": "temp/Hearlo-effect-sample-07B63F3C-b20.zip",
+  "source_zip_sha256": "a040df5d13c57372c4926bd96f1c60dc2bb37215b73e06cc1bcd22ca9500906e",
+  "duration_sec": 115.86,
+  "sample_rate": 48000,
+  "channels": 2,
+  "frames": 5561280,
+  "segments": [
+    {
+      "index": 1,
+      "directory": "segment-000001",
+      "start_sec": 0.0,
+      "end_sec": 18.02,
+      "frames": 864960,
+      "source_start": 51460800,
+      "source_end": 52325760
+    },
+    {
+      "index": 2,
+      "directory": "segment-000002",
+      "start_sec": 18.02,
+      "end_sec": 36.02,
+      "frames": 864000,
+      "source_start": 52325760,
+      "source_end": 53189760
+    },
+    {
+      "index": 3,
+      "directory": "segment-000003",
+      "start_sec": 36.02,
+      "end_sec": 54.04,
+      "frames": 864960,
+      "source_start": 53189760,
+      "source_end": 54054720
+    },
+    {
+      "index": 4,
+      "directory": "segment-000004",
+      "start_sec": 54.04,
+      "end_sec": 72.06,
+      "frames": 864960,
+      "source_start": 54054720,
+      "source_end": 54919680
+    },
+    {
+      "index": 5,
+      "directory": "segment-000005",
+      "start_sec": 72.06,
+      "end_sec": 90.06,
+      "frames": 864000,
+      "source_start": 54919680,
+      "source_end": 55783680
+    },
+    {
+      "index": 6,
+      "directory": "segment-000006",
+      "start_sec": 90.06,
+      "end_sec": 108.1,
+      "frames": 865920,
+      "source_start": 55783680,
+      "source_end": 56649600
+    },
+    {
+      "index": 7,
+      "directory": "segment-000007",
+      "start_sec": 108.1,
+      "end_sec": 115.86,
+      "frames": 372480,
+      "source_start": 56649600,
+      "source_end": 57022080
+    }
+  ],
+  "evicted_segments": 0,
+  "payload_checksums_verified": 35,
+  "audio_sha256": {
+    "original": "4b9a37323082e35c9fa2b32208994fffa2083f8af053830f3148c79f12f56b5f",
+    "b20-processed": "cd5403a58d375a0d6cabccee4a8c4f89f104e6f188f6e83735f1637cad288637"
+  },
+  "actual_gain_pcm_equation_exact": true,
+  "concatenated_pcm_exact": true,
+  "normalization": false,
+  "new_model_inference": false,
+  "accepted_commands": 368,
+  "muted_sec": 8.264166666666666,
+  "nonzero_source_muted_sec": 8.2000625,
+  "muted_intervals": [
+    {
+      "start_sec": 0.19802083333333334,
+      "end_sec": 0.23802083333333332
+    },
+    {
+      "start_sec": 0.24,
+      "end_sec": 0.3380208333333333
+    },
+    {
+      "start_sec": 5.818020833333334,
+      "end_sec": 5.858020833333334
+    },
+    {
+      "start_sec": 8.198020833333333,
+      "end_sec": 8.238020833333334
+    },
+    {
+      "start_sec": 13.198020833333333,
+      "end_sec": 13.538020833333333
+    },
+    {
+      "start_sec": 15.44,
+      "end_sec": 16.098020833333333
+    },
+    {
+      "start_sec": 17.478020833333332,
+      "end_sec": 17.538020833333334
+    },
+    {
+      "start_sec": 22.138020833333332,
+      "end_sec": 22.258020833333333
+    },
+    {
+      "start_sec": 24.278020833333333,
+      "end_sec": 24.338020833333335
+    },
+    {
+      "start_sec": 24.358020833333335,
+      "end_sec": 24.538020833333334
+    },
+    {
+      "start_sec": 24.558020833333334,
+      "end_sec": 24.618020833333333
+    },
+    {
+      "start_sec": 24.718020833333334,
+      "end_sec": 24.778020833333333
+    },
+    {
+      "start_sec": 33.52,
+      "end_sec": 33.61802083333333
+    },
+    {
+      "start_sec": 37.498020833333335,
+      "end_sec": 37.538020833333334
+    },
+    {
+      "start_sec": 37.55802083333333,
+      "end_sec": 38.59802083333334
+    },
+    {
+      "start_sec": 53.398020833333334,
+      "end_sec": 53.538020833333334
+    },
+    {
+      "start_sec": 53.65802083333333,
+      "end_sec": 53.69802083333333
+    },
+    {
+      "start_sec": 53.73802083333333,
+      "end_sec": 54.19802083333333
+    },
+    {
+      "start_sec": 54.218020833333334,
+      "end_sec": 54.59802083333334
+    },
+    {
+      "start_sec": 56.29802083333333,
+      "end_sec": 56.33802083333333
+    },
+    {
+      "start_sec": 56.358020833333335,
+      "end_sec": 56.398020833333334
+    },
+    {
+      "start_sec": 56.47802083333333,
+      "end_sec": 56.678020833333335
+    },
+    {
+      "start_sec": 56.718020833333334,
+      "end_sec": 56.778020833333336
+    },
+    {
+      "start_sec": 63.32,
+      "end_sec": 64.01802083333334
+    },
+    {
+      "start_sec": 64.05802083333333,
+      "end_sec": 64.17802083333333
+    },
+    {
+      "start_sec": 64.21802083333333,
+      "end_sec": 64.25802083333333
+    },
+    {
+      "start_sec": 64.29802083333334,
+      "end_sec": 64.33802083333333
+    },
+    {
+      "start_sec": 64.37802083333334,
+      "end_sec": 64.41802083333333
+    },
+    {
+      "start_sec": 64.47802083333333,
+      "end_sec": 64.53802083333333
+    },
+    {
+      "start_sec": 64.6,
+      "end_sec": 65.01802083333334
+    },
+    {
+      "start_sec": 70.95802083333334,
+      "end_sec": 71.01802083333334
+    },
+    {
+      "start_sec": 74.03802083333333,
+      "end_sec": 74.53802083333333
+    },
+    {
+      "start_sec": 77.03802083333333,
+      "end_sec": 77.07802083333333
+    },
+    {
+      "start_sec": 80.55802083333333,
+      "end_sec": 80.61802083333333
+    },
+    {
+      "start_sec": 82.03802083333333,
+      "end_sec": 82.17802083333333
+    },
+    {
+      "start_sec": 95.71802083333333,
+      "end_sec": 95.75802083333333
+    },
+    {
+      "start_sec": 95.87802083333334,
+      "end_sec": 95.93802083333334
+    },
+    {
+      "start_sec": 96.03802083333333,
+      "end_sec": 96.09802083333334
+    },
+    {
+      "start_sec": 96.16,
+      "end_sec": 96.23802083333334
+    },
+    {
+      "start_sec": 96.27802083333333,
+      "end_sec": 96.41802083333333
+    },
+    {
+      "start_sec": 96.44,
+      "end_sec": 96.67802083333333
+    },
+    {
+      "start_sec": 96.71802083333333,
+      "end_sec": 96.75802083333333
+    },
+    {
+      "start_sec": 99.92,
+      "end_sec": 100.95802083333334
+    },
+    {
+      "start_sec": 101.11802083333333,
+      "end_sec": 101.17802083333333
+    }
+  ],
+  "audio_scope": "Recorded source-aligned original/processed PCM before device resampling; not acoustic loopback.",
+  "interpretation": "Mute intervals are actual applied gain, not verified filler labels. Full length means this recording, not the entire meeting.",
+  "user_feedback": {
+    "text": "我感觉还好",
+    "quality_accepted": false
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "user_feedback": "Build18 attenuation still sounds abrupt; requested a selectable direct-silence alternative",
+  "mode": "mute",
+  "semantics": "Exact zero gain within the accepted not-yet-played target interval; source duration and order retained",
+  "ui_choices": [
+    "off",
+    "gentle",
+    "strong",
+    "mute"
+  ],
+  "models": [
+    "light",
+    "qwen-metal"
+  ],
+  "new_training": false,
+  "model_service_gain_for_mute": "Existing strong gain; zero gain is applied only in playback",
+  "new_lookahead_ms": 0,
+  "source_buffer_ms": 100,
+  "control_encoding_version": 2,
+  "control_encoding": "revision=value>>4, enabled=value&1, strong=value&2, qwen=value&4, mute=value&8",
+  "recording_restart_fix_preserved": true,
+  "recording_rolling_eviction": false,
+  "physical_audio_started": false,
+  "cloud_used": false,
+  "human_listening_accepted": false,
+  "first_build_attempt": "Interrupted because a test source was edited during compilation; original log retained, clean final rerun passed"
+}

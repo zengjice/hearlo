@@ -1,0 +1,236 @@
+{
+  "source_zip_sha256": "a040df5d13c57372c4926bd96f1c60dc2bb37215b73e06cc1bcd22ca9500906e",
+  "duration_sec": 115.86,
+  "frozen_product": "Build20 qwen-metal + instant mute; same Build17 single action head",
+  "model_commands": 368,
+  "candidate_events": 368,
+  "predicted_union_sec": 8.28,
+  "recorded_mute_sec": 8.264166666666666,
+  "executed_predicted_fraction": 0.9980877616747182,
+  "late_unexecuted_ms": 15.833333333333334,
+  "partially_late_commands": 78,
+  "late_lost_ranges": [
+    {
+      "start_sec": 0.23802083333333332,
+      "duration_ms": 1.9791666666666667
+    },
+    {
+      "start_sec": 15.438020833333333,
+      "duration_ms": 1.9791666666666667
+    },
+    {
+      "start_sec": 33.51802083333333,
+      "duration_ms": 1.9791666666666667
+    },
+    {
+      "start_sec": 63.318020833333335,
+      "duration_ms": 1.9791666666666667
+    },
+    {
+      "start_sec": 64.59802083333334,
+      "duration_ms": 1.9791666666666667
+    },
+    {
+      "start_sec": 96.15802083333334,
+      "duration_ms": 1.9791666666666667
+    },
+    {
+      "start_sec": 96.43802083333334,
+      "duration_ms": 1.9791666666666667
+    },
+    {
+      "start_sec": 99.91802083333333,
+      "duration_ms": 1.9791666666666667
+    }
+  ],
+  "predicted_intervals": 43,
+  "actual_mute_intervals": 44,
+  "prediction_gaps_up_to_100ms": [
+    {
+      "start_sec": 24.338020833333335,
+      "end_sec": 24.358020833333335,
+      "duration_ms": 20.0
+    },
+    {
+      "start_sec": 24.538020833333334,
+      "end_sec": 24.558020833333334,
+      "duration_ms": 20.0
+    },
+    {
+      "start_sec": 24.618020833333333,
+      "end_sec": 24.718020833333334,
+      "duration_ms": 100.0
+    },
+    {
+      "start_sec": 37.538020833333334,
+      "end_sec": 37.55802083333333,
+      "duration_ms": 20.0
+    },
+    {
+      "start_sec": 53.69802083333333,
+      "end_sec": 53.73802083333333,
+      "duration_ms": 40.0
+    },
+    {
+      "start_sec": 54.19802083333333,
+      "end_sec": 54.218020833333334,
+      "duration_ms": 20.0
+    },
+    {
+      "start_sec": 56.33802083333333,
+      "end_sec": 56.358020833333335,
+      "duration_ms": 20.0
+    },
+    {
+      "start_sec": 56.398020833333334,
+      "end_sec": 56.47802083333333,
+      "duration_ms": 80.0
+    },
+    {
+      "start_sec": 56.678020833333335,
+      "end_sec": 56.718020833333334,
+      "duration_ms": 40.0
+    },
+    {
+      "start_sec": 64.01802083333334,
+      "end_sec": 64.05802083333333,
+      "duration_ms": 40.0
+    },
+    {
+      "start_sec": 64.17802083333333,
+      "end_sec": 64.21802083333333,
+      "duration_ms": 40.0
+    },
+    {
+      "start_sec": 64.25802083333333,
+      "end_sec": 64.29802083333334,
+      "duration_ms": 40.0
+    },
+    {
+      "start_sec": 64.33802083333333,
+      "end_sec": 64.37802083333334,
+      "duration_ms": 40.0
+    },
+    {
+      "start_sec": 64.41802083333333,
+      "end_sec": 64.47802083333333,
+      "duration_ms": 60.0
+    },
+    {
+      "start_sec": 64.53802083333333,
+      "end_sec": 64.59802083333334,
+      "duration_ms": 60.0
+    },
+    {
+      "start_sec": 95.93802083333334,
+      "end_sec": 96.03802083333333,
+      "duration_ms": 100.0
+    },
+    {
+      "start_sec": 96.09802083333334,
+      "end_sec": 96.15802083333334,
+      "duration_ms": 60.0
+    },
+    {
+      "start_sec": 96.23802083333334,
+      "end_sec": 96.27802083333333,
+      "duration_ms": 40.0
+    },
+    {
+      "start_sec": 96.41802083333333,
+      "end_sec": 96.43802083333334,
+      "duration_ms": 20.0
+    },
+    {
+      "start_sec": 96.67802083333333,
+      "end_sec": 96.71802083333333,
+      "duration_ms": 40.0
+    }
+  ],
+  "edge_count": 88,
+  "source_peak": 0.6278790235519409,
+  "b20_peak": 0.6278790235519409,
+  "largest_introduced_edges": [
+    {
+      "sec": 17.538020833333334,
+      "source_jump": 0.005880236625671387,
+      "b20_jump": 0.3599139153957367,
+      "candidate_jump": 0.005880236625671387
+    },
+    {
+      "sec": 22.138020833333332,
+      "source_jump": 0.014188483357429504,
+      "b20_jump": 0.2328799068927765,
+      "candidate_jump": 0.014188483357429504
+    },
+    {
+      "sec": 0.3380208333333333,
+      "source_jump": 0.004149585962295532,
+      "b20_jump": 0.21911537647247314,
+      "candidate_jump": 0.004149585962295532
+    },
+    {
+      "sec": 56.33802083333333,
+      "source_jump": 5.321204662322998e-05,
+      "b20_jump": 0.19724909961223602,
+      "candidate_jump": 5.321204662322998e-05
+    },
+    {
+      "sec": 96.41802083333333,
+      "source_jump": 0.002553209662437439,
+      "b20_jump": 0.1981087028980255,
+      "candidate_jump": 0.002553209662437439
+    },
+    {
+      "sec": 56.47802083333333,
+      "source_jump": 0.02085547149181366,
+      "b20_jump": 0.19567453861236572,
+      "candidate_jump": 0.02085547149181366
+    },
+    {
+      "sec": 54.59802083333334,
+      "source_jump": 0.010981529951095581,
+      "b20_jump": 0.17806518077850342,
+      "candidate_jump": 0.010981529951095581
+    },
+    {
+      "sec": 64.53802083333333,
+      "source_jump": 0.005578204989433289,
+      "b20_jump": 0.14208917319774628,
+      "candidate_jump": 0.005578204989433289
+    },
+    {
+      "sec": 24.358020833333335,
+      "source_jump": 0.0030680447816848755,
+      "b20_jump": 0.12799349427223206,
+      "candidate_jump": 0.0030680447816848755
+    },
+    {
+      "sec": 99.92,
+      "source_jump": 0.004909686744213104,
+      "b20_jump": 0.07861027866601944,
+      "candidate_jump": 0.004909686744213104
+    }
+  ],
+  "reply_count": 5793,
+  "reply_errors": 0,
+  "reply_rtt_p95_ms": 16.025399999999998,
+  "baseline_native_replay_exact": true,
+  "candidate": {
+    "policy": "Same commands/arrivals, amplitude smoothstep to zero, 3ms attack/3ms release inside intervals; no gap filling.",
+    "audio": "data/audio/declick-3ms.wav",
+    "sha256": "ca717f16b175f67cef9286aba96d659c216607243a7faad5feb3233deeb0d101",
+    "zero_gain_sec": 7.988166666666666,
+    "attenuated_sec": 8.26225,
+    "additional_affected_frames": 0,
+    "largest_gain_step_b20": 1.0,
+    "largest_gain_step_candidate": 0.010416030883789062,
+    "source_buffer_ms": 100,
+    "listening_confirmed": false,
+    "installed_in_product": false
+  },
+  "interpretation": "No complete reference labels: recall, precision, target boundaries and normal-word harm cannot be scored. User estimated roughly 50% missed or poorly located. Low application loss does not prove model timing is always good: targets may already be suppressed upstream.",
+  "training": false,
+  "new_inference": false,
+  "audio_uploaded": false
+}

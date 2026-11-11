@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "purpose": "S1 public-resource pilot; not a frozen acceptance set",
+  "resources": [
+    {
+      "name": "sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20.tar.bz2",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/kws-models/sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20.tar.bz2",
+      "sha256": "68447f4fbc67e70eee3a93961f36e81e98f47aef73ce7e7ca00885c6cd3616a6",
+      "digest_authority": "GitHub release asset digest",
+      "license": "Apache-2.0",
+      "license_source": "https://modelscope.cn/models/pkufool/icefall-kws-zipformer-zh-en-3M-2025-12-20",
+      "author": "pkufool; distributed by k2-fsa/sherpa-onnx",
+      "scope": "Model experiment only. Bundled example recordings are excluded from evaluation."
+    },
+    {
+      "name": "ami_public_manual_1.6.2.zip",
+      "url": "https://groups.inf.ed.ac.uk/ami/AMICorpusAnnotations/ami_public_manual_1.6.2.zip",
+      "sha256": "b56e5babb2496b8795deeeda7e71178d7fbc9963f94276cf2a3f4b56ebbc9f9d",
+      "digest_authority": "Locally measured from official HTTPS download, 2026-10-15",
+      "license": "CC-BY-4.0",
+      "license_source": "https://groups.inf.ed.ac.uk/ami/download/",
+      "author": "AMI Consortium",
+      "scope": "Word transcription used as provisional labels; boundaries and filler usage need human review."
+    },
+    {
+      "name": "ES2002a.Mix-Headset.wav",
+      "url": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2002a/audio/ES2002a.Mix-Headset.wav",
+      "sha256": "9c76866990fcc8b84006dc32d273ad99df439090b748ebe72103bb78c3216ee7",
+      "digest_authority": "Locally measured from official HTTPS download, 2026-10-15",
+      "license": "CC-BY-4.0",
+      "license_source": "https://groups.inf.ed.ac.uk/ami/corpus/",
+      "author": "AMI Consortium",
+      "scope": "English pilot/development session ES2002a. Exclude all ES2002 sessions and their speakers from future held-out testing."
+    }
+  ],
+  "subsets": [
+    {
+      "name": "R0003_M0046_F_SPK0093.wav",
+      "archive_url": "https://speech-lab-share-data.oss-cn-shanghai.aliyuncs.com/AliMeeting/openlr/Train_Ali_near.tar.gz",
+      "member": "Train_Ali_near/audio_dir/R0003_M0046_F_SPK0093.wav",
+      "archive_prefix_limit_bytes": 134217728,
+      "sha256": "4adc5c3b859fadaef5619f1aca5a9165ae5e9ec7bc43e7e7826ceab01a442472",
+      "digest_authority": "Locally measured member extracted from official HTTPS archive, 2026-10-15",
+      "license": "CC-BY-SA-4.0",
+      "license_source": "https://www.openslr.org/119/",
+      "author": "Alibaba Group, AliMeeting Corpus",
+      "scope": "Mandarin pilot audio only. No reviewed filler labels; exclude R0003 and SPK0093 from future held-out evaluation."
+    }
+  ]
+}

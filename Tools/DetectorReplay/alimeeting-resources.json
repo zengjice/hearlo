@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "corpus": "AliMeeting",
+  "attribution": "Alibaba Group, AliMeeting Corpus",
+  "license": "CC-BY-SA-4.0",
+  "license_source": "https://www.openslr.org/119/",
+  "catalog_url": "https://modelscope.cn/api/v1/datasets/modelscope/AliMeeting/oss/tree/?Revision=master&MaxLimit=10&Recursive=true",
+  "archive": "Train_Ali_near.zip",
+  "archive_bytes": 24531474619,
+  "digest_authority": "TextGrid and added audio SHA-256 locally measured from official ModelScope ZIP on 2026-10-15; existing audio verified against OpenSLR download and ZIP CRC32",
+  "license_note": "Retain original OpenSLR CC BY-SA 4.0 attribution and terms for this research subset; ModelScope catalog separately lists Apache 2.0.",
+  "selection": "Annotation survey: first speaker of first two sessions in each room by filename; audio additions chosen for filler and semantic-homograph review, not representative evaluation.",
+  "annotations": [
+    {
+      "name": "R0003_M0046_F_SPK0093.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R0003_M0046_F_SPK0093.TextGrid",
+      "sha256": "d3399a0fce66f559ad12fc957c17e7d650e70cdd387715c50aa6e285a092aa38",
+      "bytes": 26847
+    },
+    {
+      "name": "R0003_M0047_F_SPK0093.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R0003_M0047_F_SPK0093.TextGrid",
+      "sha256": "e615fe4d81f4d196adf1f04d7b066aaa5942b61b5d92e5bf6742336d5856bea2",
+      "bytes": 37402
+    },
+    {
+      "name": "R0004_M0012_F_SPK0025.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R0004_M0012_F_SPK0025.TextGrid",
+      "sha256": "19e761b5a82244e9db62526cb0774c99df14006efa08ce514d39bdae43e03f0b",
+      "bytes": 38436
+    },
+    {
+      "name": "R0004_M0017_F_SPK0036.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R0004_M0017_F_SPK0036.TextGrid",
+      "sha256": "d5c888dff25ab183c113c2782e22a6eb163476861adfadbec327f4b8399d0754",
+      "bytes": 22468
+    },
+    {
+      "name": "R0005_M0035_F_SPK0069.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R0005_M0035_F_SPK0069.TextGrid",
+      "sha256": "636cef90578ca2c0f9a9e3d52d79f4aa42508aef1fca81a997ebda3fd1b537fb",
+      "bytes": 35864
+    },
+    {
+      "name": "R0005_M0040_F_SPK0082.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R0005_M0040_F_SPK0082.TextGrid",
+      "sha256": "18a198428039e5307f1bca092d90d9ef989619ff3b71e1b2a9f2f79587ee1b7c",
+      "bytes": 23005
+    },
+    {
+      "name": "R0008_M0050_F_SPK0103.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R0008_M0050_F_SPK0103.TextGrid",
+      "sha256": "f83b6e4f08208acb3ab40ac0ca78980895673533706aeba3469e0010aee53835",
+      "bytes": 19001
+    },
+    {
+      "name": "R0008_M0051_F_SPK0103.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R0008_M0051_F_SPK0103.TextGrid",
+      "sha256": "d312b481215d23a0096aa01bccf1817e2a2340ef7ad4595b887d77527b290efa",
+      "bytes": 22417
+    },
+    {
+      "name": "R0014_M0077_F_SPK0157.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R0014_M0077_F_SPK0157.TextGrid",
+      "sha256": "f65cb12f28ca0f2c16a5ec00959b04f38da761cf1f22d824a58116714595c62c",
+      "bytes": 39014
+    },
+    {
+      "name": "R0014_M0078_F_SPK0157.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R0014_M0078_F_SPK0157.TextGrid",
+      "sha256": "ef630b7d4d92d12473bd2201beaaab20dd426b03474b9f581febe6b11f1c886d",
+      "bytes": 40316
+    },
+    {
+      "name": "R0015_M0115_F_SPK0233.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R0015_M0115_F_SPK0233.TextGrid",
+      "sha256": "15fd3e385a0f093bf403d4151f283351cb83405a80e7ec3694d8ce3ddcd76830",
+      "bytes": 33641
+    },
+    {
+      "name": "R0015_M0116_F_SPK0233.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R0015_M0116_F_SPK0233.TextGrid",
+      "sha256": "9e4ed96976c5edda0e738bb808d0e08f8a0299a1db0bb39650aa9c56aab5519b",
+      "bytes": 34838
+    },
+    {
+      "name": "R0020_M0166_F_SPK0333.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R0020_M0166_F_SPK0333.TextGrid",
+      "sha256": "fbbe744112bf1f9939fed4db1a9fabb2c7a769f6799d70f53ae952aae33c34d3",
+      "bytes": 17623
+    },
+    {
+      "name": "R0020_M0167_F_SPK0333.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R0020_M0167_F_SPK0333.TextGrid",
+      "sha256": "f490022c254ae752eb1e87a49d21d505e9bdea59a674c7336a6fb58e19175b3d",
+      "bytes": 19344
+    },
+    {
+      "name": "R1019_M1928_F_SPK1909.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R1019_M1928_F_SPK1909.TextGrid",
+      "sha256": "680f80f15b051348af3661a4273907034c6472273199247551c2a4ba59ac5199",
+      "bytes": 41378
+    },
+    {
+      "name": "R1019_M1929_F_SPK1911.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R1019_M1929_F_SPK1911.TextGrid",
+      "sha256": "91566940dd6df0bec6cd326d2f4ff20925ca3d1ab802e08248d23de26474eeb8",
+      "bytes": 34555
+    },
+    {
+      "name": "R1021_M1932_M_SPK1913.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R1021_M1932_M_SPK1913.TextGrid",
+      "sha256": "ab1ea3c1046f03376185f60c1390b7e6ae5eec1a298fc105fe168c420dc2fc4b",
+      "bytes": 50540
+    },
+    {
+      "name": "R1021_M1933_F_SPK1917.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R1021_M1933_F_SPK1917.TextGrid",
+      "sha256": "fcba2d83020b3f17c35b1206a5563cc0e97eb19260000e2435ff31202c978c69",
+      "bytes": 46516
+    },
+    {
+      "name": "R2001_M2205_F_SPK2677.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R2001_M2205_F_SPK2677.TextGrid",
+      "sha256": "2dbba74832a931ae229179edb51f6aa395f7d20854884264e7bac094d49ed31d",
+      "bytes": 37311
+    },
+    {
+      "name": "R2001_M2206_F_SPK2677.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R2001_M2206_F_SPK2677.TextGrid",
+      "sha256": "834775cc67f49ba26035ac58ce228c4a753ab26efe6e210ff17bede078a90c31",
+      "bytes": 37138
+    },
+    {
+      "name": "R2105_M3164_F_SPK3191.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R2105_M3164_F_SPK3191.TextGrid",
+      "sha256": "557fd7516ae28cc789c3ed7e0656ac674f095d889ae2bcc997564c4b57adfa37",
+      "bytes": 21623
+    },
+    {
+      "name": "R2105_M3175_F_SPK3310.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R2105_M3175_F_SPK3310.TextGrid",
+      "sha256": "b36737127e4f96ad35c0003153d8de0b4d07e5ca5af366f42c9705553244287a",
+      "bytes": 27261
+    },
+    {
+      "name": "R2108_M2692_F_SPK3217.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R2108_M2692_F_SPK3217.TextGrid",
+      "sha256": "35757de3113bf687c4c37efa24de7344b85578b6f287d679937bece28b973b6d",
+      "bytes": 37971
+    },
+    {
+      "name": "R2108_M3199_F_SPK3333.TextGrid",
+      "member": "Train_Ali_near/textgrid_dir/R2108_M3199_F_SPK3333.TextGrid",
+      "sha256": "d3a4c1f6272ed57ea745fb2820ec47288d63bd2a489c00b2d5ba9fd29a464a43",
+      "bytes": 25643
+    }
+  ],
+  "audio": [
+    {
+      "member": "Train_Ali_near/audio_dir/R0003_M0046_F_SPK0093.wav",
+      "sha256": "4adc5c3b859fadaef5619f1aca5a9165ae5e9ec7bc43e7e7826ceab01a442472",
+      "bytes": 65441022,
+      "duration_seconds": 2045.0305625,
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2,
+      "name": "R0003_M0046_F_SPK0093.wav"
+    },
+    {
+      "name": "R0014_M0077_F_SPK0157.wav",
+      "member": "Train_Ali_near/audio_dir/R0014_M0077_F_SPK0157.wav",
+      "bytes": 64266860,
+      "sha256": "5b9f2a1cb8b46cfc34de91cea402aa4c480731e67457d80d8502a83a768e9d78",
+      "duration_seconds": 2008.338,
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2
+    },
+    {
+      "name": "R1021_M1932_M_SPK1913.wav",
+      "member": "Train_Ali_near/audio_dir/R1021_M1932_M_SPK1913.wav",
+      "bytes": 56380480,
+      "sha256": "21239dd45149b045974ed0fafe779d87cdc3318e579354ee457e8e7d18f7a7ca",
+      "duration_seconds": 1761.888625,
+      "sample_rate": 16000,
+      "channels": 1,
+      "sample_width": 2
+    }
+  ],
+  "held_out_eligible": false
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "hearlo-dataset-snapshot-v1",
+  "snapshot": "2026-11-10-v1",
+  "collections": {
+    "annotation_inventory": "manifests/chinese-reviewed.json",
+    "legacy_train": "manifests/qwen-legacy-train.json",
+    "exposed_dev": "manifests/qwen-exposed-dev.json",
+    "new_meeting": "manifests/meeting-ec32e540.json",
+    "historical": "manifests/historical-datasets.json"
+  },
+  "assets": "asset-index.json",
+  "original_evidence": "evidence-index.json",
+  "external_resources": "external-resources.json",
+  "privacy": "Includes private meeting audio; local archive only, not a public distribution.",
+  "rules": [
+    "No original files moved or changed.",
+    "No model weights or large feature caches copied.",
+    "Original evidence is immutable, may contain old absolute paths and obsolete flags; use collection manifests as portable entry points.",
+    "Evidence archives include unknown/fixture/superseded records, not automatically admissible labels.",
+    "No independent final test has been newly established."
+  ],
+  "counts": {
+    "primary_records": 327,
+    "canonical_contexts": 307,
+    "legacy_train_contexts": 281,
+    "exposed_dev_contexts": 50,
+    "new_meeting_sources": 1,
+    "asset_files": 1276,
+    "evidence_files": 1756,
+    "asset_bytes": 362021099,
+    "evidence_bytes": 35390947
+  }
+}

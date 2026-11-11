@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+    <key>CFBundleIdentifier</key><string>com.gravtice.hearlo.raw10.xpc.replay</string>
+    <key>CFBundleExecutable</key><string>HearloRaw10XPCReplay</string>
+    <key>CFBundleName</key><string>HearloRaw10XPCReplay</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>@PROJECT_VERSION@</string>
+    <key>CFBundleVersion</key><string>@HEARLO_BUILD_NUMBER@</string>
+    <key>LSUIElement</key><true/>
+</dict></plist>

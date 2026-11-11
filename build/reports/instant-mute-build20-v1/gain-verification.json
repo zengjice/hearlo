@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "presets_unchanged_from_build19": [
+    {
+      "qwen": false,
+      "strength": "gentle",
+      "frames": 5190720,
+      "max_error": 0.0
+    },
+    {
+      "qwen": false,
+      "strength": "strong",
+      "frames": 5190720,
+      "max_error": 0.0
+    },
+    {
+      "qwen": true,
+      "strength": "gentle",
+      "frames": 5190720,
+      "max_error": 0.0
+    },
+    {
+      "qwen": true,
+      "strength": "strong",
+      "frames": 5190720,
+      "max_error": 0.0
+    }
+  ],
+  "same_commands_instant_mute": {
+    "zero_gain_frames": 26337,
+    "outside_interval_changed_frames": 0
+  },
+  "native_product": {
+    "seconds": 108.14,
+    "accepted_commands": 16,
+    "zero_gain_frames": 26337,
+    "zero_gain_seconds": 0.5486875,
+    "intermediate_gain_frames": 0,
+    "outside_interval_changed_frames": 0,
+    "fixed_arrival_replay_max_error": 0.0,
+    "request_round_trip_p95_ms": 22.9942,
+    "requests": 3870,
+    "completed": 3870,
+    "backpressure_pauses": 2,
+    "silence_pauses": 11,
+    "fixed_output_delay_frames48": 5760,
+    "stereo_error_max": 0
+  },
+  "source_buffer_ms": 100,
+  "human_listening_accepted": false,
+  "physical_latency_measured": false,
+  "training_this_turn": false
+}

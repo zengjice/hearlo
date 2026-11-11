@@ -1,0 +1,3185 @@
+{
+  "source_sha256": {
+    "/Users/zengjice/Projects/hearlo/.venv/lib/python3.12/site-packages/transformers/models/qwen3_asr/__init__.py": "f0f4878c00939b14691f4c19b8a4b91c609fed6182133f4636f499202485424e",
+    "/Users/zengjice/Projects/hearlo/.venv/lib/python3.12/site-packages/transformers/models/qwen3_asr/configuration_qwen3_asr.py": "5474a741f0c75c9c5ed176c57620dacbaf7f48b016dc652d58b5f6df381f0924",
+    "/Users/zengjice/Projects/hearlo/.venv/lib/python3.12/site-packages/transformers/models/qwen3_asr/feature_extraction_qwen3_asr.py": "95d23cca9645546b9f6a97885eace5c02a95f5048bf3616e03f00041fd993a74",
+    "/Users/zengjice/Projects/hearlo/.venv/lib/python3.12/site-packages/transformers/models/qwen3_asr/modeling_qwen3_asr.py": "62b77cd1eee32d002f0b5c36a2a507df4b093a8891d5890173737d2e08fe8401",
+    "/Users/zengjice/Projects/hearlo/.venv/lib/python3.12/site-packages/transformers/models/qwen3_asr/modular_qwen3_asr.py": "bce1e93cd35b0c6bfe4fbbe2e8f6a79222c4411aa3d55bbf9e90365b1010bde2",
+    "/Users/zengjice/Projects/hearlo/.venv/lib/python3.12/site-packages/transformers/models/qwen3_asr/processing_qwen3_asr.py": "5ff7ace057ae959fb0cd551775cbbfdad8c003eb731bf0f1f39bfc6452ce86fa",
+    "/Users/zengjice/Projects/hearlo/Tools/AcousticBaseline/joint_action_policy.py": "2cd9f4be75f452fcb1293d1e1e9a6b5ff4fa299999030aca104da03491b5d6b4",
+    "/Users/zengjice/Projects/hearlo/Tools/AcousticBaseline/native_render.py": "81ded7122de4446a45d56dc571ebfbfb85f1f0d6a88490b1720191f63594c978",
+    "/Users/zengjice/Projects/hearlo/build/debug/libHearloReplayCore.dylib": "b8eef03b94e9b93a86503f914568ff6f2733989818df0dc96bc8faad9986c87f",
+    "/Users/zengjice/Projects/hearlo/build/research/acoustic-decision-timing-v1/diagnose.py": "2e9186882c4bd23fb1ec1eb4f51b30a36707a6e5b7a03cff0cf69592bff162ad",
+    "/Users/zengjice/Projects/hearlo/build/research/chinese-hubert-six-query-quality-v1/dataset.json": "6d81b8f61f26802046f5c8f7a30aa479bf54b5ed2b57ed4f40c0961938a180ab",
+    "/Users/zengjice/Projects/hearlo/build/research/chinese-hubert-usage-head-quality-v1/dataset.json": "a1db1fb195420c11df10f3cf9f08b2c33cefcaf8ca5977a9bf36dcec2d3c2b61",
+    "/Users/zengjice/Projects/hearlo/build/research/local-cnn-tcn-preflight-v1/model.py": "baa81e41d2e3d0bfad081fe60b017d3fb638e7d8f2fe9309766ca9194fec5607",
+    "/Users/zengjice/Projects/hearlo/build/research/local-cnn-tcn-preflight-v1/verify.py": "53831955be10876c03841ef9c437f1e901daaa174b01daa0fc7fa0183997157d",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-0p6-v1/model-hf/README.md": "742006d0f99ce6475b1c5e7b66e4a2f166cce836dd7ce3d7f20707252859195a",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-0p6-v1/model-hf/chat_template.jinja": "f50e6b694fbf4a683206e37869990d68333fe95d285730f084c838a34b0d98c2",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-0p6-v1/model-hf/config.json": "9eecf6f1b383e343889c2e6010e632590fa57d4bc678e151c7d6a160a0dfb04a",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-0p6-v1/model-hf/generation_config.json": "9939fc9388b79bd70757f938b87381e817173d6a6158f5af6506c0b73e775c3c",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-0p6-v1/model-hf/model.safetensors": "d3f212dd20abecd315d830bc54ae3865e56ebfc3276484e57b771288ba27fd35",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-0p6-v1/model-hf/processor_config.json": "bc0b230081b44e629dd5b9045b78495615c1831b4b9f4cffe97bd37e82a6156a",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-0p6-v1/model-hf/tokenizer.json": "fe1fad59be22a41ee293363fcf95fdedbc7c93f3b49270b1d2e18bd1399a7a05",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-0p6-v1/model-hf/tokenizer_config.json": "945e980986de2ca7768f3326bfdbb4fbea3406f972b8ae0be233089f2b253c11",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/03-audio.npz": "b8e383aa332d03f8ba06a01556c3ded6df646c9bb89be005952dcd2513e61cd7",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/05-audio.npz": "d03f2ea7e4dcd68f586f2a595459d967e68f07701c8ec906920dd3fd6a56663f",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/05-cpu.npz": "6a4ce20155e08f15e7b5cb30474faf1a7391c65e1b815a102a734879f9c94ef6",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/10-audio.npz": "ffb184f2427c72c5f62ae6719d1092d5854ff39f709b2370c747fa5e6dc9a745",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/11-audio.npz": "9f573121be584d878b248755e08a45945d49ef72c6d309ab2860daac549f55a9",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/11-cpu.npz": "2fbea2d08a9d7be46cf448e3237f81dda8ff024bbaa50275c18ef9b2c7ae3a90",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/13-audio.npz": "a55819fa0bf6b33a71965e374162c903cac6a926b4e5c3856462d8e881207f54",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/15-audio.npz": "4f590bed52c07d073a7049b7d995f351a4a29d14d76b4efffd7f1babe17dc68e",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/15-cpu.npz": "15b36fa60fad1bd19f38c13f4adbdd1747291c095345d4987d643e79433cbe3e",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/17-audio.npz": "6d7e32978adc8112e599eaf13cc694ad02885989be63b3a7de9b15af2cea2ec9",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/18-audio.npz": "10a5f09d0b10faa01476ea0f469eecd818c9521c74988af5cde9cf3146566bd0",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/20-audio.npz": "31ac1ab18c3f60b1c1590c3e04b3a3d595f12895efef183f0666767133c61a23",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/growth-1280-audio.npz": "63dd4a945ce9f83440fa55b346233016e797a7327d6d0edc39dea9a5027fffd7",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/growth-16640-audio.npz": "6fb0880a4ddb9a51d7f2830a79bdc5459d0489f2e693775e8e32bf10d71c3454",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/growth-7680-audio.npz": "5ad3358f90865f6758f69c3b82cc3f88b3c6b8df4a44a83420e54331ff696892",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/repeat-05-audio.npz": "d03f2ea7e4dcd68f586f2a595459d967e68f07701c8ec906920dd3fd6a56663f",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/direct.py": "91926db9a40fadb533233dcde632108c496ac3c60675d1bfb9c239df50909cfb",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/protocol.json": "8735f0246a6a8008e73cb919b3e10237ccb482e5af3e6f4958b7ede1ccc7eece",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/restoration.json": "f116dc0079a5012de5855fc8398a79067642596f64130a942a15796ebc590d07",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/study.py": "27638f5e782fc7167d0e31a0678bf5df9d1ede7a62cf37b5fb6b57fa49b0fcd3",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-long-target-regression-v1/regression.py": "faea4d85650fe4acde7263af5c1796fd0e0a7661e252478d912cfd64272199cf",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-long-target-regression-v2/protocol.json": "c8aca178606d59740bb9bc056a29972b490096bab848132ff281cdd8707e8414",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-sequence-contract-audit-v1/NEXT_EXPERIMENT.md": "0152091477de5b4f8bb7d23580f8cf17a25c2d49e8a71033c1e239fef49c99ea",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-sequence-contract-audit-v1/label-census.json": "b27aa46cf188f6e77804b88963da3985fc265ea791b4e6455765eed09ed23de4",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-sequence-contract-audit-v1/model-inventory.json": "c7d5aa156e8254ccd143f3a9ca381f71d1d9a27da3602d099751427518cfcfc6",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-sequence-contract-audit-v1/results.json": "a203758c00b6bf7ac28d0e2c2f4ba4e6f195608211636ce70fa888f01be8e33a",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-sequence-contract-audit-v1/verification.json": "1382ea127358d70d04452136353bff2474c21f3c97cd884ac09847f66017e327",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-tail20-preflight-v1/contract.py": "e5270944fea3d16e73fda57282c224846d97a8960a6b8c37c091548d8bf0cf47",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-tail20-preflight-v1/head-random.pt": "c0659d2128a089e0f24af312b36bfb9fac4d44c9a6ea13f07bf5d5399b0b8c21",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-tail20-preflight-v1/probe.py": "94d39b44f425c27799f11951379919249871dffd98d9bff483e43ab8f65f1f9c",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-tail20-preflight-v1/reference.py": "e5b1289dfc9b4dcd2dd4bdc7131066615b9041b799a7a247147239587bf1d08e",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-tail20-preflight-v1/tail_model.py": "c5c39bf36acc5c18f20d580dfeb4c613ddf581f090144f044795e87fb3b0fba8",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-tail20-preflight-v1/test_contract.py": "e20bee4634dcbbabdec42214d66242631eb3c68b09183e60761e3413fe8400f7",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-tail20-preflight-v1/tests.log": "c6a2ab0390d670babdd6a68b373e01149704c25246292c46ca045763125d66a6",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-tail20-preflight-v1/verify.py": "a6d70dbbb2416de93432fec62745c3316a386cf8a9afa09e77d073bc79148c9b",
+    "/Users/zengjice/Projects/hearlo/build/review/chinese-joint-supervision-v1/audio/210.wav": "a7cb8853bb7f1e9e0e7a0ccb1540442bb2c0ff0a673ff8379df8d19ad74706e4",
+    "/Users/zengjice/Projects/hearlo/build/review/chinese-joint-supervision-v1/audio/214.wav": "7b59472d41e713e4c9d5f9684048bb2acdadb5164a0f08ea4394e338396cc6f2",
+    "/Users/zengjice/Projects/hearlo/build/review/chinese-joint-supervision-v1/audio/219.wav": "623944c691e14b3a8dfbedcd1e3de6a4cd25fbdb3cc4eae9107616f89c0179ed",
+    "/Users/zengjice/Projects/hearlo/build/review/model-quality-pilot-v1/audio/05-zh.wav": "1e607a2ef16715db37ca921d2e953eb1dcdb2a559ee41d457d875883aad4499d",
+    "/Users/zengjice/Projects/hearlo/build/review/model-quality-pilot-v1/audio/11-zh.wav": "ff3dfd84c8349cce8ba0afa4e059e819f5ed88a547aa89276366f26fe4df648c",
+    "/Users/zengjice/Projects/hearlo/build/review/model-quality-pilot-v1/audio/15-zh.wav": "df86db29d2c2e86e004d383c5d11d81a5172d04dd70b2e5505973e3ea3648d7c"
+  },
+  "architecture": "Same official audio-only301state186376192parameterFP32/SDPA backbone,originalprocessor<=2s/80ms. Current-prefixsequence truncated at latest real center,leftzero26;newseed24random32state143828parametercausal64channelTCN outputs4source20msaction/pool bins. No language/vocabulary/transcript,training or quality claims.",
+  "snapshots": [
+    {
+      "path": "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/03-audio.npz",
+      "shape": [
+        26,
+        1024
+      ],
+      "dtype": "float32"
+    },
+    {
+      "path": "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/05-audio.npz",
+      "shape": [
+        26,
+        1024
+      ],
+      "dtype": "float32"
+    },
+    {
+      "path": "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/10-audio.npz",
+      "shape": [
+        26,
+        1024
+      ],
+      "dtype": "float32"
+    },
+    {
+      "path": "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/11-audio.npz",
+      "shape": [
+        26,
+        1024
+      ],
+      "dtype": "float32"
+    },
+    {
+      "path": "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/13-audio.npz",
+      "shape": [
+        26,
+        1024
+      ],
+      "dtype": "float32"
+    },
+    {
+      "path": "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/15-audio.npz",
+      "shape": [
+        26,
+        1024
+      ],
+      "dtype": "float32"
+    },
+    {
+      "path": "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/17-audio.npz",
+      "shape": [
+        26,
+        1024
+      ],
+      "dtype": "float32"
+    },
+    {
+      "path": "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/18-audio.npz",
+      "shape": [
+        26,
+        1024
+      ],
+      "dtype": "float32"
+    },
+    {
+      "path": "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/20-audio.npz",
+      "shape": [
+        26,
+        1024
+      ],
+      "dtype": "float32"
+    },
+    {
+      "path": "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/growth-1280-audio.npz",
+      "shape": [
+        7,
+        1024
+      ],
+      "dtype": "float32"
+    },
+    {
+      "path": "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/growth-16640-audio.npz",
+      "shape": [
+        14,
+        1024
+      ],
+      "dtype": "float32"
+    },
+    {
+      "path": "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/growth-7680-audio.npz",
+      "shape": [
+        7,
+        1024
+      ],
+      "dtype": "float32"
+    },
+    {
+      "path": "/Users/zengjice/Projects/hearlo/build/research/qwen3-asr-direct-prefix-v1/arrays/repeat-05-audio.npz",
+      "shape": [
+        26,
+        1024
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "cpu_reference_jobs": [
+    {
+      "id": "05",
+      "path": "/Users/zengjice/Projects/hearlo/build/review/model-quality-pilot-v1/audio/05-zh.wav",
+      "samples": 195360,
+      "sha256": "1e607a2ef16715db37ca921d2e953eb1dcdb2a559ee41d457d875883aad4499d",
+      "start": 162560,
+      "end": 194560,
+      "center": 193920,
+      "vector_index": 25,
+      "valid_mel": 200,
+      "vectors": 26
+    },
+    {
+      "id": "11",
+      "path": "/Users/zengjice/Projects/hearlo/build/review/model-quality-pilot-v1/audio/11-zh.wav",
+      "samples": 100800,
+      "sha256": "ff3dfd84c8349cce8ba0afa4e059e819f5ed88a547aa89276366f26fe4df648c",
+      "start": 67840,
+      "end": 99840,
+      "center": 99200,
+      "vector_index": 25,
+      "valid_mel": 200,
+      "vectors": 26
+    },
+    {
+      "id": "15",
+      "path": "/Users/zengjice/Projects/hearlo/build/review/model-quality-pilot-v1/audio/15-zh.wav",
+      "samples": 286080,
+      "sha256": "df86db29d2c2e86e004d383c5d11d81a5172d04dd70b2e5505973e3ea3648d7c",
+      "start": 253440,
+      "end": 285440,
+      "center": 284800,
+      "vector_index": 25,
+      "valid_mel": 200,
+      "vectors": 26
+    }
+  ],
+  "stream_jobs": [
+    {
+      "id": "p006",
+      "path": "/Users/zengjice/Projects/hearlo/build/review/chinese-joint-supervision-v1/audio/210.wav",
+      "sha256": "a7cb8853bb7f1e9e0e7a0ccb1540442bb2c0ff0a673ff8379df8d19ad74706e4",
+      "samples": 126880,
+      "split": "seen_research_development",
+      "intervals": [
+        {
+          "package_id": "chinese-joint-supervision-v1",
+          "candidate_id": "R1019_M1928_F_SPK1909.113.0",
+          "action": 1,
+          "clip_path": "/Users/zengjice/Projects/hearlo/build/review/chinese-joint-supervision-v1/audio/210.wav",
+          "audio_sha256": "a7cb8853bb7f1e9e0e7a0ccb1540442bb2c0ff0a673ff8379df8d19ad74706e4",
+          "recording": "R1019_M1928_F_SPK1909",
+          "speaker": "SPK1909",
+          "source_audio": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav",
+          "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+          "role": "development_candidate",
+          "selected_samples": [
+            26560,
+            32240
+          ],
+          "source_samples": [
+            8929760,
+            8935440
+          ],
+          "sample_rate": 16000,
+          "reviewers": [
+            "jarvis"
+          ],
+          "qualification": "primary_review_only"
+        },
+        {
+          "package_id": "chinese-joint-supervision-v1",
+          "candidate_id": "R1019_M1928_F_SPK1909.113.5",
+          "action": 1,
+          "clip_path": "/Users/zengjice/Projects/hearlo/build/review/chinese-joint-supervision-v1/audio/210.wav",
+          "audio_sha256": "a7cb8853bb7f1e9e0e7a0ccb1540442bb2c0ff0a673ff8379df8d19ad74706e4",
+          "recording": "R1019_M1928_F_SPK1909",
+          "speaker": "SPK1909",
+          "source_audio": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav",
+          "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+          "role": "development_candidate",
+          "selected_samples": [
+            47040,
+            51840
+          ],
+          "source_samples": [
+            8950240,
+            8955040
+          ],
+          "sample_rate": 16000,
+          "reviewers": [
+            "jarvis"
+          ],
+          "qualification": "primary_review_only"
+        }
+      ],
+      "points": [
+        {
+          "start": 0,
+          "end": 1280,
+          "center": 0,
+          "vector_index": 0,
+          "valid_mel": 50,
+          "vectors": 7,
+          "cell_start": 0,
+          "cell_end": 640
+        },
+        {
+          "start": 0,
+          "end": 2560,
+          "center": 1280,
+          "vector_index": 1,
+          "valid_mel": 50,
+          "vectors": 7,
+          "cell_start": 640,
+          "cell_end": 1920
+        },
+        {
+          "start": 0,
+          "end": 3840,
+          "center": 2560,
+          "vector_index": 2,
+          "valid_mel": 50,
+          "vectors": 7,
+          "cell_start": 1920,
+          "cell_end": 3200
+        },
+        {
+          "start": 0,
+          "end": 5120,
+          "center": 3840,
+          "vector_index": 3,
+          "valid_mel": 50,
+          "vectors": 7,
+          "cell_start": 3200,
+          "cell_end": 4480
+        },
+        {
+          "start": 0,
+          "end": 6400,
+          "center": 5120,
+          "vector_index": 4,
+          "valid_mel": 50,
+          "vectors": 7,
+          "cell_start": 4480,
+          "cell_end": 5760
+        },
+        {
+          "start": 0,
+          "end": 7680,
+          "center": 6400,
+          "vector_index": 5,
+          "valid_mel": 50,
+          "vectors": 7,
+          "cell_start": 5760,
+          "cell_end": 7040
+        },
+        {
+          "start": 0,
+          "end": 8960,
+          "center": 7680,
+          "vector_index": 6,
+          "valid_mel": 56,
+          "vectors": 7,
+          "cell_start": 7040,
+          "cell_end": 8320
+        },
+        {
+          "start": 0,
+          "end": 10240,
+          "center": 8960,
+          "vector_index": 7,
+          "valid_mel": 64,
+          "vectors": 8,
+          "cell_start": 8320,
+          "cell_end": 9600
+        },
+        {
+          "start": 0,
+          "end": 11520,
+          "center": 10240,
+          "vector_index": 8,
+          "valid_mel": 72,
+          "vectors": 9,
+          "cell_start": 9600,
+          "cell_end": 10880
+        },
+        {
+          "start": 0,
+          "end": 12800,
+          "center": 11520,
+          "vector_index": 9,
+          "valid_mel": 80,
+          "vectors": 10,
+          "cell_start": 10880,
+          "cell_end": 12160
+        },
+        {
+          "start": 0,
+          "end": 14080,
+          "center": 12800,
+          "vector_index": 10,
+          "valid_mel": 88,
+          "vectors": 11,
+          "cell_start": 12160,
+          "cell_end": 13440
+        },
+        {
+          "start": 0,
+          "end": 15360,
+          "center": 14080,
+          "vector_index": 11,
+          "valid_mel": 96,
+          "vectors": 12,
+          "cell_start": 13440,
+          "cell_end": 14720
+        },
+        {
+          "start": 0,
+          "end": 16640,
+          "center": 16000,
+          "vector_index": 13,
+          "valid_mel": 104,
+          "vectors": 14,
+          "cell_start": 15680,
+          "cell_end": 16640
+        },
+        {
+          "start": 0,
+          "end": 17920,
+          "center": 17280,
+          "vector_index": 14,
+          "valid_mel": 112,
+          "vectors": 15,
+          "cell_start": 16640,
+          "cell_end": 17920
+        },
+        {
+          "start": 0,
+          "end": 19200,
+          "center": 18560,
+          "vector_index": 15,
+          "valid_mel": 120,
+          "vectors": 16,
+          "cell_start": 17920,
+          "cell_end": 19200
+        },
+        {
+          "start": 0,
+          "end": 20480,
+          "center": 19840,
+          "vector_index": 16,
+          "valid_mel": 128,
+          "vectors": 17,
+          "cell_start": 19200,
+          "cell_end": 20480
+        },
+        {
+          "start": 0,
+          "end": 21760,
+          "center": 21120,
+          "vector_index": 17,
+          "valid_mel": 136,
+          "vectors": 18,
+          "cell_start": 20480,
+          "cell_end": 21760
+        },
+        {
+          "start": 0,
+          "end": 23040,
+          "center": 22400,
+          "vector_index": 18,
+          "valid_mel": 144,
+          "vectors": 19,
+          "cell_start": 21760,
+          "cell_end": 23040
+        },
+        {
+          "start": 0,
+          "end": 24320,
+          "center": 23680,
+          "vector_index": 19,
+          "valid_mel": 152,
+          "vectors": 20,
+          "cell_start": 23040,
+          "cell_end": 24320
+        },
+        {
+          "start": 0,
+          "end": 25600,
+          "center": 24960,
+          "vector_index": 20,
+          "valid_mel": 160,
+          "vectors": 21,
+          "cell_start": 24320,
+          "cell_end": 25600
+        },
+        {
+          "start": 0,
+          "end": 26880,
+          "center": 26240,
+          "vector_index": 21,
+          "valid_mel": 168,
+          "vectors": 22,
+          "cell_start": 25600,
+          "cell_end": 26880
+        },
+        {
+          "start": 0,
+          "end": 28160,
+          "center": 27520,
+          "vector_index": 22,
+          "valid_mel": 176,
+          "vectors": 23,
+          "cell_start": 26880,
+          "cell_end": 28160
+        },
+        {
+          "start": 0,
+          "end": 29440,
+          "center": 28800,
+          "vector_index": 23,
+          "valid_mel": 184,
+          "vectors": 24,
+          "cell_start": 28160,
+          "cell_end": 29440
+        },
+        {
+          "start": 0,
+          "end": 30720,
+          "center": 30080,
+          "vector_index": 24,
+          "valid_mel": 192,
+          "vectors": 25,
+          "cell_start": 29440,
+          "cell_end": 30720
+        },
+        {
+          "start": 0,
+          "end": 32000,
+          "center": 31360,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 30720,
+          "cell_end": 32000
+        },
+        {
+          "start": 1280,
+          "end": 33280,
+          "center": 32640,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 32000,
+          "cell_end": 33280
+        },
+        {
+          "start": 2560,
+          "end": 34560,
+          "center": 33920,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 33280,
+          "cell_end": 34560
+        },
+        {
+          "start": 3840,
+          "end": 35840,
+          "center": 35200,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 34560,
+          "cell_end": 35840
+        },
+        {
+          "start": 5120,
+          "end": 37120,
+          "center": 36480,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 35840,
+          "cell_end": 37120
+        },
+        {
+          "start": 6400,
+          "end": 38400,
+          "center": 37760,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 37120,
+          "cell_end": 38400
+        },
+        {
+          "start": 7680,
+          "end": 39680,
+          "center": 39040,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 38400,
+          "cell_end": 39680
+        },
+        {
+          "start": 8960,
+          "end": 40960,
+          "center": 40320,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 39680,
+          "cell_end": 40960
+        },
+        {
+          "start": 10240,
+          "end": 42240,
+          "center": 41600,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 40960,
+          "cell_end": 42240
+        },
+        {
+          "start": 11520,
+          "end": 43520,
+          "center": 42880,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 42240,
+          "cell_end": 43520
+        },
+        {
+          "start": 12800,
+          "end": 44800,
+          "center": 44160,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 43520,
+          "cell_end": 44800
+        },
+        {
+          "start": 14080,
+          "end": 46080,
+          "center": 45440,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 44800,
+          "cell_end": 46080
+        },
+        {
+          "start": 15360,
+          "end": 47360,
+          "center": 46720,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 46080,
+          "cell_end": 47360
+        },
+        {
+          "start": 16640,
+          "end": 48640,
+          "center": 48000,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 47360,
+          "cell_end": 48640
+        },
+        {
+          "start": 17920,
+          "end": 49920,
+          "center": 49280,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 48640,
+          "cell_end": 49920
+        },
+        {
+          "start": 19200,
+          "end": 51200,
+          "center": 50560,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 49920,
+          "cell_end": 51200
+        },
+        {
+          "start": 20480,
+          "end": 52480,
+          "center": 51840,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 51200,
+          "cell_end": 52480
+        },
+        {
+          "start": 21760,
+          "end": 53760,
+          "center": 53120,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 52480,
+          "cell_end": 53760
+        },
+        {
+          "start": 23040,
+          "end": 55040,
+          "center": 54400,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 53760,
+          "cell_end": 55040
+        },
+        {
+          "start": 24320,
+          "end": 56320,
+          "center": 55680,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 55040,
+          "cell_end": 56320
+        },
+        {
+          "start": 25600,
+          "end": 57600,
+          "center": 56960,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 56320,
+          "cell_end": 57600
+        },
+        {
+          "start": 26880,
+          "end": 58880,
+          "center": 58240,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 57600,
+          "cell_end": 58880
+        },
+        {
+          "start": 28160,
+          "end": 60160,
+          "center": 59520,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 58880,
+          "cell_end": 60160
+        },
+        {
+          "start": 29440,
+          "end": 61440,
+          "center": 60800,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 60160,
+          "cell_end": 61440
+        },
+        {
+          "start": 30720,
+          "end": 62720,
+          "center": 62080,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 61440,
+          "cell_end": 62720
+        },
+        {
+          "start": 32000,
+          "end": 64000,
+          "center": 63360,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 62720,
+          "cell_end": 64000
+        },
+        {
+          "start": 33280,
+          "end": 65280,
+          "center": 64640,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 64000,
+          "cell_end": 65280
+        },
+        {
+          "start": 34560,
+          "end": 66560,
+          "center": 65920,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 65280,
+          "cell_end": 66560
+        },
+        {
+          "start": 35840,
+          "end": 67840,
+          "center": 67200,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 66560,
+          "cell_end": 67840
+        },
+        {
+          "start": 37120,
+          "end": 69120,
+          "center": 68480,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 67840,
+          "cell_end": 69120
+        },
+        {
+          "start": 38400,
+          "end": 70400,
+          "center": 69760,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 69120,
+          "cell_end": 70400
+        },
+        {
+          "start": 39680,
+          "end": 71680,
+          "center": 71040,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 70400,
+          "cell_end": 71680
+        },
+        {
+          "start": 40960,
+          "end": 72960,
+          "center": 72320,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 71680,
+          "cell_end": 72960
+        },
+        {
+          "start": 42240,
+          "end": 74240,
+          "center": 73600,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 72960,
+          "cell_end": 74240
+        },
+        {
+          "start": 43520,
+          "end": 75520,
+          "center": 74880,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 74240,
+          "cell_end": 75520
+        },
+        {
+          "start": 44800,
+          "end": 76800,
+          "center": 76160,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 75520,
+          "cell_end": 76800
+        },
+        {
+          "start": 46080,
+          "end": 78080,
+          "center": 77440,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 76800,
+          "cell_end": 78080
+        },
+        {
+          "start": 47360,
+          "end": 79360,
+          "center": 78720,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 78080,
+          "cell_end": 79360
+        },
+        {
+          "start": 48640,
+          "end": 80640,
+          "center": 80000,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 79360,
+          "cell_end": 80640
+        },
+        {
+          "start": 49920,
+          "end": 81920,
+          "center": 81280,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 80640,
+          "cell_end": 81920
+        },
+        {
+          "start": 51200,
+          "end": 83200,
+          "center": 82560,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 81920,
+          "cell_end": 83200
+        },
+        {
+          "start": 52480,
+          "end": 84480,
+          "center": 83840,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 83200,
+          "cell_end": 84480
+        },
+        {
+          "start": 53760,
+          "end": 85760,
+          "center": 85120,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 84480,
+          "cell_end": 85760
+        },
+        {
+          "start": 55040,
+          "end": 87040,
+          "center": 86400,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 85760,
+          "cell_end": 87040
+        },
+        {
+          "start": 56320,
+          "end": 88320,
+          "center": 87680,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 87040,
+          "cell_end": 88320
+        },
+        {
+          "start": 57600,
+          "end": 89600,
+          "center": 88960,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 88320,
+          "cell_end": 89600
+        },
+        {
+          "start": 58880,
+          "end": 90880,
+          "center": 90240,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 89600,
+          "cell_end": 90880
+        },
+        {
+          "start": 60160,
+          "end": 92160,
+          "center": 91520,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 90880,
+          "cell_end": 92160
+        },
+        {
+          "start": 61440,
+          "end": 93440,
+          "center": 92800,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 92160,
+          "cell_end": 93440
+        },
+        {
+          "start": 62720,
+          "end": 94720,
+          "center": 94080,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 93440,
+          "cell_end": 94720
+        },
+        {
+          "start": 64000,
+          "end": 96000,
+          "center": 95360,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 94720,
+          "cell_end": 96000
+        },
+        {
+          "start": 65280,
+          "end": 97280,
+          "center": 96640,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 96000,
+          "cell_end": 97280
+        },
+        {
+          "start": 66560,
+          "end": 98560,
+          "center": 97920,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 97280,
+          "cell_end": 98560
+        },
+        {
+          "start": 67840,
+          "end": 99840,
+          "center": 99200,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 98560,
+          "cell_end": 99840
+        },
+        {
+          "start": 69120,
+          "end": 101120,
+          "center": 100480,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 99840,
+          "cell_end": 101120
+        },
+        {
+          "start": 70400,
+          "end": 102400,
+          "center": 101760,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 101120,
+          "cell_end": 102400
+        },
+        {
+          "start": 71680,
+          "end": 103680,
+          "center": 103040,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 102400,
+          "cell_end": 103680
+        },
+        {
+          "start": 72960,
+          "end": 104960,
+          "center": 104320,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 103680,
+          "cell_end": 104960
+        },
+        {
+          "start": 74240,
+          "end": 106240,
+          "center": 105600,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 104960,
+          "cell_end": 106240
+        },
+        {
+          "start": 75520,
+          "end": 107520,
+          "center": 106880,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 106240,
+          "cell_end": 107520
+        },
+        {
+          "start": 76800,
+          "end": 108800,
+          "center": 108160,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 107520,
+          "cell_end": 108800
+        },
+        {
+          "start": 78080,
+          "end": 110080,
+          "center": 109440,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 108800,
+          "cell_end": 110080
+        },
+        {
+          "start": 79360,
+          "end": 111360,
+          "center": 110720,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 110080,
+          "cell_end": 111360
+        },
+        {
+          "start": 80640,
+          "end": 112640,
+          "center": 112000,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 111360,
+          "cell_end": 112640
+        },
+        {
+          "start": 81920,
+          "end": 113920,
+          "center": 113280,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 112640,
+          "cell_end": 113920
+        },
+        {
+          "start": 83200,
+          "end": 115200,
+          "center": 114560,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 113920,
+          "cell_end": 115200
+        },
+        {
+          "start": 84480,
+          "end": 116480,
+          "center": 115840,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 115200,
+          "cell_end": 116480
+        },
+        {
+          "start": 85760,
+          "end": 117760,
+          "center": 117120,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 116480,
+          "cell_end": 117760
+        },
+        {
+          "start": 87040,
+          "end": 119040,
+          "center": 118400,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 117760,
+          "cell_end": 119040
+        },
+        {
+          "start": 88320,
+          "end": 120320,
+          "center": 119680,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 119040,
+          "cell_end": 120320
+        },
+        {
+          "start": 89600,
+          "end": 121600,
+          "center": 120960,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 120320,
+          "cell_end": 121600
+        },
+        {
+          "start": 90880,
+          "end": 122880,
+          "center": 122240,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 121600,
+          "cell_end": 122880
+        },
+        {
+          "start": 92160,
+          "end": 124160,
+          "center": 123520,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 122880,
+          "cell_end": 124160
+        },
+        {
+          "start": 93440,
+          "end": 125440,
+          "center": 124800,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 124160,
+          "cell_end": 125440
+        },
+        {
+          "start": 94720,
+          "end": 126720,
+          "center": 126080,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 125440,
+          "cell_end": 126720
+        }
+      ],
+      "reuse": null,
+      "gold_job": 179,
+      "long_targets": [
+        {
+          "package_id": "chinese-joint-supervision-v1",
+          "candidate_id": "R1019_M1928_F_SPK1909.113.0",
+          "action": 1,
+          "clip_path": "/Users/zengjice/Projects/hearlo/build/review/chinese-joint-supervision-v1/audio/210.wav",
+          "audio_sha256": "a7cb8853bb7f1e9e0e7a0ccb1540442bb2c0ff0a673ff8379df8d19ad74706e4",
+          "recording": "R1019_M1928_F_SPK1909",
+          "speaker": "SPK1909",
+          "source_audio": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav",
+          "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+          "role": "development_candidate",
+          "selected_samples": [
+            26560,
+            32240
+          ],
+          "source_samples": [
+            8929760,
+            8935440
+          ],
+          "sample_rate": 16000,
+          "reviewers": [
+            "jarvis"
+          ],
+          "qualification": "primary_review_only"
+        },
+        {
+          "package_id": "chinese-joint-supervision-v1",
+          "candidate_id": "R1019_M1928_F_SPK1909.113.5",
+          "action": 1,
+          "clip_path": "/Users/zengjice/Projects/hearlo/build/review/chinese-joint-supervision-v1/audio/210.wav",
+          "audio_sha256": "a7cb8853bb7f1e9e0e7a0ccb1540442bb2c0ff0a673ff8379df8d19ad74706e4",
+          "recording": "R1019_M1928_F_SPK1909",
+          "speaker": "SPK1909",
+          "source_audio": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav",
+          "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+          "role": "development_candidate",
+          "selected_samples": [
+            47040,
+            51840
+          ],
+          "source_samples": [
+            8950240,
+            8955040
+          ],
+          "sample_rate": 16000,
+          "reviewers": [
+            "jarvis"
+          ],
+          "qualification": "primary_review_only"
+        }
+      ]
+    },
+    {
+      "id": "p009",
+      "path": "/Users/zengjice/Projects/hearlo/build/review/chinese-joint-supervision-v1/audio/214.wav",
+      "sha256": "7b59472d41e713e4c9d5f9684048bb2acdadb5164a0f08ea4394e338396cc6f2",
+      "samples": 90880,
+      "split": "seen_research_development",
+      "intervals": [
+        {
+          "package_id": "chinese-joint-supervision-v1",
+          "candidate_id": "R1019_M1928_F_SPK1909.6.0",
+          "action": 1,
+          "clip_path": "/Users/zengjice/Projects/hearlo/build/review/chinese-joint-supervision-v1/audio/214.wav",
+          "audio_sha256": "7b59472d41e713e4c9d5f9684048bb2acdadb5164a0f08ea4394e338396cc6f2",
+          "recording": "R1019_M1928_F_SPK1909",
+          "speaker": "SPK1909",
+          "source_audio": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav",
+          "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+          "role": "development_candidate",
+          "selected_samples": [
+            26560,
+            32080
+          ],
+          "source_samples": [
+            847520,
+            853040
+          ],
+          "sample_rate": 16000,
+          "reviewers": [
+            "jarvis"
+          ],
+          "qualification": "primary_review_only"
+        }
+      ],
+      "points": [
+        {
+          "start": 0,
+          "end": 1280,
+          "center": 0,
+          "vector_index": 0,
+          "valid_mel": 50,
+          "vectors": 7,
+          "cell_start": 0,
+          "cell_end": 640
+        },
+        {
+          "start": 0,
+          "end": 2560,
+          "center": 1280,
+          "vector_index": 1,
+          "valid_mel": 50,
+          "vectors": 7,
+          "cell_start": 640,
+          "cell_end": 1920
+        },
+        {
+          "start": 0,
+          "end": 3840,
+          "center": 2560,
+          "vector_index": 2,
+          "valid_mel": 50,
+          "vectors": 7,
+          "cell_start": 1920,
+          "cell_end": 3200
+        },
+        {
+          "start": 0,
+          "end": 5120,
+          "center": 3840,
+          "vector_index": 3,
+          "valid_mel": 50,
+          "vectors": 7,
+          "cell_start": 3200,
+          "cell_end": 4480
+        },
+        {
+          "start": 0,
+          "end": 6400,
+          "center": 5120,
+          "vector_index": 4,
+          "valid_mel": 50,
+          "vectors": 7,
+          "cell_start": 4480,
+          "cell_end": 5760
+        },
+        {
+          "start": 0,
+          "end": 7680,
+          "center": 6400,
+          "vector_index": 5,
+          "valid_mel": 50,
+          "vectors": 7,
+          "cell_start": 5760,
+          "cell_end": 7040
+        },
+        {
+          "start": 0,
+          "end": 8960,
+          "center": 7680,
+          "vector_index": 6,
+          "valid_mel": 56,
+          "vectors": 7,
+          "cell_start": 7040,
+          "cell_end": 8320
+        },
+        {
+          "start": 0,
+          "end": 10240,
+          "center": 8960,
+          "vector_index": 7,
+          "valid_mel": 64,
+          "vectors": 8,
+          "cell_start": 8320,
+          "cell_end": 9600
+        },
+        {
+          "start": 0,
+          "end": 11520,
+          "center": 10240,
+          "vector_index": 8,
+          "valid_mel": 72,
+          "vectors": 9,
+          "cell_start": 9600,
+          "cell_end": 10880
+        },
+        {
+          "start": 0,
+          "end": 12800,
+          "center": 11520,
+          "vector_index": 9,
+          "valid_mel": 80,
+          "vectors": 10,
+          "cell_start": 10880,
+          "cell_end": 12160
+        },
+        {
+          "start": 0,
+          "end": 14080,
+          "center": 12800,
+          "vector_index": 10,
+          "valid_mel": 88,
+          "vectors": 11,
+          "cell_start": 12160,
+          "cell_end": 13440
+        },
+        {
+          "start": 0,
+          "end": 15360,
+          "center": 14080,
+          "vector_index": 11,
+          "valid_mel": 96,
+          "vectors": 12,
+          "cell_start": 13440,
+          "cell_end": 14720
+        },
+        {
+          "start": 0,
+          "end": 16640,
+          "center": 16000,
+          "vector_index": 13,
+          "valid_mel": 104,
+          "vectors": 14,
+          "cell_start": 15680,
+          "cell_end": 16640
+        },
+        {
+          "start": 0,
+          "end": 17920,
+          "center": 17280,
+          "vector_index": 14,
+          "valid_mel": 112,
+          "vectors": 15,
+          "cell_start": 16640,
+          "cell_end": 17920
+        },
+        {
+          "start": 0,
+          "end": 19200,
+          "center": 18560,
+          "vector_index": 15,
+          "valid_mel": 120,
+          "vectors": 16,
+          "cell_start": 17920,
+          "cell_end": 19200
+        },
+        {
+          "start": 0,
+          "end": 20480,
+          "center": 19840,
+          "vector_index": 16,
+          "valid_mel": 128,
+          "vectors": 17,
+          "cell_start": 19200,
+          "cell_end": 20480
+        },
+        {
+          "start": 0,
+          "end": 21760,
+          "center": 21120,
+          "vector_index": 17,
+          "valid_mel": 136,
+          "vectors": 18,
+          "cell_start": 20480,
+          "cell_end": 21760
+        },
+        {
+          "start": 0,
+          "end": 23040,
+          "center": 22400,
+          "vector_index": 18,
+          "valid_mel": 144,
+          "vectors": 19,
+          "cell_start": 21760,
+          "cell_end": 23040
+        },
+        {
+          "start": 0,
+          "end": 24320,
+          "center": 23680,
+          "vector_index": 19,
+          "valid_mel": 152,
+          "vectors": 20,
+          "cell_start": 23040,
+          "cell_end": 24320
+        },
+        {
+          "start": 0,
+          "end": 25600,
+          "center": 24960,
+          "vector_index": 20,
+          "valid_mel": 160,
+          "vectors": 21,
+          "cell_start": 24320,
+          "cell_end": 25600
+        },
+        {
+          "start": 0,
+          "end": 26880,
+          "center": 26240,
+          "vector_index": 21,
+          "valid_mel": 168,
+          "vectors": 22,
+          "cell_start": 25600,
+          "cell_end": 26880
+        },
+        {
+          "start": 0,
+          "end": 28160,
+          "center": 27520,
+          "vector_index": 22,
+          "valid_mel": 176,
+          "vectors": 23,
+          "cell_start": 26880,
+          "cell_end": 28160
+        },
+        {
+          "start": 0,
+          "end": 29440,
+          "center": 28800,
+          "vector_index": 23,
+          "valid_mel": 184,
+          "vectors": 24,
+          "cell_start": 28160,
+          "cell_end": 29440
+        },
+        {
+          "start": 0,
+          "end": 30720,
+          "center": 30080,
+          "vector_index": 24,
+          "valid_mel": 192,
+          "vectors": 25,
+          "cell_start": 29440,
+          "cell_end": 30720
+        },
+        {
+          "start": 0,
+          "end": 32000,
+          "center": 31360,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 30720,
+          "cell_end": 32000
+        },
+        {
+          "start": 1280,
+          "end": 33280,
+          "center": 32640,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 32000,
+          "cell_end": 33280
+        },
+        {
+          "start": 2560,
+          "end": 34560,
+          "center": 33920,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 33280,
+          "cell_end": 34560
+        },
+        {
+          "start": 3840,
+          "end": 35840,
+          "center": 35200,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 34560,
+          "cell_end": 35840
+        },
+        {
+          "start": 5120,
+          "end": 37120,
+          "center": 36480,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 35840,
+          "cell_end": 37120
+        },
+        {
+          "start": 6400,
+          "end": 38400,
+          "center": 37760,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 37120,
+          "cell_end": 38400
+        },
+        {
+          "start": 7680,
+          "end": 39680,
+          "center": 39040,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 38400,
+          "cell_end": 39680
+        },
+        {
+          "start": 8960,
+          "end": 40960,
+          "center": 40320,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 39680,
+          "cell_end": 40960
+        },
+        {
+          "start": 10240,
+          "end": 42240,
+          "center": 41600,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 40960,
+          "cell_end": 42240
+        },
+        {
+          "start": 11520,
+          "end": 43520,
+          "center": 42880,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 42240,
+          "cell_end": 43520
+        },
+        {
+          "start": 12800,
+          "end": 44800,
+          "center": 44160,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 43520,
+          "cell_end": 44800
+        },
+        {
+          "start": 14080,
+          "end": 46080,
+          "center": 45440,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 44800,
+          "cell_end": 46080
+        },
+        {
+          "start": 15360,
+          "end": 47360,
+          "center": 46720,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 46080,
+          "cell_end": 47360
+        },
+        {
+          "start": 16640,
+          "end": 48640,
+          "center": 48000,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 47360,
+          "cell_end": 48640
+        },
+        {
+          "start": 17920,
+          "end": 49920,
+          "center": 49280,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 48640,
+          "cell_end": 49920
+        },
+        {
+          "start": 19200,
+          "end": 51200,
+          "center": 50560,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 49920,
+          "cell_end": 51200
+        },
+        {
+          "start": 20480,
+          "end": 52480,
+          "center": 51840,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 51200,
+          "cell_end": 52480
+        },
+        {
+          "start": 21760,
+          "end": 53760,
+          "center": 53120,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 52480,
+          "cell_end": 53760
+        },
+        {
+          "start": 23040,
+          "end": 55040,
+          "center": 54400,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 53760,
+          "cell_end": 55040
+        },
+        {
+          "start": 24320,
+          "end": 56320,
+          "center": 55680,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 55040,
+          "cell_end": 56320
+        },
+        {
+          "start": 25600,
+          "end": 57600,
+          "center": 56960,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 56320,
+          "cell_end": 57600
+        },
+        {
+          "start": 26880,
+          "end": 58880,
+          "center": 58240,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 57600,
+          "cell_end": 58880
+        },
+        {
+          "start": 28160,
+          "end": 60160,
+          "center": 59520,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 58880,
+          "cell_end": 60160
+        },
+        {
+          "start": 29440,
+          "end": 61440,
+          "center": 60800,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 60160,
+          "cell_end": 61440
+        },
+        {
+          "start": 30720,
+          "end": 62720,
+          "center": 62080,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 61440,
+          "cell_end": 62720
+        },
+        {
+          "start": 32000,
+          "end": 64000,
+          "center": 63360,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 62720,
+          "cell_end": 64000
+        },
+        {
+          "start": 33280,
+          "end": 65280,
+          "center": 64640,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 64000,
+          "cell_end": 65280
+        },
+        {
+          "start": 34560,
+          "end": 66560,
+          "center": 65920,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 65280,
+          "cell_end": 66560
+        },
+        {
+          "start": 35840,
+          "end": 67840,
+          "center": 67200,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 66560,
+          "cell_end": 67840
+        },
+        {
+          "start": 37120,
+          "end": 69120,
+          "center": 68480,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 67840,
+          "cell_end": 69120
+        },
+        {
+          "start": 38400,
+          "end": 70400,
+          "center": 69760,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 69120,
+          "cell_end": 70400
+        },
+        {
+          "start": 39680,
+          "end": 71680,
+          "center": 71040,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 70400,
+          "cell_end": 71680
+        },
+        {
+          "start": 40960,
+          "end": 72960,
+          "center": 72320,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 71680,
+          "cell_end": 72960
+        },
+        {
+          "start": 42240,
+          "end": 74240,
+          "center": 73600,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 72960,
+          "cell_end": 74240
+        },
+        {
+          "start": 43520,
+          "end": 75520,
+          "center": 74880,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 74240,
+          "cell_end": 75520
+        },
+        {
+          "start": 44800,
+          "end": 76800,
+          "center": 76160,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 75520,
+          "cell_end": 76800
+        },
+        {
+          "start": 46080,
+          "end": 78080,
+          "center": 77440,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 76800,
+          "cell_end": 78080
+        },
+        {
+          "start": 47360,
+          "end": 79360,
+          "center": 78720,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 78080,
+          "cell_end": 79360
+        },
+        {
+          "start": 48640,
+          "end": 80640,
+          "center": 80000,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 79360,
+          "cell_end": 80640
+        },
+        {
+          "start": 49920,
+          "end": 81920,
+          "center": 81280,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 80640,
+          "cell_end": 81920
+        },
+        {
+          "start": 51200,
+          "end": 83200,
+          "center": 82560,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 81920,
+          "cell_end": 83200
+        },
+        {
+          "start": 52480,
+          "end": 84480,
+          "center": 83840,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 83200,
+          "cell_end": 84480
+        },
+        {
+          "start": 53760,
+          "end": 85760,
+          "center": 85120,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 84480,
+          "cell_end": 85760
+        },
+        {
+          "start": 55040,
+          "end": 87040,
+          "center": 86400,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 85760,
+          "cell_end": 87040
+        },
+        {
+          "start": 56320,
+          "end": 88320,
+          "center": 87680,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 87040,
+          "cell_end": 88320
+        },
+        {
+          "start": 57600,
+          "end": 89600,
+          "center": 88960,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 88320,
+          "cell_end": 89600
+        },
+        {
+          "start": 58880,
+          "end": 90880,
+          "center": 90240,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 89600,
+          "cell_end": 90880
+        }
+      ],
+      "reuse": null,
+      "gold_job": 182,
+      "long_targets": [
+        {
+          "package_id": "chinese-joint-supervision-v1",
+          "candidate_id": "R1019_M1928_F_SPK1909.6.0",
+          "action": 1,
+          "clip_path": "/Users/zengjice/Projects/hearlo/build/review/chinese-joint-supervision-v1/audio/214.wav",
+          "audio_sha256": "7b59472d41e713e4c9d5f9684048bb2acdadb5164a0f08ea4394e338396cc6f2",
+          "recording": "R1019_M1928_F_SPK1909",
+          "speaker": "SPK1909",
+          "source_audio": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav",
+          "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+          "role": "development_candidate",
+          "selected_samples": [
+            26560,
+            32080
+          ],
+          "source_samples": [
+            847520,
+            853040
+          ],
+          "sample_rate": 16000,
+          "reviewers": [
+            "jarvis"
+          ],
+          "qualification": "primary_review_only"
+        }
+      ]
+    },
+    {
+      "id": "p014",
+      "path": "/Users/zengjice/Projects/hearlo/build/review/chinese-joint-supervision-v1/audio/219.wav",
+      "sha256": "623944c691e14b3a8dfbedcd1e3de6a4cd25fbdb3cc4eae9107616f89c0179ed",
+      "samples": 124480,
+      "split": "seen_research_development",
+      "intervals": [
+        {
+          "package_id": "chinese-joint-supervision-v1",
+          "candidate_id": "R1019_M1928_F_SPK1909.49.3",
+          "action": 1,
+          "clip_path": "/Users/zengjice/Projects/hearlo/build/review/chinese-joint-supervision-v1/audio/219.wav",
+          "audio_sha256": "623944c691e14b3a8dfbedcd1e3de6a4cd25fbdb3cc4eae9107616f89c0179ed",
+          "recording": "R1019_M1928_F_SPK1909",
+          "speaker": "SPK1909",
+          "source_audio": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav",
+          "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+          "role": "development_candidate",
+          "selected_samples": [
+            34240,
+            39680
+          ],
+          "source_samples": [
+            4002240,
+            4007680
+          ],
+          "sample_rate": 16000,
+          "reviewers": [
+            "jarvis"
+          ],
+          "qualification": "primary_review_only"
+        }
+      ],
+      "points": [
+        {
+          "start": 0,
+          "end": 1280,
+          "center": 0,
+          "vector_index": 0,
+          "valid_mel": 50,
+          "vectors": 7,
+          "cell_start": 0,
+          "cell_end": 640
+        },
+        {
+          "start": 0,
+          "end": 2560,
+          "center": 1280,
+          "vector_index": 1,
+          "valid_mel": 50,
+          "vectors": 7,
+          "cell_start": 640,
+          "cell_end": 1920
+        },
+        {
+          "start": 0,
+          "end": 3840,
+          "center": 2560,
+          "vector_index": 2,
+          "valid_mel": 50,
+          "vectors": 7,
+          "cell_start": 1920,
+          "cell_end": 3200
+        },
+        {
+          "start": 0,
+          "end": 5120,
+          "center": 3840,
+          "vector_index": 3,
+          "valid_mel": 50,
+          "vectors": 7,
+          "cell_start": 3200,
+          "cell_end": 4480
+        },
+        {
+          "start": 0,
+          "end": 6400,
+          "center": 5120,
+          "vector_index": 4,
+          "valid_mel": 50,
+          "vectors": 7,
+          "cell_start": 4480,
+          "cell_end": 5760
+        },
+        {
+          "start": 0,
+          "end": 7680,
+          "center": 6400,
+          "vector_index": 5,
+          "valid_mel": 50,
+          "vectors": 7,
+          "cell_start": 5760,
+          "cell_end": 7040
+        },
+        {
+          "start": 0,
+          "end": 8960,
+          "center": 7680,
+          "vector_index": 6,
+          "valid_mel": 56,
+          "vectors": 7,
+          "cell_start": 7040,
+          "cell_end": 8320
+        },
+        {
+          "start": 0,
+          "end": 10240,
+          "center": 8960,
+          "vector_index": 7,
+          "valid_mel": 64,
+          "vectors": 8,
+          "cell_start": 8320,
+          "cell_end": 9600
+        },
+        {
+          "start": 0,
+          "end": 11520,
+          "center": 10240,
+          "vector_index": 8,
+          "valid_mel": 72,
+          "vectors": 9,
+          "cell_start": 9600,
+          "cell_end": 10880
+        },
+        {
+          "start": 0,
+          "end": 12800,
+          "center": 11520,
+          "vector_index": 9,
+          "valid_mel": 80,
+          "vectors": 10,
+          "cell_start": 10880,
+          "cell_end": 12160
+        },
+        {
+          "start": 0,
+          "end": 14080,
+          "center": 12800,
+          "vector_index": 10,
+          "valid_mel": 88,
+          "vectors": 11,
+          "cell_start": 12160,
+          "cell_end": 13440
+        },
+        {
+          "start": 0,
+          "end": 15360,
+          "center": 14080,
+          "vector_index": 11,
+          "valid_mel": 96,
+          "vectors": 12,
+          "cell_start": 13440,
+          "cell_end": 14720
+        },
+        {
+          "start": 0,
+          "end": 16640,
+          "center": 16000,
+          "vector_index": 13,
+          "valid_mel": 104,
+          "vectors": 14,
+          "cell_start": 15680,
+          "cell_end": 16640
+        },
+        {
+          "start": 0,
+          "end": 17920,
+          "center": 17280,
+          "vector_index": 14,
+          "valid_mel": 112,
+          "vectors": 15,
+          "cell_start": 16640,
+          "cell_end": 17920
+        },
+        {
+          "start": 0,
+          "end": 19200,
+          "center": 18560,
+          "vector_index": 15,
+          "valid_mel": 120,
+          "vectors": 16,
+          "cell_start": 17920,
+          "cell_end": 19200
+        },
+        {
+          "start": 0,
+          "end": 20480,
+          "center": 19840,
+          "vector_index": 16,
+          "valid_mel": 128,
+          "vectors": 17,
+          "cell_start": 19200,
+          "cell_end": 20480
+        },
+        {
+          "start": 0,
+          "end": 21760,
+          "center": 21120,
+          "vector_index": 17,
+          "valid_mel": 136,
+          "vectors": 18,
+          "cell_start": 20480,
+          "cell_end": 21760
+        },
+        {
+          "start": 0,
+          "end": 23040,
+          "center": 22400,
+          "vector_index": 18,
+          "valid_mel": 144,
+          "vectors": 19,
+          "cell_start": 21760,
+          "cell_end": 23040
+        },
+        {
+          "start": 0,
+          "end": 24320,
+          "center": 23680,
+          "vector_index": 19,
+          "valid_mel": 152,
+          "vectors": 20,
+          "cell_start": 23040,
+          "cell_end": 24320
+        },
+        {
+          "start": 0,
+          "end": 25600,
+          "center": 24960,
+          "vector_index": 20,
+          "valid_mel": 160,
+          "vectors": 21,
+          "cell_start": 24320,
+          "cell_end": 25600
+        },
+        {
+          "start": 0,
+          "end": 26880,
+          "center": 26240,
+          "vector_index": 21,
+          "valid_mel": 168,
+          "vectors": 22,
+          "cell_start": 25600,
+          "cell_end": 26880
+        },
+        {
+          "start": 0,
+          "end": 28160,
+          "center": 27520,
+          "vector_index": 22,
+          "valid_mel": 176,
+          "vectors": 23,
+          "cell_start": 26880,
+          "cell_end": 28160
+        },
+        {
+          "start": 0,
+          "end": 29440,
+          "center": 28800,
+          "vector_index": 23,
+          "valid_mel": 184,
+          "vectors": 24,
+          "cell_start": 28160,
+          "cell_end": 29440
+        },
+        {
+          "start": 0,
+          "end": 30720,
+          "center": 30080,
+          "vector_index": 24,
+          "valid_mel": 192,
+          "vectors": 25,
+          "cell_start": 29440,
+          "cell_end": 30720
+        },
+        {
+          "start": 0,
+          "end": 32000,
+          "center": 31360,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 30720,
+          "cell_end": 32000
+        },
+        {
+          "start": 1280,
+          "end": 33280,
+          "center": 32640,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 32000,
+          "cell_end": 33280
+        },
+        {
+          "start": 2560,
+          "end": 34560,
+          "center": 33920,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 33280,
+          "cell_end": 34560
+        },
+        {
+          "start": 3840,
+          "end": 35840,
+          "center": 35200,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 34560,
+          "cell_end": 35840
+        },
+        {
+          "start": 5120,
+          "end": 37120,
+          "center": 36480,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 35840,
+          "cell_end": 37120
+        },
+        {
+          "start": 6400,
+          "end": 38400,
+          "center": 37760,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 37120,
+          "cell_end": 38400
+        },
+        {
+          "start": 7680,
+          "end": 39680,
+          "center": 39040,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 38400,
+          "cell_end": 39680
+        },
+        {
+          "start": 8960,
+          "end": 40960,
+          "center": 40320,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 39680,
+          "cell_end": 40960
+        },
+        {
+          "start": 10240,
+          "end": 42240,
+          "center": 41600,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 40960,
+          "cell_end": 42240
+        },
+        {
+          "start": 11520,
+          "end": 43520,
+          "center": 42880,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 42240,
+          "cell_end": 43520
+        },
+        {
+          "start": 12800,
+          "end": 44800,
+          "center": 44160,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 43520,
+          "cell_end": 44800
+        },
+        {
+          "start": 14080,
+          "end": 46080,
+          "center": 45440,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 44800,
+          "cell_end": 46080
+        },
+        {
+          "start": 15360,
+          "end": 47360,
+          "center": 46720,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 46080,
+          "cell_end": 47360
+        },
+        {
+          "start": 16640,
+          "end": 48640,
+          "center": 48000,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 47360,
+          "cell_end": 48640
+        },
+        {
+          "start": 17920,
+          "end": 49920,
+          "center": 49280,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 48640,
+          "cell_end": 49920
+        },
+        {
+          "start": 19200,
+          "end": 51200,
+          "center": 50560,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 49920,
+          "cell_end": 51200
+        },
+        {
+          "start": 20480,
+          "end": 52480,
+          "center": 51840,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 51200,
+          "cell_end": 52480
+        },
+        {
+          "start": 21760,
+          "end": 53760,
+          "center": 53120,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 52480,
+          "cell_end": 53760
+        },
+        {
+          "start": 23040,
+          "end": 55040,
+          "center": 54400,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 53760,
+          "cell_end": 55040
+        },
+        {
+          "start": 24320,
+          "end": 56320,
+          "center": 55680,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 55040,
+          "cell_end": 56320
+        },
+        {
+          "start": 25600,
+          "end": 57600,
+          "center": 56960,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 56320,
+          "cell_end": 57600
+        },
+        {
+          "start": 26880,
+          "end": 58880,
+          "center": 58240,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 57600,
+          "cell_end": 58880
+        },
+        {
+          "start": 28160,
+          "end": 60160,
+          "center": 59520,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 58880,
+          "cell_end": 60160
+        },
+        {
+          "start": 29440,
+          "end": 61440,
+          "center": 60800,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 60160,
+          "cell_end": 61440
+        },
+        {
+          "start": 30720,
+          "end": 62720,
+          "center": 62080,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 61440,
+          "cell_end": 62720
+        },
+        {
+          "start": 32000,
+          "end": 64000,
+          "center": 63360,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 62720,
+          "cell_end": 64000
+        },
+        {
+          "start": 33280,
+          "end": 65280,
+          "center": 64640,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 64000,
+          "cell_end": 65280
+        },
+        {
+          "start": 34560,
+          "end": 66560,
+          "center": 65920,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 65280,
+          "cell_end": 66560
+        },
+        {
+          "start": 35840,
+          "end": 67840,
+          "center": 67200,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 66560,
+          "cell_end": 67840
+        },
+        {
+          "start": 37120,
+          "end": 69120,
+          "center": 68480,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 67840,
+          "cell_end": 69120
+        },
+        {
+          "start": 38400,
+          "end": 70400,
+          "center": 69760,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 69120,
+          "cell_end": 70400
+        },
+        {
+          "start": 39680,
+          "end": 71680,
+          "center": 71040,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 70400,
+          "cell_end": 71680
+        },
+        {
+          "start": 40960,
+          "end": 72960,
+          "center": 72320,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 71680,
+          "cell_end": 72960
+        },
+        {
+          "start": 42240,
+          "end": 74240,
+          "center": 73600,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 72960,
+          "cell_end": 74240
+        },
+        {
+          "start": 43520,
+          "end": 75520,
+          "center": 74880,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 74240,
+          "cell_end": 75520
+        },
+        {
+          "start": 44800,
+          "end": 76800,
+          "center": 76160,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 75520,
+          "cell_end": 76800
+        },
+        {
+          "start": 46080,
+          "end": 78080,
+          "center": 77440,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 76800,
+          "cell_end": 78080
+        },
+        {
+          "start": 47360,
+          "end": 79360,
+          "center": 78720,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 78080,
+          "cell_end": 79360
+        },
+        {
+          "start": 48640,
+          "end": 80640,
+          "center": 80000,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 79360,
+          "cell_end": 80640
+        },
+        {
+          "start": 49920,
+          "end": 81920,
+          "center": 81280,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 80640,
+          "cell_end": 81920
+        },
+        {
+          "start": 51200,
+          "end": 83200,
+          "center": 82560,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 81920,
+          "cell_end": 83200
+        },
+        {
+          "start": 52480,
+          "end": 84480,
+          "center": 83840,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 83200,
+          "cell_end": 84480
+        },
+        {
+          "start": 53760,
+          "end": 85760,
+          "center": 85120,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 84480,
+          "cell_end": 85760
+        },
+        {
+          "start": 55040,
+          "end": 87040,
+          "center": 86400,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 85760,
+          "cell_end": 87040
+        },
+        {
+          "start": 56320,
+          "end": 88320,
+          "center": 87680,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 87040,
+          "cell_end": 88320
+        },
+        {
+          "start": 57600,
+          "end": 89600,
+          "center": 88960,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 88320,
+          "cell_end": 89600
+        },
+        {
+          "start": 58880,
+          "end": 90880,
+          "center": 90240,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 89600,
+          "cell_end": 90880
+        },
+        {
+          "start": 60160,
+          "end": 92160,
+          "center": 91520,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 90880,
+          "cell_end": 92160
+        },
+        {
+          "start": 61440,
+          "end": 93440,
+          "center": 92800,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 92160,
+          "cell_end": 93440
+        },
+        {
+          "start": 62720,
+          "end": 94720,
+          "center": 94080,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 93440,
+          "cell_end": 94720
+        },
+        {
+          "start": 64000,
+          "end": 96000,
+          "center": 95360,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 94720,
+          "cell_end": 96000
+        },
+        {
+          "start": 65280,
+          "end": 97280,
+          "center": 96640,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 96000,
+          "cell_end": 97280
+        },
+        {
+          "start": 66560,
+          "end": 98560,
+          "center": 97920,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 97280,
+          "cell_end": 98560
+        },
+        {
+          "start": 67840,
+          "end": 99840,
+          "center": 99200,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 98560,
+          "cell_end": 99840
+        },
+        {
+          "start": 69120,
+          "end": 101120,
+          "center": 100480,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 99840,
+          "cell_end": 101120
+        },
+        {
+          "start": 70400,
+          "end": 102400,
+          "center": 101760,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 101120,
+          "cell_end": 102400
+        },
+        {
+          "start": 71680,
+          "end": 103680,
+          "center": 103040,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 102400,
+          "cell_end": 103680
+        },
+        {
+          "start": 72960,
+          "end": 104960,
+          "center": 104320,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 103680,
+          "cell_end": 104960
+        },
+        {
+          "start": 74240,
+          "end": 106240,
+          "center": 105600,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 104960,
+          "cell_end": 106240
+        },
+        {
+          "start": 75520,
+          "end": 107520,
+          "center": 106880,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 106240,
+          "cell_end": 107520
+        },
+        {
+          "start": 76800,
+          "end": 108800,
+          "center": 108160,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 107520,
+          "cell_end": 108800
+        },
+        {
+          "start": 78080,
+          "end": 110080,
+          "center": 109440,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 108800,
+          "cell_end": 110080
+        },
+        {
+          "start": 79360,
+          "end": 111360,
+          "center": 110720,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 110080,
+          "cell_end": 111360
+        },
+        {
+          "start": 80640,
+          "end": 112640,
+          "center": 112000,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 111360,
+          "cell_end": 112640
+        },
+        {
+          "start": 81920,
+          "end": 113920,
+          "center": 113280,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 112640,
+          "cell_end": 113920
+        },
+        {
+          "start": 83200,
+          "end": 115200,
+          "center": 114560,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 113920,
+          "cell_end": 115200
+        },
+        {
+          "start": 84480,
+          "end": 116480,
+          "center": 115840,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 115200,
+          "cell_end": 116480
+        },
+        {
+          "start": 85760,
+          "end": 117760,
+          "center": 117120,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 116480,
+          "cell_end": 117760
+        },
+        {
+          "start": 87040,
+          "end": 119040,
+          "center": 118400,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 117760,
+          "cell_end": 119040
+        },
+        {
+          "start": 88320,
+          "end": 120320,
+          "center": 119680,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 119040,
+          "cell_end": 120320
+        },
+        {
+          "start": 89600,
+          "end": 121600,
+          "center": 120960,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 120320,
+          "cell_end": 121600
+        },
+        {
+          "start": 90880,
+          "end": 122880,
+          "center": 122240,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 121600,
+          "cell_end": 122880
+        },
+        {
+          "start": 92160,
+          "end": 124160,
+          "center": 123520,
+          "vector_index": 25,
+          "valid_mel": 200,
+          "vectors": 26,
+          "cell_start": 122880,
+          "cell_end": 124160
+        }
+      ],
+      "reuse": null,
+      "gold_job": 187,
+      "long_targets": [
+        {
+          "package_id": "chinese-joint-supervision-v1",
+          "candidate_id": "R1019_M1928_F_SPK1909.49.3",
+          "action": 1,
+          "clip_path": "/Users/zengjice/Projects/hearlo/build/review/chinese-joint-supervision-v1/audio/219.wav",
+          "audio_sha256": "623944c691e14b3a8dfbedcd1e3de6a4cd25fbdb3cc4eae9107616f89c0179ed",
+          "recording": "R1019_M1928_F_SPK1909",
+          "speaker": "SPK1909",
+          "source_audio": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav",
+          "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+          "role": "development_candidate",
+          "selected_samples": [
+            34240,
+            39680
+          ],
+          "source_samples": [
+            4002240,
+            4007680
+          ],
+          "sample_rate": 16000,
+          "reviewers": [
+            "jarvis"
+          ],
+          "qualification": "primary_review_only"
+        }
+      ]
+    }
+  ],
+  "planned_calls": {
+    "head_only_cpu": 15,
+    "head_only_mps": 13,
+    "pipeline_cpu": 3,
+    "pipeline_mps": 273,
+    "encoder_cpu": 3,
+    "encoder_mps": 273,
+    "stream_prefixes": 267
+  },
+  "model_scope": "ThreeCPU05/11/15andthreeMPSreferences;threeMPSwarmups;all267prefixesof3actualpubliclong-targetclips at80ms cadence. Exactly13CPU/MPSheadonlysnapshotpairs and2extraCPUcausalitychanges. Everyforwardlogged beforecall;source267/21.36s+30msEOFkept,not full49-modelinference.",
+  "clock": "Freshprocessor+deviceinput+audio+head+softmax/CPUreadout+diagnosticfullfeaturecopy measured together. Source-zero/arrival/start/end recorded;queue wait andcold/growthincluded,none skipped. Head-only math and file compression occur outside compute but can affect subsequent real scheduling;no independent percentile addition. No physical playback/IPC proof.",
+  "oracle": "Only four reviewed long targets may select whole20msbins;allunknown/KEEPprotected. Original49goldjobs/24targets/26KEEP/seen-zero retained in score bookkeeping;only3longclips have new actual clocks. Other46 receive no oracle commands bydefinition,not modelprotection/timing evidence. Comparezero-computeandmeasured-availability C++gain/independentmath,original30msconfirm/100msbuffer/-18dB.",
+  "decision": "Numeric/source/state failures stop immediately. CandidateF0screen requires newest20msbin oldest-source-ageP95<=100ms across all267 actual requests AND at least3/4 long targets retain clean half>=6dB in timed label-oracle,with0known/unknown attenuation. This tests feasibility space,not randomheadquality;pass only permits later separatelyfrozenqualitytrial,never automatictrain/teacher/product.",
+  "limits": {
+    "wall_seconds": 180,
+    "artifact_bytes": 67108864,
+    "minimum_free_bytes": 6442450944
+  },
+  "head_state_sha256": {
+    "input_norm.weight": "e9bac255f4adc7cb4ada9298e193a5ff66b434d15afabd458505325f29c398c7",
+    "input_norm.bias": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+    "project.weight": "6dacd56469e074c735235b9fd1f22700e5e41f3c0eb0a638321ce3b011a10a3a",
+    "project.bias": "a3227530204215d4b7b07f3ef7178641143ede452d20bfc75d13c50d8d5c1e04",
+    "blocks.0.norms.0.weight": "2f20cd03c9cd392a406c56232b0ff93a15f6d6d7da79086bfa14f55d4a4031b0",
+    "blocks.0.norms.0.bias": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+    "blocks.0.norms.1.weight": "2f20cd03c9cd392a406c56232b0ff93a15f6d6d7da79086bfa14f55d4a4031b0",
+    "blocks.0.norms.1.bias": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+    "blocks.0.convs.0.weight": "c0f39a03a3a1c0f4b8cfe94bd5405ad4a57ad94d43f287a04d73fc7aa1bfcd1e",
+    "blocks.0.convs.0.bias": "8ba226498aa8a8c7227db0cd9a7d42003d983d735ad5dbe9ddc31f63049ae807",
+    "blocks.0.convs.1.weight": "79bd6b7cd43dc4557d2769439147118a686870b9f61edcdf477092c745a8d349",
+    "blocks.0.convs.1.bias": "dfde40221c4e83b49c57f8ab53b527052ccc80d76f05b1330e863be4216005ad",
+    "blocks.1.norms.0.weight": "2f20cd03c9cd392a406c56232b0ff93a15f6d6d7da79086bfa14f55d4a4031b0",
+    "blocks.1.norms.0.bias": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+    "blocks.1.norms.1.weight": "2f20cd03c9cd392a406c56232b0ff93a15f6d6d7da79086bfa14f55d4a4031b0",
+    "blocks.1.norms.1.bias": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+    "blocks.1.convs.0.weight": "9dd804c1ed956423a27d5f97d7f304c207ac7a325922485ad443d76e1e6bd19c",
+    "blocks.1.convs.0.bias": "a1d4598f14e6ccd2a4e5f68a0817139642fe281026eacbfbea040cdd1765d4f5",
+    "blocks.1.convs.1.weight": "814eda670b38a511b7680f58e57830e92473a0aa201261d92984e6a56a551630",
+    "blocks.1.convs.1.bias": "e1a75c5c6ceee4cdae9cb950a027b4f53bba5d151999394f4898a563ea084e35",
+    "blocks.2.norms.0.weight": "2f20cd03c9cd392a406c56232b0ff93a15f6d6d7da79086bfa14f55d4a4031b0",
+    "blocks.2.norms.0.bias": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+    "blocks.2.norms.1.weight": "2f20cd03c9cd392a406c56232b0ff93a15f6d6d7da79086bfa14f55d4a4031b0",
+    "blocks.2.norms.1.bias": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+    "blocks.2.convs.0.weight": "e06ae18ad577484de2b5f63a78ee386fcdde9169de2850431906f5d6d811c200",
+    "blocks.2.convs.0.bias": "2aa91a2733fc6108c47a671d311d4bd75a42a287ffc4c3c0303ccd1855e24ea2",
+    "blocks.2.convs.1.weight": "400c0a178b022f4d4f2f5c2e34af26224c4f6f30c8fd679352e2feee0b03bfcf",
+    "blocks.2.convs.1.bias": "8c0d88217218d4572d906b4d560ba4b872b1cee33a6f902af57e202c64fd08d5",
+    "action.weight": "6095bc5263ed3bf418beb14373c074b99e6ed4ad7578af0ba33ce4a75224e8b4",
+    "action.bias": "b58ceb60f37fb314cf18c6e51ace53f519e6c326fa4796dfcc099b09d4c34e39",
+    "pool.weight": "768c2f584f206a0b5e60f88257097a0ed7741e29c40a2615f9b330a89016eed3",
+    "pool.bias": "34ea7c1f5ba56897b080d8fb6a77b4a16e61a17ee900c61c1bb5ada081d30d6b"
+  },
+  "optimizer_updates": 0,
+  "quality_accepted": false,
+  "realtime_accepted": false,
+  "product_model_enabled": false
+}

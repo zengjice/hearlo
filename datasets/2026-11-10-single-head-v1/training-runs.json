@@ -1,0 +1,34 @@
+{
+  "schema": "hearlo-training-data-bindings-v1",
+  "runs": [
+    {
+      "experiment": "build/research/qwen-single-head-joint-prefix-v1",
+      "model_sha256": "4fa70000fcc250ace7bd962c397abe90cd419fdafecf028fa215122194d26b97",
+      "base_data_snapshot": "../2026-11-10-v1",
+      "Train_contexts": 281,
+      "meeting_train_seconds": 97.3,
+      "Dev_contexts": 50,
+      "Dev_fitting": false,
+      "Train_prediction_gate_passed": true,
+      "Dev_prediction_gate_passed": false,
+      "single_action_head": true,
+      "human_unknowns_relabelled": false,
+      "additional_data": null
+    },
+    {
+      "experiment": "build/research/qwen-single-head-anchored-v1",
+      "model_sha256": "703fb6a8c990a05b5fc54157b995efe5974a33d9244b0c674c57355c0ed0c7e1",
+      "base_data_snapshot": "../2026-11-10-v1",
+      "Train_contexts": 281,
+      "meeting_train_seconds": 97.3,
+      "Dev_contexts": 50,
+      "Dev_fitting": false,
+      "Train_prediction_gate_passed": true,
+      "Dev_prediction_gate_passed": true,
+      "single_action_head": true,
+      "human_unknowns_relabelled": false,
+      "additional_data": "10-second analytic zero and unlabeled soft retention"
+    }
+  ],
+  "note": "Scores here are Train/adaptation or repeatedly exposed Dev, not independent generalization. Immutable data manifest is unchanged."
+}

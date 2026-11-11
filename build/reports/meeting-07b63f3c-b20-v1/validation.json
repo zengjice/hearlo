@@ -1,0 +1,26 @@
+{
+  "url": "http://127.0.0.1:57157/",
+  "source": "listen/recording.json",
+  "checks": {
+    "all_35_payload_hashes": true,
+    "all_7_segments_continuous": true,
+    "original_times_gain_exactly_equals_processed": true,
+    "two_full_float_wav_files_pcm_exact": true,
+    "http_head_and_audio_byte_ranges": true,
+    "invalid_range_416": true,
+    "route_whitelist": true,
+    "browser_both_durations_sec": [
+      115.86,
+      115.86
+    ],
+    "browser_same_position_switch_sec": 54.04,
+    "browser_back_five_seconds": true,
+    "browser_restored_original_at_start_paused": true
+  },
+  "not_tested": [
+    "Subjective listening quality",
+    "Physical playback chain"
+  ],
+  "audio_location": "data/audio (symlink to Inbox; keep volume mounted)",
+  "server_command": ".venv/bin/python build/reports/meeting-07b63f3c-b20-v1/serve.py"
+}

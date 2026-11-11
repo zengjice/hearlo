@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearlo · 听音反馈</title>
+<style>
+:root{color-scheme:light;--ink:#193b34;--muted:#526b64;--green:#126a54;--line:#cfddd6}*{box-sizing:border-box}body{margin:0;background:#f4f7f4;color:var(--ink);font:16px/1.6 system-ui,sans-serif}main{max-width:880px;margin:30px auto;padding:0 18px 70px}h1{font-size:30px;margin-bottom:5px}h2{font-size:20px;margin:0 0 10px}p{margin:10px 0}.muted,small{color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread{justify-content:space-between}.grow{flex:1}button,input,select,textarea{font:inherit}button{padding:9px 15px;border:1px solid #91aaa0;border-radius:8px;background:white;color:var(--ink);cursor:pointer}button:hover{background:#eef6f1}button:disabled{opacity:.45;cursor:default}.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#0d5543}input[type=text],input[type=number],select,textarea{border:1px solid #a8bdb3;border-radius:7px;padding:8px;background:white;color:var(--ink);max-width:100%}input[type=number]{width:118px}textarea{width:100%;margin-top:5px;resize:vertical}label{cursor:pointer}fieldset{border:0;padding:0;margin:18px 0}legend{font-weight:650;margin-bottom:8px}.choices{display:flex;flex-wrap:wrap;gap:8px}.choices label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);padding:9px 12px;border-radius:8px}.choices label:has(input:checked){border-color:var(--green);background:#e7f3ea}.choices input{accent-color:var(--green)}audio{width:100%;margin:8px 0}canvas{width:100%;height:100px;display:block;background:#f4f7f4;cursor:crosshair;border-radius:8px;margin:8px 0}mark{background:#f9e6ac;padding:0 3px;border-radius:3px}.transcript{font-size:18px;line-height:1.9}details{margin:14px 0}summary{cursor:pointer;font-weight:600}.note{background:#fff8e7;border-radius:8px;padding:10px}#status{white-space:pre-wrap;min-height:26px}#status.error{color:#a02e20}#position{font-variant-numeric:tabular-nums}progress{width:100%;accent-color:var(--green)}.footer{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d4aa3e;outline-offset:3px}[hidden]{display:none!important}@media(max-width:600px){main{margin-top:18px}.panel{padding:16px}.row{gap:8px}.choices label{padding:8px}.row>button{flex-grow:1}}
+</style></head><body><main>
+<h1>听一段，留个反馈</h1>
+<p class="note"><a href="/assisted">进入机器初标确认页</a>：中文273条已完成，本轮中英夹杂先做14条优先项，可确认或微调，旧意见和草稿保留。</p>
+<p class="muted">可以每次只做几条。听原声 → 选择用法和重叠情况 → 保存反馈。拿不准就选“不确定”。</p>
+<div class="row spread"><label>材料 <select id="package" disabled></select></label><label>你的代号 <input id="reviewer" type="text" placeholder="例如 jarvis" maxlength="100" autocomplete="off"></label></div>
+<p id="draft-status" class="muted" role="status">正在加载材料…</p>
+<section id="card" class="panel" hidden>
+<div class="row spread"><h2 id="heading"></h2><span id="progress-text" class="muted"></span></div><progress id="progress" value="0" max="1" aria-label="已作答进度"></progress>
+<p id="hint"></p><p id="transcript" class="transcript"></p>
+<audio id="audio" controls preload="metadata" aria-label="原声播放器"></audio>
+<p class="muted">文字仅供定位，请以原声为准。同一句可能有多个目标，黄色标出的是当前这一处。</p>
+<fieldset><legend>1. 这处声音是什么用法？</legend><div class="choices" id="usage-options">
+<label><input type="radio" name="usage" value="filler">犹豫填充</label><label><input type="radio" name="usage" value="semantic">有意义的内容</label><label><input type="radio" name="usage" value="backchannel">回应／应答</label><label><input type="radio" name="usage" value="non_target">普通语音／其他声音</label><label><input type="radio" name="usage" value="uncertain">不确定</label>
+</div></fieldset>
+<fieldset><legend>2. 这一处有其他人同时说话吗？</legend><div class="choices">
+<label><input type="radio" name="overlap" value="no">无重叠</label><label><input type="radio" name="overlap" value="yes">有重叠</label><label><input type="radio" name="overlap" value="uncertain">不确定</label>
+</div></fieldset>
+<details id="boundary-panel"><summary>3. 标一下声音范围（能确定时再填）</summary>
+<p class="muted">点击波形可移动播放器。暂停在目标开头、结尾，分别点“设为起点／终点”，再听所选范围核对。这里全部使用片段内秒数，无需换算。</p>
+<canvas id="wave" width="1200" height="140" aria-label="音频波形，点击定位；也可用下方秒数输入框定位"></canvas>
+<p id="position" class="muted">播放位置 0.000 秒</p>
+<div class="row"><label>起点 <input id="start" type="number" min="0" step="0.001" aria-label="起点秒数"></label><button id="mark-start">当前位置设为起点</button><label>终点 <input id="end" type="number" min="0" step="0.001" aria-label="终点秒数"></label><button id="mark-end">当前位置设为终点</button></div>
+<div class="row" style="margin-top:12px"><button id="play-target">听所选范围</button><button id="play-before">听前面 0.8 秒</button><button id="play-after">听后面 0.8 秒</button><button id="stop">停止</button><button id="clear-bounds">暂不标范围</button></div>
+<p class="muted">范围内应声音完整、不夹入其他词；分别听前后，检查有无残留。普通语音只选你确认的部分，不默认整段无填充音。</p>
+<label>所选范围是 <select id="scope"><option value="">未选择</option><option value="target_sound">单个目标声音</option><option value="semantic_word">需要保留的完整词</option><option value="non_target_region">已确认的普通语音范围</option><option value="uncertain">不确定</option></select></label>
+</details>
+<details><summary>补充实际声音或备注（可分批填写）</summary><p><label>实际听到的声音 <select id="sound"><option value="">暂未判断</option><option value="e">呃／额音</option><option value="en">嗯音</option><option value="um">英语 um</option><option value="uh">英语 uh</option><option value="er">英语 er</option><option value="erm">英语 erm</option><option value="other">其他</option><option value="uncertain">不确定</option></select></label></p><p class="muted">文字提示可能有规范化，不要直接照抄为声音类别。用于训练的填充音正例需确认实际声音和范围；未填写的会保留待补。</p><label>备注<textarea id="notes" rows="2" maxlength="4000" placeholder="例如：目标不存在、上下文不足、边界拿不准"></textarea></label></details>
+<label><input id="listened" type="checkbox">我已听过本条原声，以上是我的判断。</label>
+<div class="row spread footer"><button id="previous">上一条</button><label>跳至 <input id="jump" type="number" min="1" step="1" aria-label="跳至条目"></label><button id="next">下一条</button><button id="next-pending">下一条未完成</button></div>
+</section>
+<section class="panel"><div class="row"><button id="save" class="primary" disabled>保存反馈到本机</button><button id="download" disabled>下载 JSON 备份</button></div>
+<p class="muted">草稿会自动保存在当前浏览器。点“保存反馈”后，我就能读取已保存的答案；不用复制 JSON，也不必一次做完。未完成的条目留在草稿，不会自动补答案。</p><p id="status" role="status"></p></section>
+</main><script src="/app.js"></script></body></html>

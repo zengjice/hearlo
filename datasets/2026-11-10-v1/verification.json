@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "snapshot_only_validation": true,
+  "original_workspace_reads": 0,
+  "manifest_checksums_verified": true,
+  "asset_files_verified": 1276,
+  "evidence_files_verified": 1756,
+  "primary_records": 327,
+  "train_contexts": 281,
+  "development_contexts": 50,
+  "meeting_annotations": {
+    "unknown": 15,
+    "weaken": 16,
+    "keep": 6
+  },
+  "original_labels_preserved": true,
+  "canonical_source_split_disjoint": true,
+  "independent_blind_test_created": false,
+  "original_meeting_zip_pcm_and_source_clock_verified": true,
+  "external_public_libraries_and_encoder_caches_required_for_core_validation": false,
+  "indexed_bytes": 397412046
+}

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "snapshot_only_validation": true,
+  "original_workspace_reads": 0,
+  "asset_files_verified": 1275,
+  "evidence_files_verified": 1754,
+  "primary_records": 327,
+  "train_contexts": 281,
+  "development_contexts": 50,
+  "meeting_annotations": {
+    "unknown": 15,
+    "weaken": 16,
+    "keep": 6
+  },
+  "original_labels_preserved": true,
+  "canonical_source_split_disjoint": true,
+  "independent_blind_test_created": false,
+  "external_public_libraries_and_encoder_caches_required_for_core_validation": false,
+  "indexed_bytes": 353614593
+}

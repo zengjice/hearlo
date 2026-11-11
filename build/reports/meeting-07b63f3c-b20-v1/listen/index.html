@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B20 会议原音与静音对照</title>
+<style>
+  :root {color-scheme:light; font-family:system-ui,-apple-system,sans-serif; color:#172435; background:#f3f5f8}
+  body {max-width:860px; margin:40px auto; padding:0 20px 50px; line-height:1.65}
+  h1 {font-size:28px; margin-bottom:8px} p {margin:12px 0}
+  .card {background:white; border:1px solid #dce2eb; border-radius:16px; padding:24px; margin:20px 0}
+  .muted {color:#576577; font-size:14px} .notice {background:#fff2ce; padding:14px 18px; border-radius:10px}
+  button,select {font:inherit; border:1px solid #c7d0de; background:#fff; border-radius:9px; padding:9px 14px; cursor:pointer}
+  button[aria-pressed="true"] {color:white; background:#1262ca; border-color:#1262ca}
+  button:focus-visible,select:focus-visible {outline:3px solid #6fa9ff; outline-offset:2px}
+  button:disabled {cursor:wait; opacity:.55} .row {display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+  audio {width:100%; margin:20px 0 8px} [hidden] {display:none!important}
+  .label {font-weight:650; margin-bottom:12px} #error {color:#a32619}
+  #segments button {font-size:14px} select {max-width:100%} a {color:#1259b2}
+</style>
+<h1>B20 会议试听</h1>
+<p>原音与当时「千问＋静音」的实际处理结果，完整 <strong>1 分 55.86 秒</strong>。</p>
+<p class="notice">试听前先停止 Hearlo 接入，避免对试听声音再次处理。页面不会自动播放。</p>
+<section class="card">
+  <div class="label">同一位置切换版本</div>
+  <div class="row">
+    <button id="original" aria-pressed="true" disabled>原音</button>
+    <button id="processed" aria-pressed="false" disabled>B20 处理后 · 静音</button>
+  </div>
+  <audio id="originalAudio" controls preload="metadata" src="/audio/original.wav"></audio>
+  <audio id="processedAudio" controls preload="metadata" src="/audio/b20-processed.wav" hidden></audio>
+  <div class="row">
+    <button id="back" disabled>后退 5 秒</button>
+    <button id="start" disabled>回到开头</button>
+    <span id="position" class="muted">正在载入…</span>
+  </div>
+  <p class="muted">切换时保持播放位置；播放中切换会接着播放。想重听同一句，可先后退 5 秒。</p>
+  <p id="error" role="alert"></p>
+</section>
+<section class="card">
+  <div class="label">跳到采样分段</div>
+  <div id="segments" class="row"></div>
+  <p class="muted">7 段已按顺序连续拼接，可直接从头听到尾。分段按钮只跳转，不截短音频。</p>
+  <label for="intervals">跳到实际静音位置（提前 2 秒）</label>
+  <p><select id="intervals"><option value="">选择一个位置…</option></select></p>
+  <p id="stats" class="muted"></p>
+</section>
+<p class="muted">直接提取采样包，没有重新识别、修改音量或删除时间。这里是本次采样的全部内容，不代表整场会议；静音位置不是人工确认的填充音标签。</p>
+<p><a href="/audio/original.wav">打开完整原音 WAV</a> · <a href="/audio/b20-processed.wav">打开完整 B20 处理后 WAV</a></p>
+<script>
+const original = document.querySelector('#originalAudio');
+const processed = document.querySelector('#processedAudio');
+const error = document.querySelector('#error');
+const buttons = [document.querySelector('#original'), document.querySelector('#processed')];
+let active = original;
+const stamp = t => `${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5,'0')}`;
+function position() {
+  document.querySelector('#position').textContent = `${stamp(active.currentTime)} / ${stamp(active.duration || 115.86)}`;
+}
+function seek(t) {
+  active.currentTime = Math.max(0, Math.min(t, active.duration));
+  position();
+}
+function switchVersion(next) {
+  if (next === active) return;
+  const time = active.currentTime, playing = !active.paused && !active.ended;
+  const volume = active.volume, muted = active.muted, speed = active.playbackRate;
+  active.pause(); active.hidden = true;
+  active = next; active.hidden = false;
+  active.volume = volume; active.muted = muted; active.playbackRate = speed;
+  seek(time);
+  buttons[0].setAttribute('aria-pressed', active === original);
+  buttons[1].setAttribute('aria-pressed', active === processed);
+  if (playing) active.play().catch(() => error.textContent = '请点击播放按钮继续播放。');
+}
+for (const player of [original, processed]) {
+  player.addEventListener('timeupdate', () => {if (player === active) position()});
+  player.addEventListener('error', () => error.textContent = '音频读取失败，请确认 Inbox 移动盘仍已连接。');
+}
+function ready(player) {
+  if (player.error) return Promise.reject(new Error('音频加载失败'));
+  if (player.readyState >= 1) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    player.addEventListener('loadedmetadata', resolve, {once:true});
+    player.addEventListener('error', reject, {once:true});
+  });
+}
+buttons[0].onclick = () => switchVersion(original);
+buttons[1].onclick = () => switchVersion(processed);
+document.querySelector('#back').onclick = () => seek(active.currentTime - 5);
+document.querySelector('#start').onclick = () => seek(0);
+Promise.all([ready(original), ready(processed), fetch('/recording.json').then(r => {
+  if (!r.ok) throw new Error('记录加载失败'); return r.json();
+})]).then(([, , info]) => {
+  for (const button of [...buttons, document.querySelector('#back'), document.querySelector('#start')]) button.disabled = false;
+  for (const segment of info.segments) {
+    const button = document.createElement('button');
+    button.textContent = `第 ${segment.index} 段 · ${stamp(segment.start_sec)}`;
+    button.onclick = () => seek(segment.start_sec);
+    document.querySelector('#segments').append(button);
+  }
+  for (const [index, interval] of info.muted_intervals.entries()) {
+    const option = document.createElement('option');
+    option.value = Math.max(0, interval.start_sec - 2);
+    option.textContent = `${index+1} · ${stamp(interval.start_sec)}–${stamp(interval.end_sec)}`;
+    document.querySelector('#intervals').append(option);
+  }
+  document.querySelector('#intervals').onchange = e => {if (e.target.value !== '') seek(Number(e.target.value))};
+  document.querySelector('#stats').textContent = `静音总计 ${info.muted_sec.toFixed(2)} 秒；这里按连续静音区间列出，不等于填充音数量。`;
+  position();
+}).catch(() => error.textContent = '试听文件未能完整载入，请确认本地服务和 Inbox 移动盘可用后刷新。');
+</script>
+</html>

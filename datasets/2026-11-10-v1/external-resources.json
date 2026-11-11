@@ -1,0 +1,712 @@
+[
+  {
+    "original_path": ".cache/baseline/ES2002a.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/ES2002a.Mix-Headset.wav",
+    "available": true,
+    "bytes": 40724524,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/ES2003a.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/ES2003a.Mix-Headset.wav",
+    "available": true,
+    "bytes": 36472536,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/ES2004a.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/ES2004a.Mix-Headset.wav",
+    "available": true,
+    "bytes": 33579394,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/ES2005a.Mix-Headset.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/.cache/baseline/ES2005a.Mix-Headset.wav",
+    "available": true,
+    "bytes": 15292120,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/ES2006a.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/ES2006a.Mix-Headset.wav",
+    "available": true,
+    "bytes": 41098968,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/ES2007a.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/ES2007a.Mix-Headset.wav",
+    "available": true,
+    "bytes": 38601772,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/ES2008a.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/ES2008a.Mix-Headset.wav",
+    "available": true,
+    "bytes": 33387564,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/IS1000a.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/IS1000a.Mix-Headset.wav",
+    "available": true,
+    "bytes": 50645452,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/IS1001a.Mix-Headset.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/.cache/baseline/IS1001a.Mix-Headset.wav",
+    "available": true,
+    "bytes": 29089836,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/TS3004b.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/TS3004b.Mix-Headset.wav",
+    "available": true,
+    "bytes": 71873920,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/TS3005a.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/TS3005a.Mix-Headset.wav",
+    "available": true,
+    "bytes": 42203180,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/ES2003b.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/ES2003b.Mix-Headset.wav",
+    "available": true,
+    "bytes": 67514072,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/ES2003c.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/ES2003c.Mix-Headset.wav",
+    "available": true,
+    "bytes": 72221740,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/ES2003d.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/ES2003d.Mix-Headset.wav",
+    "available": true,
+    "bytes": 75232984,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/ES2004b.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/ES2004b.Mix-Headset.wav",
+    "available": true,
+    "bytes": 75055832,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/ES2004c.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/ES2004c.Mix-Headset.wav",
+    "available": true,
+    "bytes": 74699820,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/ES2004d.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/ES2004d.Mix-Headset.wav",
+    "available": true,
+    "bytes": 71113346,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/ES2007b.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/ES2007b.Mix-Headset.wav",
+    "available": true,
+    "bytes": 53931052,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/ES2007c.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/ES2007c.Mix-Headset.wav",
+    "available": true,
+    "bytes": 76077100,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/ES2007d.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/ES2007d.Mix-Headset.wav",
+    "available": true,
+    "bytes": 39984514,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/ES2008b.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/ES2008b.Mix-Headset.wav",
+    "available": true,
+    "bytes": 71413122,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/ES2008c.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/ES2008c.Mix-Headset.wav",
+    "available": true,
+    "bytes": 67283926,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/ES2008d.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/ES2008d.Mix-Headset.wav",
+    "available": true,
+    "bytes": 84026412,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/IS1000b.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/IS1000b.Mix-Headset.wav",
+    "available": true,
+    "bytes": 74997452,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/IS1000c.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/IS1000c.Mix-Headset.wav",
+    "available": true,
+    "bytes": 67657772,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/IS1000d.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/IS1000d.Mix-Headset.wav",
+    "available": true,
+    "bytes": 83786786,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/IS1001b.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/IS1001b.Mix-Headset.wav",
+    "available": true,
+    "bytes": 67734230,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/IS1001c.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/IS1001c.Mix-Headset.wav",
+    "available": true,
+    "bytes": 46254806,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/IS1001d.Mix-Headset.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/.cache/ami-training-expansion-v1/audio/IS1001d.Mix-Headset.wav",
+    "available": true,
+    "bytes": 24991104,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/TS3004a.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/TS3004a.Mix-Headset.wav",
+    "available": true,
+    "bytes": 43050368,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/TS3004c.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/TS3004c.Mix-Headset.wav",
+    "available": true,
+    "bytes": 95040044,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/TS3004d.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/TS3004d.Mix-Headset.wav",
+    "available": true,
+    "bytes": 88025644,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/TS3005b.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/TS3005b.Mix-Headset.wav",
+    "available": true,
+    "bytes": 78077312,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/TS3005c.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/TS3005c.Mix-Headset.wav",
+    "available": true,
+    "bytes": 76896044,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/ami-training-expansion-v1/audio/TS3005d.Mix-Headset.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/ami-training-expansion-v1/audio/TS3005d.Mix-Headset.wav",
+    "available": true,
+    "bytes": 85510444,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/alimeeting/R0003_M0046_F_SPK0093.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/alimeeting/R0003_M0046_F_SPK0093.wav",
+    "available": true,
+    "bytes": 65441022,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/alimeeting/R0004_M0017_F_SPK0036.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/alimeeting/R0004_M0017_F_SPK0036.wav",
+    "available": true,
+    "bytes": 61961644,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/alimeeting/R0005_M0035_F_SPK0069.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/alimeeting/R0005_M0035_F_SPK0069.wav",
+    "available": true,
+    "bytes": 66726090,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/alimeeting/R0008_M0051_F_SPK0103.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/alimeeting/R0008_M0051_F_SPK0103.wav",
+    "available": true,
+    "bytes": 70343118,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/alimeeting/R0014_M0077_F_SPK0157.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/alimeeting/R0014_M0077_F_SPK0157.wav",
+    "available": true,
+    "bytes": 64266860,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/alimeeting/R0014_M0091_M_SPK0187.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/alimeeting/R0014_M0091_M_SPK0187.wav",
+    "available": true,
+    "bytes": 65813324,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/alimeeting/R0020_M0166_M_SPK0336.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/alimeeting/R0020_M0166_M_SPK0336.wav",
+    "available": true,
+    "bytes": 60890476,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav",
+    "available": true,
+    "bytes": 57542690,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/alimeeting/R1021_M1932_M_SPK1913.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/alimeeting/R1021_M1932_M_SPK1913.wav",
+    "available": true,
+    "bytes": 56380480,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/alimeeting/R1021_M1933_F_SPK1917.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/alimeeting/R1021_M1933_F_SPK1917.wav",
+    "available": true,
+    "bytes": 59157496,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/alimeeting/R1021_M1933_M_SPK1918.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/alimeeting/R1021_M1933_M_SPK1918.wav",
+    "available": true,
+    "bytes": 59155070,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/alimeeting/R2001_M2205_F_SPK2677.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/alimeeting/R2001_M2205_F_SPK2677.wav",
+    "available": true,
+    "bytes": 75662606,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/alimeeting/R2001_M2206_F_SPK2677.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/alimeeting/R2001_M2206_F_SPK2677.wav",
+    "available": true,
+    "bytes": 74325806,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/alimeeting/R2105_M3164_M_SPK3298.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/alimeeting/R2105_M3164_M_SPK3298.wav",
+    "available": true,
+    "bytes": 61663836,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/alimeeting/R2105_M3175_F_SPK3310.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/alimeeting/R2105_M3175_F_SPK3310.wav",
+    "available": true,
+    "bytes": 61939782,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/alimeeting/R2105_M3175_F_SPK3311.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/alimeeting/R2105_M3175_F_SPK3311.wav",
+    "available": true,
+    "bytes": 61939782,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/alimeeting/R2105_M3175_M_SPK3309.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/alimeeting/R2105_M3175_M_SPK3309.wav",
+    "available": true,
+    "bytes": 61939782,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": ".cache/baseline/alimeeting/R2108_M3199_F_SPK3333.wav",
+    "resolved_path": "/Volumes/Inbox/Hearlo/hearlo-data-20261103/.cache/baseline/alimeeting/R2108_M3199_F_SPK3333.wav",
+    "available": true,
+    "bytes": 60281516,
+    "kind": "full_public_source_audio",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/qwen3-asr-sequence-teacher-input-v1/features.npy",
+    "resolved_path": "/Volumes/Inbox/Hearlo/experiments/qwen3-asr-sequence-teacher-input-v1/features.npy",
+    "available": true,
+    "kind": "rebuildable_encoder_features",
+    "recorded_sha256": "d14e492de4126866a0dededf325a6551966e98e5960f809ad7bb29af521effb2",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/qwen3-asr-new-person-weak-signal-v1/features.npy",
+    "resolved_path": "/Volumes/Inbox/Hearlo/experiments/qwen3-asr-new-person-weak-signal-v1/features.npy",
+    "available": true,
+    "kind": "rebuildable_encoder_features",
+    "recorded_sha256": "94f045d579f586e0b1c4036538855c6b0e179d283ca905625c8989e4f78dc3af",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-07676.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-07676.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "46d1fdc5d694cc8c980a52e9cad9e7cd5c97c717ee83faaaa8b94cfa72f481e9",
+    "archived_copy": "audio/46d1fdc5d694cc8c980a52e9cad9e7cd5c97c717ee83faaaa8b94cfa72f481e9.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-07559.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-07559.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "6756ff4dca9cd5ddabaeda6311b677d53c6a3a31672faa59003fc494fd921349",
+    "archived_copy": "audio/6756ff4dca9cd5ddabaeda6311b677d53c6a3a31672faa59003fc494fd921349.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-07488.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-07488.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "f7701f662b4c9c783cd0d06672cda70dc2c092ea410b3fc2766c035aabc4ce60",
+    "archived_copy": "audio/f7701f662b4c9c783cd0d06672cda70dc2c092ea410b3fc2766c035aabc4ce60.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-05400.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-05400.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "59848ee5b62f866903de52bb624ab1145089c2d1f35dc880c3a36a8c9afd2a6c",
+    "archived_copy": "audio/59848ee5b62f866903de52bb624ab1145089c2d1f35dc880c3a36a8c9afd2a6c.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-07578.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-07578.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "b5646d28dc169bd289dfa05bafe08c84fb280dd5e05045b9bd7ceee120dbc800",
+    "archived_copy": "audio/b5646d28dc169bd289dfa05bafe08c84fb280dd5e05045b9bd7ceee120dbc800.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-07521.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-07521.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "f3d9f68e9900cfcf22021a48041b14718456228a1617628f22e25dc6f1f5d19e",
+    "archived_copy": "audio/f3d9f68e9900cfcf22021a48041b14718456228a1617628f22e25dc6f1f5d19e.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-05322.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-05322.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "aafef145fc973b6f1586c9dc7763a5af8d370c643395d9b54b0428ebff809424",
+    "archived_copy": "audio/aafef145fc973b6f1586c9dc7763a5af8d370c643395d9b54b0428ebff809424.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-05413.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-05413.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "10207db53c54b62e884a45591adc9dc63a7223a8b8da550488eb09c29b104668",
+    "archived_copy": "audio/10207db53c54b62e884a45591adc9dc63a7223a8b8da550488eb09c29b104668.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-05311.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-05311.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "f39bf2a1db62e9f1aa5a963c3222f1ca697a5e365b771c61e8e0fe967b0c23db",
+    "archived_copy": "audio/f39bf2a1db62e9f1aa5a963c3222f1ca697a5e365b771c61e8e0fe967b0c23db.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-02639.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-02639.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "457e224af0bf42c460c6e37720a97be6efb4392467f87af5f081511a563e49a7",
+    "archived_copy": "audio/457e224af0bf42c460c6e37720a97be6efb4392467f87af5f081511a563e49a7.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-02786.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-02786.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "29e222ad1a3276216f5943d05bb0fee219786b86f25bd3e755b1feee7e23b0cc",
+    "archived_copy": "audio/29e222ad1a3276216f5943d05bb0fee219786b86f25bd3e755b1feee7e23b0cc.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-07642.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-07642.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "bc1ec2919d1625387a82e57e7af98b66d950ebf7c522cb3529b3abf764d3e72c",
+    "archived_copy": "audio/bc1ec2919d1625387a82e57e7af98b66d950ebf7c522cb3529b3abf764d3e72c.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-05328.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-05328.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "814360f4f7bdaa025fc809644fbe5d2898f34dc2baac1a87f7d3198c443ef480",
+    "archived_copy": "audio/814360f4f7bdaa025fc809644fbe5d2898f34dc2baac1a87f7d3198c443ef480.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-02640.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-02640.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "e058a19007745653ec213cbbbbe902238383b1b41533b03c3f4ef009abe05d2f",
+    "archived_copy": "audio/e058a19007745653ec213cbbbbe902238383b1b41533b03c3f4ef009abe05d2f.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-06042.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-06042.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "2588dccd564444eb31969c5a93c13608b79852d18a839fbbca328b365523514f",
+    "archived_copy": "audio/2588dccd564444eb31969c5a93c13608b79852d18a839fbbca328b365523514f.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-01159.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-01159.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "2e27a0a3dc313393334d52f0230b890c02f6f6a9006a2e5a80f29c0090b2c56c",
+    "archived_copy": "audio/2e27a0a3dc313393334d52f0230b890c02f6f6a9006a2e5a80f29c0090b2c56c.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-03582.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-03582.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "612b736d292bc90afce3f2476dff0ea6bfebd575f63da5822ce640fbe512534a",
+    "archived_copy": "audio/612b736d292bc90afce3f2476dff0ea6bfebd575f63da5822ce640fbe512534a.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-08447.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-08447.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "b7b12e53af96e4734b1554b773d3710a1a9725a0fd86a03ed00bea1041be0a6c",
+    "archived_copy": "audio/b7b12e53af96e4734b1554b773d3710a1a9725a0fd86a03ed00bea1041be0a6c.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-08431.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-08431.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "69f0aee01ff9509cdb165b2d154d21691f699edaedc60c60ea1dad002b427387",
+    "archived_copy": "audio/69f0aee01ff9509cdb165b2d154d21691f699edaedc60c60ea1dad002b427387.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-06122.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-06122.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "da6041c853c6eebab836f5310f60ec331ccbf4f60aac2f3e14943339a272518a",
+    "archived_copy": "audio/da6041c853c6eebab836f5310f60ec331ccbf4f60aac2f3e14943339a272518a.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-08548.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-08548.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "8b5cdcfb821daabdccfb1fd5a1ab07dfb60d324cabaeb49ac64e128752a13dba",
+    "archived_copy": "audio/8b5cdcfb821daabdccfb1fd5a1ab07dfb60d324cabaeb49ac64e128752a13dba.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-06115.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-06115.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "60bfa3293eca3d063555bd55afed558021ed6dd9c1ae90994bd3fcc4e92f6e07",
+    "archived_copy": "audio/60bfa3293eca3d063555bd55afed558021ed6dd9c1ae90994bd3fcc4e92f6e07.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-03610.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-03610.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "c29f83071fe484c947b222841f4bae6abbccd80043643b6ce79871a0a4902f50",
+    "archived_copy": "audio/c29f83071fe484c947b222841f4bae6abbccd80043643b6ce79871a0a4902f50.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-01207.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-01207.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "8f7023adde24c6ae45902d9c26d426b81f016dea0776cf928967ffe4c4d7b344",
+    "archived_copy": "audio/8f7023adde24c6ae45902d9c26d426b81f016dea0776cf928967ffe4c4d7b344.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-06033.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-06033.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "6098a2387834cad8a9e6219675ba427c3cb2f69b15df46a57870f5e575627e6f",
+    "archived_copy": "audio/6098a2387834cad8a9e6219675ba427c3cb2f69b15df46a57870f5e575627e6f.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-06215.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-06215.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "2c08f0ba154b8c577c56a315c73eaa290a814991e9c6a16ede24cbcfb710c549",
+    "archived_copy": "audio/2c08f0ba154b8c577c56a315c73eaa290a814991e9c6a16ede24cbcfb710c549.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-06108.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-06108.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "050e045ac995a414c3c94c850b65bfd444dbefae21e0f8853214ddd3ea811953",
+    "archived_copy": "audio/050e045ac995a414c3c94c850b65bfd444dbefae21e0f8853214ddd3ea811953.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-03766.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-03766.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "645b5537257597df48656e709a493fbc06edf740267ee255531b1c8f0f4ed559",
+    "archived_copy": "audio/645b5537257597df48656e709a493fbc06edf740267ee255531b1c8f0f4ed559.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-01233.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-01233.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "4d21db457c1d3c950640d82778e3b39f58b22ed5e512f6c79b06b8250d872835",
+    "archived_copy": "audio/4d21db457c1d3c950640d82778e3b39f58b22ed5e512f6c79b06b8250d872835.wav",
+    "content_rehashed_this_snapshot": false
+  },
+  {
+    "original_path": "build/research/ascend-joint-training-pilot-v1/audio/train-06195.wav",
+    "resolved_path": "/Users/zengjice/Projects/hearlo/build/research/ascend-joint-training-pilot-v1/audio/train-06195.wav",
+    "available": true,
+    "kind": "original_public_source",
+    "recorded_sha256": "9873b245ac7ef30008b5b82f0788be1290d7826a983719a1904004d92b84234f",
+    "archived_copy": "audio/9873b245ac7ef30008b5b82f0788be1290d7826a983719a1904004d92b84234f.wav",
+    "content_rehashed_this_snapshot": false
+  }
+]

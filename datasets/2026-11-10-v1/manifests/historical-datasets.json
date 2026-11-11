@@ -1,0 +1,465 @@
+{
+  "role": "historical_reference_not_current_training",
+  "versions": [
+    {
+      "original_manifest": ".cache/acoustic/dataset.json",
+      "evidence": "evidence/.cache/acoustic/dataset.json",
+      "sessions": [
+        {
+          "session": "ES2003a",
+          "split": "train",
+          "duration_seconds": 1139.76
+        },
+        {
+          "session": "ES2004a",
+          "split": "train",
+          "duration_seconds": 1049.35
+        },
+        {
+          "session": "ES2006a",
+          "split": "development",
+          "duration_seconds": 1284.34
+        },
+        {
+          "session": "ES2002a",
+          "split": "pilot",
+          "duration_seconds": 1272.64
+        }
+      ],
+      "note": "Historical English/AMI experiments; overlapping versions, not additive independent datasets. Original corpus audio indexed separately."
+    },
+    {
+      "original_manifest": ".cache/acoustic-expanded-v5/dataset.json",
+      "evidence": "evidence/.cache/acoustic-expanded-v5/dataset.json",
+      "sessions": [
+        {
+          "session": "ES2003a",
+          "split": "train",
+          "duration_seconds": 1139.76
+        },
+        {
+          "session": "ES2004a",
+          "split": "train",
+          "duration_seconds": 1049.35
+        },
+        {
+          "session": "ES2007a",
+          "split": "train",
+          "duration_seconds": 1206.3
+        },
+        {
+          "session": "ES2008a",
+          "split": "train",
+          "duration_seconds": 1043.36
+        },
+        {
+          "session": "IS1000a",
+          "split": "train",
+          "duration_seconds": 1582.66
+        },
+        {
+          "session": "IS1001a",
+          "split": "train",
+          "duration_seconds": 909.05
+        },
+        {
+          "session": "TS3004b",
+          "split": "train",
+          "duration_seconds": 2246.05
+        },
+        {
+          "session": "TS3005a",
+          "split": "train",
+          "duration_seconds": 1318.84
+        },
+        {
+          "session": "ES2006a",
+          "split": "development",
+          "duration_seconds": 1284.34
+        }
+      ],
+      "note": "Historical English/AMI experiments; overlapping versions, not additive independent datasets. Original corpus audio indexed separately."
+    },
+    {
+      "original_manifest": ".cache/acoustic-training-expansion-v1/dataset.json",
+      "evidence": "evidence/.cache/acoustic-training-expansion-v1/dataset.json",
+      "sessions": [
+        {
+          "session": "ES2003a",
+          "split": "train",
+          "duration_seconds": 1139.76
+        },
+        {
+          "session": "ES2004a",
+          "split": "train",
+          "duration_seconds": 1049.35
+        },
+        {
+          "session": "ES2007a",
+          "split": "train",
+          "duration_seconds": 1206.3
+        },
+        {
+          "session": "ES2008a",
+          "split": "train",
+          "duration_seconds": 1043.36
+        },
+        {
+          "session": "IS1000a",
+          "split": "train",
+          "duration_seconds": 1582.66
+        },
+        {
+          "session": "IS1001a",
+          "split": "train",
+          "duration_seconds": 909.05
+        },
+        {
+          "session": "TS3004b",
+          "split": "train",
+          "duration_seconds": 2246.05
+        },
+        {
+          "session": "TS3005a",
+          "split": "train",
+          "duration_seconds": 1318.84
+        },
+        {
+          "session": "ES2006a",
+          "split": "development",
+          "duration_seconds": 1284.34
+        },
+        {
+          "session": "ES2003b",
+          "split": "train",
+          "duration_seconds": 2109.81
+        },
+        {
+          "session": "ES2003c",
+          "split": "train",
+          "duration_seconds": 2256.92
+        },
+        {
+          "session": "ES2003d",
+          "split": "train",
+          "duration_seconds": 2351.02
+        },
+        {
+          "session": "ES2004b",
+          "split": "train",
+          "duration_seconds": 2345.49
+        },
+        {
+          "session": "ES2004c",
+          "split": "train",
+          "duration_seconds": 2334.36
+        },
+        {
+          "session": "ES2004d",
+          "split": "train",
+          "duration_seconds": 2222.29
+        },
+        {
+          "session": "ES2007b",
+          "split": "train",
+          "duration_seconds": 1685.34
+        },
+        {
+          "session": "ES2007c",
+          "split": "train",
+          "duration_seconds": 2377.4
+        },
+        {
+          "session": "ES2007d",
+          "split": "train",
+          "duration_seconds": 1249.51
+        },
+        {
+          "session": "ES2008b",
+          "split": "train",
+          "duration_seconds": 2231.65
+        },
+        {
+          "session": "ES2008c",
+          "split": "train",
+          "duration_seconds": 2102.62
+        },
+        {
+          "session": "ES2008d",
+          "split": "train",
+          "duration_seconds": 2625.82
+        },
+        {
+          "session": "IS1000b",
+          "split": "train",
+          "duration_seconds": 2343.66
+        },
+        {
+          "session": "IS1000c",
+          "split": "train",
+          "duration_seconds": 2114.3
+        },
+        {
+          "session": "IS1000d",
+          "split": "train",
+          "duration_seconds": 2618.33
+        },
+        {
+          "session": "IS1001b",
+          "split": "train",
+          "duration_seconds": 2116.69
+        },
+        {
+          "session": "IS1001c",
+          "split": "train",
+          "duration_seconds": 1445.46
+        },
+        {
+          "session": "IS1001d",
+          "split": "train",
+          "duration_seconds": 780.97
+        },
+        {
+          "session": "TS3004a",
+          "split": "train",
+          "duration_seconds": 1345.32
+        },
+        {
+          "session": "TS3004c",
+          "split": "train",
+          "duration_seconds": 2970.0
+        },
+        {
+          "session": "TS3004d",
+          "split": "train",
+          "duration_seconds": 2750.8
+        },
+        {
+          "session": "TS3005b",
+          "split": "train",
+          "duration_seconds": 2439.91
+        },
+        {
+          "session": "TS3005c",
+          "split": "train",
+          "duration_seconds": 2403.0
+        },
+        {
+          "session": "TS3005d",
+          "split": "train",
+          "duration_seconds": 2672.2
+        }
+      ],
+      "note": "Historical English/AMI experiments; overlapping versions, not additive independent datasets. Original corpus audio indexed separately."
+    },
+    {
+      "original_manifest": ".cache/ami-training-expansion-v1/sidecars/dataset.json",
+      "evidence": "evidence/.cache/ami-training-expansion-v1/sidecars/dataset.json",
+      "sessions": [
+        {
+          "session": "ES2003a",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "ES2004a",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "ES2007a",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "ES2008a",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "IS1000a",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "IS1001a",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "TS3004b",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "TS3005a",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "ES2006a",
+          "split": "development",
+          "duration_seconds": null
+        },
+        {
+          "session": "ES2003b",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "ES2003c",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "ES2003d",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "ES2004b",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "ES2004c",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "ES2004d",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "ES2007b",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "ES2007c",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "ES2007d",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "ES2008b",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "ES2008c",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "ES2008d",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "IS1000b",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "IS1000c",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "IS1000d",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "IS1001b",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "IS1001c",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "IS1001d",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "TS3004a",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "TS3004c",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "TS3004d",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "TS3005b",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "TS3005c",
+          "split": "train",
+          "duration_seconds": null
+        },
+        {
+          "session": "TS3005d",
+          "split": "train",
+          "duration_seconds": null
+        }
+      ],
+      "note": "Historical English/AMI experiments; overlapping versions, not additive independent datasets. Original corpus audio indexed separately."
+    },
+    {
+      "original_manifest": "build/research/qwen3-encoder-holdout-v1/dataset.json",
+      "evidence": "evidence/build/research/qwen3-encoder-holdout-v1/dataset.json",
+      "sessions": [
+        {
+          "session": "ES2009b",
+          "split": null,
+          "duration_seconds": 1435.328
+        },
+        {
+          "session": "ES2010b",
+          "split": null,
+          "duration_seconds": 1751.9786875
+        },
+        {
+          "session": "IS1003b",
+          "split": null,
+          "duration_seconds": 1646.0
+        },
+        {
+          "session": "IS1004b",
+          "split": null,
+          "duration_seconds": 2181.666625
+        },
+        {
+          "session": "TS3006b",
+          "split": null,
+          "duration_seconds": 2353.898625
+        },
+        {
+          "session": "TS3007b",
+          "split": null,
+          "duration_seconds": 3354.858625
+        }
+      ],
+      "note": "Historical English/AMI experiments; overlapping versions, not additive independent datasets. Original corpus audio indexed separately."
+    }
+  ]
+}

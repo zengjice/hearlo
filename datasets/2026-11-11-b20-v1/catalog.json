@@ -1,0 +1,14 @@
+{
+  "schema": "hearlo-private-recording-catalog-v1",
+  "source_id": "meeting-07b63f3c-b20",
+  "recording": "recording.zip",
+  "sha256": "a040df5d13c57372c4926bd96f1c60dc2bb37215b73e06cc1bcd22ca9500906e",
+  "duration_sec": 115.86,
+  "role": "diagnostic_and_future_regression_candidate",
+  "labels": "not yet annotated",
+  "training_started": false,
+  "independent_blind_test": false,
+  "cloud_upload_authorized_for_this_source": false,
+  "local_storage": "hard link to original ZIP; no second data-block allocation; independent pathname survives original unlink",
+  "audit_report": "../../build/reports/meeting-07b63f3c-b20-v1/audit.json"
+}

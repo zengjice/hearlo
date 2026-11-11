@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "license": "CC-BY-4.0",
+  "license_source": "https://groups.inf.ed.ac.uk/ami/corpus/",
+  "attribution": "AMI Consortium, AMI Meeting Corpus",
+  "digest_authority": "Locally measured official HTTPS downloads, 2026-10-15",
+  "sessions": [
+    {
+      "session": "ES2003a",
+      "split": "train",
+      "url": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2003a/audio/ES2003a.Mix-Headset.wav",
+      "sha256": "41cf861afafc20e70061c6cc82b2cb1c620d630be6d13361da928f04fc00beea"
+    },
+    {
+      "session": "ES2004a",
+      "split": "train",
+      "url": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2004a/audio/ES2004a.Mix-Headset.wav",
+      "sha256": "3e2560b19bee6952c7c7ce041b0f1ea8a7ea9468044c4eea79d2a2c67e24ab0f"
+    },
+    {
+      "session": "ES2006a",
+      "split": "development",
+      "url": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2006a/audio/ES2006a.Mix-Headset.wav",
+      "sha256": "1b1a0b273f2f589abc8788b6f9a2ba5ae343c2aa71fc425f48c8b79ce1406eef"
+    },
+    {
+      "session": "ES2002a",
+      "split": "pilot",
+      "url": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2002a/audio/ES2002a.Mix-Headset.wav",
+      "sha256": "9c76866990fcc8b84006dc32d273ad99df439090b748ebe72103bb78c3216ee7"
+    }
+  ]
+}

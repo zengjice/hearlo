@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hearlo · 全量初标确认</title><style>
+:root{color-scheme:light}*{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;max-width:940px;margin:24px auto;padding:0 18px 64px;background:#f4f7f4;color:#193b34}h1{font-size:28px;margin-bottom:4px}h2{font-size:21px;margin:0}.muted{color:#526b64}.panel{padding:20px;background:white;border:1px solid #cfddd6;border-radius:12px;margin:16px 0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.spread{justify-content:space-between}button,input,select,textarea{font:inherit}button{padding:8px 12px;background:white;color:#126a54;border:1px solid #91aaa0;border-radius:7px;cursor:pointer}button.primary{background:#126a54;color:white}button:disabled{opacity:.45;cursor:default}input,select,textarea{padding:7px;border:1px solid #a8bdb3;border-radius:6px;max-width:100%}input[type=number]{width:90px}textarea{width:100%}audio{width:100%;margin:12px 0}label{display:block;margin:8px 0}.fields>label{flex:1;min-width:190px}mark{background:#f9e6ac}canvas{width:100%;height:120px;touch-action:none;background:#f4f7f4;border-radius:8px;cursor:ew-resize}.notice{background:#fff6df;padding:10px;border-radius:8px}.success{color:#126a54}.error{color:#a02e20}#status{white-space:pre-wrap}#stats,#range-label{font-variant-numeric:tabular-nums}details{margin:12px 0}summary{cursor:pointer}progress{width:100%;accent-color:#126a54}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d4aa3e;outline-offset:2px}
+[hidden]{display:none!important}
+</style></head><body>
+<h1>全量初标确认</h1><p id="intro" class="muted">正在载入材料…</p>
+<div class="panel"><div class="row spread"><label>复核者代号 <input id="reviewer" placeholder="例如 jarvis" maxlength="100"></label><button id="save" class="primary" disabled>保存全部已确认内容</button></div>
+<p id="stats" role="status"></p><progress id="progress" max="273" value="0"></progress><p id="draft-status" class="muted"></p><p id="status" role="status"></p>
+<div class="row"><label>查看 <select id="filter"><option value="pending">待回答</option><option id="priority-filter" value="priority">优先补齐</option><option value="all">全部</option><option value="answered">已回答</option><option value="problems">需调整／不确定</option><option value="unresolved">机器未定位</option></select></label><label>查找 <input id="search" placeholder="编号或文字"></label></div>
+<div class="row spread"><button id="previous">上一条</button><label>跳至原编号 <input id="jump" type="number" min="1" step="1"></label><button id="next">下一条／暂时跳过</button></div></div>
+<section id="card" class="panel" hidden>
+<div class="row spread"><h2 id="heading"></h2><span id="item-status" class="muted"></span></div>
+<p id="text"></p><p id="basis" class="muted"></p>
+<div class="row fields"><label>用法（机器建议，可更正） <select id="usage"><option value="filler">犹豫填充</option><option value="semantic">有意义的内容</option><option value="backchannel">回应／应答</option><option value="non_target">普通语音／其他声音</option><option value="uncertain">不确定</option></select></label>
+<label>重叠情况 <select id="overlap"><option value="uncertain">待确认／不确定</option><option value="no">无重叠</option><option value="yes">有重叠</option></select></label>
+<label>实际声音（机器建议，可更正） <select id="sound"><option value="">未确认</option><option value="e">呃／额音</option><option value="en">嗯音</option><option value="um">um</option><option value="uh">uh</option><option value="er">er</option><option value="erm">erm</option><option value="other">其他／普通词</option><option value="uncertain">不确定</option></select></label></div>
+<audio id="audio" controls preload="metadata" aria-label="完整原声"></audio>
+<label id="mixed-label" hidden>原声是否同时含中文和英文 <select id="mixed"><option value="uncertain">待确认／不确定</option><option value="yes">是，含中文和英文</option><option value="no">否</option></select></label>
+<p id="range-label"></p><p id="tail-note" class="muted" hidden></p><p id="range-warning" class="notice" hidden></p>
+<div class="row"><button id="play-target">听当前范围</button><button id="play-before">听前面0.8秒</button><button id="play-after">听后面0.8秒</button><button id="stop">停止</button></div>
+<details id="adjust"><summary>微调范围：拖动两端，或用±20ms按钮</summary>
+<p class="muted">调整后听一次选区和前后，再确认。这里的刻度用于调整，不代表边界精度保证。</p>
+<canvas id="wave" width="1200" height="180" aria-label="拖动选区两端微调"></canvas>
+<div class="row"><button data-edge="0" data-delta="-1">起点−20ms</button><button data-edge="0" data-delta="1">起点＋20ms</button><button data-edge="1" data-delta="-1">终点−20ms</button><button data-edge="1" data-delta="1">终点＋20ms</button><button id="reset-range">恢复当前机器建议</button><button id="original-range" hidden>恢复延长前范围</button><button id="manual-range">从原句范围开始调整</button></div></details>
+<label>备注（可选） <textarea id="notes" rows="2" maxlength="4000" placeholder="例如夹入下一个词、尾音残留、用法拿不准"></textarea></label>
+<p class="muted">确认按钮表示你已听过，并认可当前用法、实际声音、重叠和范围；拿不准的字段可选“不确定”。机器建议不会自动算成人工答案。</p>
+<div class="row"><button id="confirm-no-overlap" class="primary">已听，无重叠并确认</button><button id="confirm">已听，确认当前内容</button><button id="needs-adjust">已听，需要调整</button><button id="uncertain">已听，但不确定</button></div>
+</section><p id="empty" class="panel" hidden>当前筛选没有条目。可切换“全部”或保存已完成的内容。</p>
+<p class="muted">可以一次完成，也可以分批保存后继续。已保存意见和本机草稿会恢复；之前确认的条目不用重做。</p>
+<script src="/assisted_state.js"></script><script src="/assisted_full.js"></script></body></html>

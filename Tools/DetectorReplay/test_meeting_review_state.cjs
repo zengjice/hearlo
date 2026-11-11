@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const {meetingInitial,meetingEdit,meetingValidate,meetingConfirm}=require('./meeting_review_state.js');
+const segment={id:'part-10',start:9000,end:9700,annotations:[{id:'x',start:9200,end:9500,label:'weaken'}]};
+let s=meetingInitial(segment);assert.equal(s.coverage,'unreviewed');assert.equal(s.listened,false);
+assert.throws(()=>meetingConfirm(s,segment,'complete',false));
+s=meetingConfirm(s,segment,'complete',true);assert.equal(s.coverage,'complete');
+const changed=meetingEdit(s,[{...s.annotations[0],end:9550}]);
+assert.equal(changed.coverage,'unreviewed');assert.equal(changed.listened,false);assert.equal(s.annotations[0].end,9500);
+assert.throws(()=>meetingValidate({...s,annotations:[{id:'a',start:8999,end:9500,label:'keep'}]},segment));
+assert.throws(()=>meetingValidate({...s,annotations:[...s.annotations,{id:'b',start:9400,end:9600,label:'unknown'}]},segment));
+assert.equal(meetingConfirm(changed,segment,'partial',true).coverage,'partial');
+const restored=meetingInitial(segment,s);restored.annotations[0].label='keep';assert.equal(s.annotations[0].label,'weaken');
+assert.equal(meetingConfirm({...s,annotations:[]},segment,'complete',true).annotations.length,0);
+console.log('PASS: confirmation revocation, isolation, overlap/ownership and last-segment state');

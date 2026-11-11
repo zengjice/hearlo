@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "relocated_directory_verified": true,
+  "validation_cwd": "/tmp",
+  "original_files_rechecked_unchanged": 3071,
+  "source_files_moved_or_deleted": 0,
+  "symlinks_inside_snapshot": 0,
+  "actual_snapshot_bytes": 400684004,
+  "private_audio_uploaded": false,
+  "new_model_training": false,
+  "manifest_corruption_negative_control_passed": true,
+  "core_data_unchanged_after_relocation_check": true
+}

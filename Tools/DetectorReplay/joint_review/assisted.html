@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearlo · 确认建议切分</title><style>
+body{font:16px/1.7 system-ui,sans-serif;max-width:850px;margin:30px auto;padding:0 18px 60px;background:#f4f7f4;color:#193b34}section{background:white;border:1px solid #cfddd6;border-radius:12px;padding:20px;margin:18px 0}h1{font-size:28px}h2{font-size:21px}audio{width:100%}button,input,select,textarea{font:inherit}button{padding:8px 12px;margin:5px 5px 5px 0;background:white;color:#126a54;border:1px solid #91aaa0;border-radius:7px;cursor:pointer}button.primary{background:#126a54;color:white}input,select,textarea{padding:7px;max-width:100%;box-sizing:border-box}textarea{width:100%}label{display:block;margin:8px 0}.muted{color:#526b64}.choices{display:flex;gap:14px;flex-wrap:wrap}mark{background:#f9e6ac}.error{color:#a02e20}#status{white-space:pre-wrap}
+</style></head><body>
+<h1>确认机器建议的切分</h1>
+<p id="intro">正在读取本批初标材料…</p>
+<p class="muted">“合适”表示目标完整、不夹入相邻词、前后没有目标残留。建议由模型生成，尚未确认；听不准就选“不确定”，由我继续处理。</p>
+<label>复核者代号 <input id="reviewer" maxlength="100" placeholder="例如 jarvis"></label>
+<p id="draft" class="muted"></p><div id="cards"></div>
+<button id="save" class="primary" disabled>保存反馈到本机</button><p id="status" role="status"></p>
+<p><a href="/">返回原用法标注页</a>（原草稿和反馈保留）</p>
+<script src="/assisted.js"></script></body></html>

@@ -1,0 +1,6228 @@
+{
+  "schema": "hearlo-data-view-v1",
+  "role": "exposed_development_regression_not_blind_test",
+  "contexts": [
+    {
+      "id": "zero6",
+      "source_context": {
+        "id": "zero6",
+        "samples": 96000,
+        "intervals": [],
+        "source_safe_spans": [
+          [
+            0,
+            96000,
+            0
+          ]
+        ],
+        "synthetic_zero": true
+      },
+      "input": {
+        "file": "inputs/68b6278d3528a54a88c3a5e82b05a9fa1ecfef1314564075cf7ee851fc73ab3f.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 96000,
+        "quantized_int32_pcm_sha256": "fec9afb531a8e036eba1d81651896e1b2c1f78b0234dbadc8e7549563f09407b"
+      }
+    },
+    {
+      "id": 292,
+      "source_context": {
+        "id": 292,
+        "audio_sha256": "8be98e594d3d2112f6fa708728f7c865dc33de7dd3f2574f96648d3d34ee1e65",
+        "samples": 74400,
+        "source_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+        "origin": 15630880,
+        "role": "development_candidate",
+        "recording": "R0014_M0091_M_SPK0187",
+        "local_indices": [
+          311
+        ],
+        "projected": [
+          {
+            "reference_index": 311,
+            "clip_samples": [
+              24000,
+              49600
+            ],
+            "donor_clip_start": 24000
+          }
+        ],
+        "local_action_spans": [
+          [
+            24000,
+            49600,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            24000,
+            49600,
+            0
+          ]
+        ],
+        "source_action_spans": [
+          [
+            24000,
+            49600,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            24000,
+            49600,
+            0
+          ]
+        ],
+        "group": "new_R0014_M0091_M_SPK0187",
+        "intervals": [
+          {
+            "package_id": "chinese-source-balance-v1",
+            "candidate_id": "R0014_M0091_M_SPK0187.133.-1",
+            "action": 0,
+            "audio_sha256": "8be98e594d3d2112f6fa708728f7c865dc33de7dd3f2574f96648d3d34ee1e65",
+            "recording": "R0014_M0091_M_SPK0187",
+            "speaker": "SPK0187",
+            "source_audio_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+            "role": "development_candidate",
+            "selected_samples": [
+              24000,
+              49600
+            ],
+            "source_samples": [
+              15654880,
+              15680480
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/8be98e594d3d2112f6fa708728f7c865dc33de7dd3f2574f96648d3d34ee1e65.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R0014_M0091_M_SPK0187.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            24000,
+            49600,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            24000,
+            49600,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            24000,
+            49600,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 26783,
+          "frames": 58
+        },
+        "raw10_grid": {
+          "offset": 214161,
+          "output_frames": 460,
+          "feature_offset": 215329,
+          "feature_frames": 464
+        },
+        "audio": "audio/8be98e594d3d2112f6fa708728f7c865dc33de7dd3f2574f96648d3d34ee1e65.wav"
+      },
+      "input": {
+        "file": "inputs/47188c8da73f150d5c956240d3ad148672ab4e9d22b7cfef47435e6bb4760e91.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 74400,
+        "quantized_int32_pcm_sha256": "c0cbd8ab10f86e29c2a9547ea2002d436539e6bc2cf3b4f5e4eb19f8dba24bfb"
+      }
+    },
+    {
+      "id": 175,
+      "source_context": {
+        "id": 175,
+        "audio_sha256": "86075a0226c0328ed3d36b08c7c0b0a1a2177f668863e9697ca6d840f79d2b66",
+        "samples": 87680,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 26677920,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          191
+        ],
+        "projected": [
+          {
+            "reference_index": 191,
+            "clip_samples": [
+              26560,
+              29120
+            ],
+            "donor_clip_start": 26560
+          },
+          {
+            "reference_index": 224,
+            "clip_samples": [
+              0,
+              12800
+            ],
+            "donor_clip_start": 34880
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            29120,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            29120,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            26560,
+            29120,
+            1
+          ],
+          [
+            0,
+            12800,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            26560,
+            29120,
+            1
+          ],
+          [
+            0,
+            12800,
+            0
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.378.0",
+            "action": 1,
+            "audio_sha256": "86075a0226c0328ed3d36b08c7c0b0a1a2177f668863e9697ca6d840f79d2b66",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              29120
+            ],
+            "source_samples": [
+              26704480,
+              26707040
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/86075a0226c0328ed3d36b08c7c0b0a1a2177f668863e9697ca6d840f79d2b66.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            26560,
+            29120,
+            1
+          ],
+          [
+            0,
+            12800,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            26560,
+            29120,
+            1
+          ],
+          [
+            0,
+            12800,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            29120,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 17758,
+          "frames": 68
+        },
+        "raw10_grid": {
+          "offset": 142012,
+          "output_frames": 543,
+          "feature_offset": 142712,
+          "feature_frames": 547
+        },
+        "audio": "audio/86075a0226c0328ed3d36b08c7c0b0a1a2177f668863e9697ca6d840f79d2b66.wav"
+      },
+      "input": {
+        "file": "inputs/b24b3ba1c66ff971636fbfaa06dc7671fcb0c636efb52beb96b1596212a4a047.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 87680,
+        "quantized_int32_pcm_sha256": "a87af1feb4b4047e82a5a9018322a0f1d1553c5cbded559e3b49d48e6c7bd5c5"
+      }
+    },
+    {
+      "id": 191,
+      "source_context": {
+        "id": 191,
+        "audio_sha256": "1e5c9a26f1a0794453659a89b28944d9c75dc583316dfbd26c187124c28533b5",
+        "samples": 64960,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 8831200,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          209
+        ],
+        "projected": [
+          {
+            "reference_index": 209,
+            "clip_samples": [
+              26560,
+              28080
+            ],
+            "donor_clip_start": 26560
+          },
+          {
+            "reference_index": 215,
+            "clip_samples": [
+              51840,
+              55680
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            28080,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            28080,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            26560,
+            28080,
+            1
+          ],
+          [
+            51840,
+            55680,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            26560,
+            28080,
+            1
+          ],
+          [
+            51840,
+            55680,
+            2
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.110.0",
+            "action": 1,
+            "audio_sha256": "1e5c9a26f1a0794453659a89b28944d9c75dc583316dfbd26c187124c28533b5",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              28080
+            ],
+            "source_samples": [
+              8857760,
+              8859280
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/1e5c9a26f1a0794453659a89b28944d9c75dc583316dfbd26c187124c28533b5.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            26560,
+            28080,
+            1
+          ],
+          [
+            51840,
+            55680,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            26560,
+            28080,
+            1
+          ],
+          [
+            51840,
+            55680,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            28080,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 19061,
+          "frames": 50
+        },
+        "raw10_grid": {
+          "offset": 152412,
+          "output_frames": 401,
+          "feature_offset": 153176,
+          "feature_frames": 405
+        },
+        "audio": "audio/1e5c9a26f1a0794453659a89b28944d9c75dc583316dfbd26c187124c28533b5.wav"
+      },
+      "input": {
+        "file": "inputs/32ce5fe6979c1ad74a413873422ea24c3aad36e3f7fa0164cd8eea89ae402dbc.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 64960,
+        "quantized_int32_pcm_sha256": "c5386cbdf287a0e0ac8d219eeaee9a4f6c5c2617bce6b929abf84ff30151dfd5"
+      }
+    },
+    {
+      "id": 192,
+      "source_context": {
+        "id": 192,
+        "audio_sha256": "ace13b17452a4126a58a85fcb22c00cd5b10ad477553e220c36517842d5b813a",
+        "samples": 76960,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 25593600,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          210
+        ],
+        "projected": [
+          {
+            "reference_index": 210,
+            "clip_samples": [
+              35520,
+              39600
+            ],
+            "donor_clip_start": 35520
+          }
+        ],
+        "local_action_spans": [
+          [
+            35520,
+            39600,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            35520,
+            39600,
+            -100
+          ]
+        ],
+        "source_action_spans": [
+          [
+            35520,
+            39600,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            35520,
+            39600,
+            -100
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.362.4",
+            "action": 0,
+            "audio_sha256": "ace13b17452a4126a58a85fcb22c00cd5b10ad477553e220c36517842d5b813a",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              35520,
+              39600
+            ],
+            "source_samples": [
+              25629120,
+              25633200
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/ace13b17452a4126a58a85fcb22c00cd5b10ad477553e220c36517842d5b813a.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            35520,
+            39600,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            35520,
+            39600,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            35520,
+            39600,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 19111,
+          "frames": 60
+        },
+        "raw10_grid": {
+          "offset": 152813,
+          "output_frames": 476,
+          "feature_offset": 153581,
+          "feature_frames": 480
+        },
+        "audio": "audio/ace13b17452a4126a58a85fcb22c00cd5b10ad477553e220c36517842d5b813a.wav"
+      },
+      "input": {
+        "file": "inputs/3c0a851203f80937355daa6f4214d67231498cca8aa18ca9e02729454a34b44f.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 76960,
+        "quantized_int32_pcm_sha256": "2ef94f17989c269fc5c8aa74cd72e9dc32348a001d1eb3b901eb631781d9358a"
+      }
+    },
+    {
+      "id": 193,
+      "source_context": {
+        "id": 193,
+        "audio_sha256": "58ab298723a48fa3b86e0c8e1364344a42a352b505c14461d5a9c18263480921",
+        "samples": 66880,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 14361600,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          211
+        ],
+        "projected": [
+          {
+            "reference_index": 211,
+            "clip_samples": [
+              26560,
+              30400
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            30400,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            30400,
+            2
+          ]
+        ],
+        "source_action_spans": [
+          [
+            26560,
+            30400,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            26560,
+            30400,
+            2
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.190.0",
+            "action": 0,
+            "audio_sha256": "58ab298723a48fa3b86e0c8e1364344a42a352b505c14461d5a9c18263480921",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              30400
+            ],
+            "source_samples": [
+              14388160,
+              14392000
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/58ab298723a48fa3b86e0c8e1364344a42a352b505c14461d5a9c18263480921.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            26560,
+            30400,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            26560,
+            30400,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            30400,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 19171,
+          "frames": 52
+        },
+        "raw10_grid": {
+          "offset": 153289,
+          "output_frames": 413,
+          "feature_offset": 154061,
+          "feature_frames": 417
+        },
+        "audio": "audio/58ab298723a48fa3b86e0c8e1364344a42a352b505c14461d5a9c18263480921.wav"
+      },
+      "input": {
+        "file": "inputs/83fe98a8f9c38e4a6ee209c9b27bdc012535f48ef8ea122e58f517f4fe0668b1.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 66880,
+        "quantized_int32_pcm_sha256": "de0662a5c659b4bac52c41ff40de020e840df27e71dcb422ea1bc4b8919a49be"
+      }
+    },
+    {
+      "id": 197,
+      "source_context": {
+        "id": 197,
+        "audio_sha256": "13949fb5af82052381d3fdfd4ab584542305a4d030537384a864e424f5b9f953",
+        "samples": 67360,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 8856480,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          215
+        ],
+        "projected": [
+          {
+            "reference_index": 209,
+            "clip_samples": [
+              1280,
+              2800
+            ],
+            "donor_clip_start": 26560
+          },
+          {
+            "reference_index": 215,
+            "clip_samples": [
+              26560,
+              30400
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            30400,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            30400,
+            2
+          ]
+        ],
+        "source_action_spans": [
+          [
+            1280,
+            2800,
+            1
+          ],
+          [
+            26560,
+            30400,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            1280,
+            2800,
+            1
+          ],
+          [
+            26560,
+            30400,
+            2
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.111.0",
+            "action": 0,
+            "audio_sha256": "13949fb5af82052381d3fdfd4ab584542305a4d030537384a864e424f5b9f953",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              30400
+            ],
+            "source_samples": [
+              8883040,
+              8886880
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/13949fb5af82052381d3fdfd4ab584542305a4d030537384a864e424f5b9f953.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            1280,
+            2800,
+            1
+          ],
+          [
+            26560,
+            30400,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            1280,
+            2800,
+            1
+          ],
+          [
+            26560,
+            30400,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            30400,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 19488,
+          "frames": 52
+        },
+        "raw10_grid": {
+          "offset": 155813,
+          "output_frames": 416,
+          "feature_offset": 156601,
+          "feature_frames": 420
+        },
+        "audio": "audio/13949fb5af82052381d3fdfd4ab584542305a4d030537384a864e424f5b9f953.wav"
+      },
+      "input": {
+        "file": "inputs/520dcbe7c622637cd2071e67930c5b5201e424151ca096211652198204796d03.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 67360,
+        "quantized_int32_pcm_sha256": "d773a6cfd3d5322778a668aea31acebead8627cedd6e230d8a3ba0f75f9b3b5f"
+      }
+    },
+    {
+      "id": 198,
+      "source_context": {
+        "id": 198,
+        "audio_sha256": "d28f3de78b05b1c73dc89d1cd338f4043c3aefcbc9708f84d4a7aae166b69bd7",
+        "samples": 105440,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 24372640,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          216
+        ],
+        "projected": [
+          {
+            "reference_index": 216,
+            "clip_samples": [
+              26560,
+              49200
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            49200,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            49200,
+            0
+          ]
+        ],
+        "source_action_spans": [
+          [
+            26560,
+            49200,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            26560,
+            49200,
+            0
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.343.-1",
+            "action": 0,
+            "audio_sha256": "d28f3de78b05b1c73dc89d1cd338f4043c3aefcbc9708f84d4a7aae166b69bd7",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              49200
+            ],
+            "source_samples": [
+              24399200,
+              24421840
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/d28f3de78b05b1c73dc89d1cd338f4043c3aefcbc9708f84d4a7aae166b69bd7.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            26560,
+            49200,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            26560,
+            49200,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            49200,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 19540,
+          "frames": 82
+        },
+        "raw10_grid": {
+          "offset": 156229,
+          "output_frames": 654,
+          "feature_offset": 157021,
+          "feature_frames": 658
+        },
+        "audio": "audio/d28f3de78b05b1c73dc89d1cd338f4043c3aefcbc9708f84d4a7aae166b69bd7.wav"
+      },
+      "input": {
+        "file": "inputs/a85ecec8a37751d2f96497cf96c91230fd1e4ca05c56f27a320941fda98c58c3.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 105440,
+        "quantized_int32_pcm_sha256": "477b424498e3ebbcae57c3918df7b97092f8b4aec5c982525139b18f440194a9"
+      }
+    },
+    {
+      "id": 199,
+      "source_context": {
+        "id": 199,
+        "audio_sha256": "3a2b09c1177799200f506328bc61e108252d27d244e15136cec7f1076695011b",
+        "samples": 81920,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 16796640,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          217
+        ],
+        "projected": [
+          {
+            "reference_index": 217,
+            "clip_samples": [
+              27840,
+              54880
+            ],
+            "donor_clip_start": 27840
+          }
+        ],
+        "local_action_spans": [
+          [
+            27840,
+            54880,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            27840,
+            54880,
+            0
+          ]
+        ],
+        "source_action_spans": [
+          [
+            27840,
+            54880,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            27840,
+            54880,
+            0
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.225.-1",
+            "action": 0,
+            "audio_sha256": "3a2b09c1177799200f506328bc61e108252d27d244e15136cec7f1076695011b",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              27840,
+              54880
+            ],
+            "source_samples": [
+              16824480,
+              16851520
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/3a2b09c1177799200f506328bc61e108252d27d244e15136cec7f1076695011b.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            27840,
+            54880,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            27840,
+            54880,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            27840,
+            54880,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 19622,
+          "frames": 63
+        },
+        "raw10_grid": {
+          "offset": 156883,
+          "output_frames": 507,
+          "feature_offset": 157679,
+          "feature_frames": 511
+        },
+        "audio": "audio/3a2b09c1177799200f506328bc61e108252d27d244e15136cec7f1076695011b.wav"
+      },
+      "input": {
+        "file": "inputs/32180bf5360f8db3b7a3348fdfcf493a3f7ab938c9b664af5faa2197c784177b.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 81920,
+        "quantized_int32_pcm_sha256": "c99460fa7a55270d2ddecea38c7b4cca239423cc7d846101b8ce8c35019c98ee"
+      }
+    },
+    {
+      "id": 200,
+      "source_context": {
+        "id": 200,
+        "audio_sha256": "7114b7bbdbf4206d0a8c3aca928b9256d4ec6e902a10efa7318319ab2d981c94",
+        "samples": 94240,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 22429120,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          218
+        ],
+        "projected": [
+          {
+            "reference_index": 218,
+            "clip_samples": [
+              26560,
+              51840
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            51840,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            51840,
+            0
+          ]
+        ],
+        "source_action_spans": [
+          [
+            26560,
+            51840,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            26560,
+            51840,
+            0
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.317.-1",
+            "action": 0,
+            "audio_sha256": "7114b7bbdbf4206d0a8c3aca928b9256d4ec6e902a10efa7318319ab2d981c94",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              51840
+            ],
+            "source_samples": [
+              22455680,
+              22480960
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/7114b7bbdbf4206d0a8c3aca928b9256d4ec6e902a10efa7318319ab2d981c94.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            26560,
+            51840,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            26560,
+            51840,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            51840,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 19685,
+          "frames": 73
+        },
+        "raw10_grid": {
+          "offset": 157390,
+          "output_frames": 584,
+          "feature_offset": 158190,
+          "feature_frames": 588
+        },
+        "audio": "audio/7114b7bbdbf4206d0a8c3aca928b9256d4ec6e902a10efa7318319ab2d981c94.wav"
+      },
+      "input": {
+        "file": "inputs/1b10de817e796037f6c1b6a18873b082ed5656a62e376547a9571d9bdf4cabe0.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 94240,
+        "quantized_int32_pcm_sha256": "8e2f929f23665f22d28ec43c4acbf0127b7807633fdd1601b6ea64b75d81291f"
+      }
+    },
+    {
+      "id": 201,
+      "source_context": {
+        "id": 201,
+        "audio_sha256": "947372098e0a3fd6e0903e71e9998249928a5d36adcff0444890994f719b43cb",
+        "samples": 75520,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 7911520,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          219
+        ],
+        "projected": [
+          {
+            "reference_index": 219,
+            "clip_samples": [
+              27840,
+              48800
+            ],
+            "donor_clip_start": 27840
+          }
+        ],
+        "local_action_spans": [
+          [
+            27840,
+            48800,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            27840,
+            48800,
+            0
+          ]
+        ],
+        "source_action_spans": [
+          [
+            27840,
+            48800,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            27840,
+            48800,
+            0
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.100.-1",
+            "action": 0,
+            "audio_sha256": "947372098e0a3fd6e0903e71e9998249928a5d36adcff0444890994f719b43cb",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              27840,
+              48800
+            ],
+            "source_samples": [
+              7939360,
+              7960320
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/947372098e0a3fd6e0903e71e9998249928a5d36adcff0444890994f719b43cb.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            27840,
+            48800,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            27840,
+            48800,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            27840,
+            48800,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 19758,
+          "frames": 58
+        },
+        "raw10_grid": {
+          "offset": 157974,
+          "output_frames": 467,
+          "feature_offset": 158778,
+          "feature_frames": 471
+        },
+        "audio": "audio/947372098e0a3fd6e0903e71e9998249928a5d36adcff0444890994f719b43cb.wav"
+      },
+      "input": {
+        "file": "inputs/d0a354d8afe0304838871fc4ebfc90f09055de9a6e6dd314f6ea4c391f89207d.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 75520,
+        "quantized_int32_pcm_sha256": "d265f63d76e9105efe5354dd52b5cd92a78b5673eeb10bc784a1d995e78fb714"
+      }
+    },
+    {
+      "id": 202,
+      "source_context": {
+        "id": 202,
+        "audio_sha256": "7c0844685a984bef864370fc612e5ad1dc7180e91bd0c7985ff9f76cb9661a83",
+        "samples": 98720,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 17793920,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          220
+        ],
+        "projected": [
+          {
+            "reference_index": 220,
+            "clip_samples": [
+              26560,
+              44480
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            44480,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            44480,
+            0
+          ]
+        ],
+        "source_action_spans": [
+          [
+            26560,
+            44480,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            26560,
+            44480,
+            0
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.244.-1",
+            "action": 0,
+            "audio_sha256": "7c0844685a984bef864370fc612e5ad1dc7180e91bd0c7985ff9f76cb9661a83",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              44480
+            ],
+            "source_samples": [
+              17820480,
+              17838400
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/7c0844685a984bef864370fc612e5ad1dc7180e91bd0c7985ff9f76cb9661a83.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            26560,
+            44480,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            26560,
+            44480,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            44480,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 19816,
+          "frames": 77
+        },
+        "raw10_grid": {
+          "offset": 158441,
+          "output_frames": 612,
+          "feature_offset": 159249,
+          "feature_frames": 616
+        },
+        "audio": "audio/7c0844685a984bef864370fc612e5ad1dc7180e91bd0c7985ff9f76cb9661a83.wav"
+      },
+      "input": {
+        "file": "inputs/5b43e5be34254c07bedbf106a6c47569980f3955c5b6e1453a0a79cdfb824660.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 98720,
+        "quantized_int32_pcm_sha256": "077d06288c0cc223f0ec33bfb9aeb02c6fb83d9ea625e1a098459c21ad23ee04"
+      }
+    },
+    {
+      "id": 203,
+      "source_context": {
+        "id": 203,
+        "audio_sha256": "0be94e75f6f38767e67bbfd6f77df1560f7ac5375d3a617b8db4ddced6cb7b55",
+        "samples": 98880,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 23165440,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          221
+        ],
+        "projected": [
+          {
+            "reference_index": 221,
+            "clip_samples": [
+              26560,
+              52160
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            52160,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            52160,
+            0
+          ]
+        ],
+        "source_action_spans": [
+          [
+            26560,
+            52160,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            26560,
+            52160,
+            0
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.327.-1",
+            "action": 0,
+            "audio_sha256": "0be94e75f6f38767e67bbfd6f77df1560f7ac5375d3a617b8db4ddced6cb7b55",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              52160
+            ],
+            "source_samples": [
+              23192000,
+              23217600
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/0be94e75f6f38767e67bbfd6f77df1560f7ac5375d3a617b8db4ddced6cb7b55.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            26560,
+            52160,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            26560,
+            52160,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            52160,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 19893,
+          "frames": 77
+        },
+        "raw10_grid": {
+          "offset": 159053,
+          "output_frames": 613,
+          "feature_offset": 159865,
+          "feature_frames": 617
+        },
+        "audio": "audio/0be94e75f6f38767e67bbfd6f77df1560f7ac5375d3a617b8db4ddced6cb7b55.wav"
+      },
+      "input": {
+        "file": "inputs/d421d3609479f99de644c3aba5cd1294d7b71d01fe802a282b40af5bae0a3daf.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 98880,
+        "quantized_int32_pcm_sha256": "2cf43a05952cac1d83a455f7d4ac866bb8ebadc8507266048fc749c6db8b8ebc"
+      }
+    },
+    {
+      "id": 204,
+      "source_context": {
+        "id": 204,
+        "audio_sha256": "d7cdcf3ef870fe01dc16c5173747423d525528b58cf7b57fbb8de95ab431ff6d",
+        "samples": 112640,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 26160960,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          222
+        ],
+        "projected": [
+          {
+            "reference_index": 222,
+            "clip_samples": [
+              25280,
+              38080
+            ],
+            "donor_clip_start": 25280
+          }
+        ],
+        "local_action_spans": [
+          [
+            25280,
+            38080,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            25280,
+            38080,
+            0
+          ]
+        ],
+        "source_action_spans": [
+          [
+            25280,
+            38080,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            25280,
+            38080,
+            0
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.369.-1",
+            "action": 0,
+            "audio_sha256": "d7cdcf3ef870fe01dc16c5173747423d525528b58cf7b57fbb8de95ab431ff6d",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              25280,
+              38080
+            ],
+            "source_samples": [
+              26186240,
+              26199040
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/d7cdcf3ef870fe01dc16c5173747423d525528b58cf7b57fbb8de95ab431ff6d.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            25280,
+            38080,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            25280,
+            38080,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            25280,
+            38080,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 19970,
+          "frames": 87
+        },
+        "raw10_grid": {
+          "offset": 159666,
+          "output_frames": 699,
+          "feature_offset": 160482,
+          "feature_frames": 703
+        },
+        "audio": "audio/d7cdcf3ef870fe01dc16c5173747423d525528b58cf7b57fbb8de95ab431ff6d.wav"
+      },
+      "input": {
+        "file": "inputs/10859353ad77be8059f3c3f1a74920d167696b1981f4f3854b1293bac4ab5a32.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 112640,
+        "quantized_int32_pcm_sha256": "31408dbf275636cad5cd7b28e5d3fd581590853c2b6f277b9bcd3e3c91f84248"
+      }
+    },
+    {
+      "id": 205,
+      "source_context": {
+        "id": 205,
+        "audio_sha256": "cf86e390d56279ffeab44c231957f3cbc621cbaa3a22585f778d1e5a69d900f4",
+        "samples": 90560,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 19015680,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          223
+        ],
+        "projected": [
+          {
+            "reference_index": 223,
+            "clip_samples": [
+              25280,
+              64240
+            ],
+            "donor_clip_start": 25280
+          }
+        ],
+        "local_action_spans": [
+          [
+            25280,
+            64240,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            25280,
+            64240,
+            0
+          ]
+        ],
+        "source_action_spans": [
+          [
+            25280,
+            64240,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            25280,
+            64240,
+            0
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.266.-1",
+            "action": 0,
+            "audio_sha256": "cf86e390d56279ffeab44c231957f3cbc621cbaa3a22585f778d1e5a69d900f4",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              25280,
+              64240
+            ],
+            "source_samples": [
+              19040960,
+              19079920
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/cf86e390d56279ffeab44c231957f3cbc621cbaa3a22585f778d1e5a69d900f4.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            25280,
+            64240,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            25280,
+            64240,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            25280,
+            64240,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 20057,
+          "frames": 70
+        },
+        "raw10_grid": {
+          "offset": 160365,
+          "output_frames": 561,
+          "feature_offset": 161185,
+          "feature_frames": 565
+        },
+        "audio": "audio/cf86e390d56279ffeab44c231957f3cbc621cbaa3a22585f778d1e5a69d900f4.wav"
+      },
+      "input": {
+        "file": "inputs/66731e3c4d18016baec94ea943122a8e0e16a627966d307e71061d51adc7ea85.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 90560,
+        "quantized_int32_pcm_sha256": "47c646955fc5e40fe41ad5c04a85078812c7c703fd9da85859fcf5a08c7dbdc9"
+      }
+    },
+    {
+      "id": 206,
+      "source_context": {
+        "id": 206,
+        "audio_sha256": "d919f9ff4681b75fa73e8105cc55503f5dd4dd703151809c358051c692e0659a",
+        "samples": 74560,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 26643040,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          224
+        ],
+        "projected": [
+          {
+            "reference_index": 191,
+            "clip_samples": [
+              61440,
+              64000
+            ],
+            "donor_clip_start": 26560
+          },
+          {
+            "reference_index": 224,
+            "clip_samples": [
+              26560,
+              47680
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            47680,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            47680,
+            0
+          ]
+        ],
+        "source_action_spans": [
+          [
+            61440,
+            64000,
+            1
+          ],
+          [
+            26560,
+            47680,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            61440,
+            64000,
+            1
+          ],
+          [
+            26560,
+            47680,
+            0
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.377.-1",
+            "action": 0,
+            "audio_sha256": "d919f9ff4681b75fa73e8105cc55503f5dd4dd703151809c358051c692e0659a",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              47680
+            ],
+            "source_samples": [
+              26669600,
+              26690720
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/d919f9ff4681b75fa73e8105cc55503f5dd4dd703151809c358051c692e0659a.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            61440,
+            64000,
+            1
+          ],
+          [
+            26560,
+            47680,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            61440,
+            64000,
+            1
+          ],
+          [
+            26560,
+            47680,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            47680,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 20127,
+          "frames": 58
+        },
+        "raw10_grid": {
+          "offset": 160926,
+          "output_frames": 461,
+          "feature_offset": 161750,
+          "feature_frames": 465
+        },
+        "audio": "audio/d919f9ff4681b75fa73e8105cc55503f5dd4dd703151809c358051c692e0659a.wav"
+      },
+      "input": {
+        "file": "inputs/8dc4e0b37864de35db4d97e46ea17d7f479e4b2bc42decd8d2ad1bba795befeb.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 74560,
+        "quantized_int32_pcm_sha256": "1ed963d694ad2805679e43698c762ffec2c3afa42dabf5aba90fd900d3786da0"
+      }
+    },
+    {
+      "id": 207,
+      "source_context": {
+        "id": 207,
+        "audio_sha256": "c1448f3bef1932292c39d68e35cae44665ee61b81415b839cb5c8cffc03bcc02",
+        "samples": 113440,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 13402720,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          225
+        ],
+        "projected": [
+          {
+            "reference_index": 225,
+            "clip_samples": [
+              27840,
+              65120
+            ],
+            "donor_clip_start": 27840
+          }
+        ],
+        "local_action_spans": [
+          [
+            27840,
+            65120,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            27840,
+            65120,
+            0
+          ]
+        ],
+        "source_action_spans": [
+          [
+            27840,
+            65120,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            27840,
+            65120,
+            0
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.180.-1",
+            "action": 0,
+            "audio_sha256": "c1448f3bef1932292c39d68e35cae44665ee61b81415b839cb5c8cffc03bcc02",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              27840,
+              65120
+            ],
+            "source_samples": [
+              13430560,
+              13467840
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/c1448f3bef1932292c39d68e35cae44665ee61b81415b839cb5c8cffc03bcc02.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            27840,
+            65120,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            27840,
+            65120,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            27840,
+            65120,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 20185,
+          "frames": 88
+        },
+        "raw10_grid": {
+          "offset": 161387,
+          "output_frames": 704,
+          "feature_offset": 162215,
+          "feature_frames": 708
+        },
+        "audio": "audio/c1448f3bef1932292c39d68e35cae44665ee61b81415b839cb5c8cffc03bcc02.wav"
+      },
+      "input": {
+        "file": "inputs/fc6bb92aa2e6e44a9542ba299f6bd1f745aa22564d1dfe5500cf0d2a5e021410.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 113440,
+        "quantized_int32_pcm_sha256": "9b20643b8c26331a6c3979a0e4e47ac6acdb5a22289215332647a6044be19f14"
+      }
+    },
+    {
+      "id": 208,
+      "source_context": {
+        "id": 208,
+        "audio_sha256": "cda30180392b6ee464c751064a32a103edb2d9eefa382ff740227e6da5849b5d",
+        "samples": 76640,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 22648800,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          226
+        ],
+        "projected": [
+          {
+            "reference_index": 226,
+            "clip_samples": [
+              26560,
+              39360
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            39360,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            39360,
+            0
+          ]
+        ],
+        "source_action_spans": [
+          [
+            26560,
+            39360,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            26560,
+            39360,
+            0
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.318.-1",
+            "action": 0,
+            "audio_sha256": "cda30180392b6ee464c751064a32a103edb2d9eefa382ff740227e6da5849b5d",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              39360
+            ],
+            "source_samples": [
+              22675360,
+              22688160
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/cda30180392b6ee464c751064a32a103edb2d9eefa382ff740227e6da5849b5d.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            26560,
+            39360,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            26560,
+            39360,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            39360,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 20273,
+          "frames": 59
+        },
+        "raw10_grid": {
+          "offset": 162091,
+          "output_frames": 474,
+          "feature_offset": 162923,
+          "feature_frames": 478
+        },
+        "audio": "audio/cda30180392b6ee464c751064a32a103edb2d9eefa382ff740227e6da5849b5d.wav"
+      },
+      "input": {
+        "file": "inputs/6934eac0e09d83570c5a6855361aa53aea11b309c13f0389e87ae600254672da.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 76640,
+        "quantized_int32_pcm_sha256": "72e7cf7fa7067edb7516918f09a2ab6d02b3fc59eaa4f16146327ab0bfe01699"
+      }
+    },
+    {
+      "id": 209,
+      "source_context": {
+        "id": 209,
+        "audio_sha256": "d65ba445b4121e088a02545aaacce4f94310e3ed3f011b3eb91618cac93799a3",
+        "samples": 84960,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 17622080,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          227
+        ],
+        "projected": [
+          {
+            "reference_index": 227,
+            "clip_samples": [
+              26560,
+              46160
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            46160,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            46160,
+            -100
+          ]
+        ],
+        "source_action_spans": [
+          [
+            26560,
+            46160,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            26560,
+            46160,
+            -100
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.238.-1",
+            "action": 0,
+            "audio_sha256": "d65ba445b4121e088a02545aaacce4f94310e3ed3f011b3eb91618cac93799a3",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              46160
+            ],
+            "source_samples": [
+              17648640,
+              17668240
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/d65ba445b4121e088a02545aaacce4f94310e3ed3f011b3eb91618cac93799a3.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            26560,
+            46160,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            26560,
+            46160,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            46160,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 20332,
+          "frames": 66
+        },
+        "raw10_grid": {
+          "offset": 162565,
+          "output_frames": 526,
+          "feature_offset": 163401,
+          "feature_frames": 530
+        },
+        "audio": "audio/d65ba445b4121e088a02545aaacce4f94310e3ed3f011b3eb91618cac93799a3.wav"
+      },
+      "input": {
+        "file": "inputs/77d71708fb41520f93eada9b82f376bee688e42ae80adc12573ead1bace0c3be.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 84960,
+        "quantized_int32_pcm_sha256": "40d6c8d676f9f250d4fd1b79a56e0d3afcc2f4800cb50ce8a764cf470250d088"
+      }
+    },
+    {
+      "id": 285,
+      "source_context": {
+        "id": 285,
+        "audio_sha256": "7a02794e6a1822ad71f58868b25fc2ece134209e3cf8489a26c5b21050ad430b",
+        "samples": 51040,
+        "source_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+        "origin": 29932480,
+        "role": "development_candidate",
+        "recording": "R0014_M0091_M_SPK0187",
+        "local_indices": [
+          304
+        ],
+        "projected": [
+          {
+            "reference_index": 304,
+            "clip_samples": [
+              24000,
+              26560
+            ],
+            "donor_clip_start": 24000
+          }
+        ],
+        "local_action_spans": [
+          [
+            24000,
+            26560,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            24000,
+            26560,
+            2
+          ]
+        ],
+        "source_action_spans": [
+          [
+            24000,
+            26560,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            24000,
+            26560,
+            2
+          ]
+        ],
+        "group": "new_R0014_M0091_M_SPK0187",
+        "intervals": [
+          {
+            "package_id": "chinese-source-balance-v1",
+            "candidate_id": "R0014_M0091_M_SPK0187.272.0",
+            "action": 0,
+            "audio_sha256": "7a02794e6a1822ad71f58868b25fc2ece134209e3cf8489a26c5b21050ad430b",
+            "recording": "R0014_M0091_M_SPK0187",
+            "speaker": "SPK0187",
+            "source_audio_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+            "role": "development_candidate",
+            "selected_samples": [
+              24000,
+              26560
+            ],
+            "source_samples": [
+              29956480,
+              29959040
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/7a02794e6a1822ad71f58868b25fc2ece134209e3cf8489a26c5b21050ad430b.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R0014_M0091_M_SPK0187.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            24000,
+            26560,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            24000,
+            26560,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            24000,
+            26560,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 26368,
+          "frames": 39
+        },
+        "raw10_grid": {
+          "offset": 210841,
+          "output_frames": 314,
+          "feature_offset": 211981,
+          "feature_frames": 318
+        },
+        "audio": "audio/7a02794e6a1822ad71f58868b25fc2ece134209e3cf8489a26c5b21050ad430b.wav"
+      },
+      "input": {
+        "file": "inputs/687ac5d6ebdae3d3fbe15763f1d8dec4160c0e8d8bfcf6dbf88687809e61b5c0.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 51040,
+        "quantized_int32_pcm_sha256": "4194e7f803da8d5d55540b5b6c9c1a36821a6e98a7650368a6bbab2f6430431f"
+      }
+    },
+    {
+      "id": 287,
+      "source_context": {
+        "id": 287,
+        "audio_sha256": "c633905afe3cc3122124c1808927fe452196ebf495dcf168b9f207f33a796b7c",
+        "samples": 52320,
+        "source_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+        "origin": 12638560,
+        "role": "development_candidate",
+        "recording": "R0014_M0091_M_SPK0187",
+        "local_indices": [
+          306
+        ],
+        "projected": [
+          {
+            "reference_index": 306,
+            "clip_samples": [
+              24000,
+              28320
+            ],
+            "donor_clip_start": 24000
+          }
+        ],
+        "local_action_spans": [
+          [
+            24000,
+            28320,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            24000,
+            28320,
+            2
+          ]
+        ],
+        "source_action_spans": [
+          [
+            24000,
+            28320,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            24000,
+            28320,
+            2
+          ]
+        ],
+        "group": "new_R0014_M0091_M_SPK0187",
+        "intervals": [
+          {
+            "package_id": "chinese-source-balance-v1",
+            "candidate_id": "R0014_M0091_M_SPK0187.111.0",
+            "action": 0,
+            "audio_sha256": "c633905afe3cc3122124c1808927fe452196ebf495dcf168b9f207f33a796b7c",
+            "recording": "R0014_M0091_M_SPK0187",
+            "speaker": "SPK0187",
+            "source_audio_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+            "role": "development_candidate",
+            "selected_samples": [
+              24000,
+              28320
+            ],
+            "source_samples": [
+              12662560,
+              12666880
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/c633905afe3cc3122124c1808927fe452196ebf495dcf168b9f207f33a796b7c.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R0014_M0091_M_SPK0187.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            24000,
+            28320,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            24000,
+            28320,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            24000,
+            28320,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 26457,
+          "frames": 40
+        },
+        "raw10_grid": {
+          "offset": 211555,
+          "output_frames": 322,
+          "feature_offset": 212703,
+          "feature_frames": 326
+        },
+        "audio": "audio/c633905afe3cc3122124c1808927fe452196ebf495dcf168b9f207f33a796b7c.wav"
+      },
+      "input": {
+        "file": "inputs/9e731124b02f71172abf9506ba5953e5561302eb790dc930269f167fa691a539.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 52320,
+        "quantized_int32_pcm_sha256": "c13a56718e55aaf007d6d02b1b9dd76ddf9e95825fac95b4d888a3ed4594eca7"
+      }
+    },
+    {
+      "id": 289,
+      "source_context": {
+        "id": 289,
+        "audio_sha256": "5848563bb2a25a811c403d3a22757f4a59e17f99d7246df366282597af993392",
+        "samples": 92640,
+        "source_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+        "origin": 7221760,
+        "role": "development_candidate",
+        "recording": "R0014_M0091_M_SPK0187",
+        "local_indices": [
+          308
+        ],
+        "projected": [
+          {
+            "reference_index": 308,
+            "clip_samples": [
+              24000,
+              36800
+            ],
+            "donor_clip_start": 24000
+          }
+        ],
+        "local_action_spans": [
+          [
+            24000,
+            36800,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            24000,
+            36800,
+            0
+          ]
+        ],
+        "source_action_spans": [
+          [
+            24000,
+            36800,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            24000,
+            36800,
+            0
+          ]
+        ],
+        "group": "new_R0014_M0091_M_SPK0187",
+        "intervals": [
+          {
+            "package_id": "chinese-source-balance-v1",
+            "candidate_id": "R0014_M0091_M_SPK0187.61.-1",
+            "action": 0,
+            "audio_sha256": "5848563bb2a25a811c403d3a22757f4a59e17f99d7246df366282597af993392",
+            "recording": "R0014_M0091_M_SPK0187",
+            "speaker": "SPK0187",
+            "source_audio_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+            "role": "development_candidate",
+            "selected_samples": [
+              24000,
+              36800
+            ],
+            "source_samples": [
+              7245760,
+              7258560
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/5848563bb2a25a811c403d3a22757f4a59e17f99d7246df366282597af993392.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R0014_M0091_M_SPK0187.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            24000,
+            36800,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            24000,
+            36800,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            24000,
+            36800,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 26560,
+          "frames": 72
+        },
+        "raw10_grid": {
+          "offset": 212384,
+          "output_frames": 574,
+          "feature_offset": 213540,
+          "feature_frames": 578
+        },
+        "audio": "audio/5848563bb2a25a811c403d3a22757f4a59e17f99d7246df366282597af993392.wav"
+      },
+      "input": {
+        "file": "inputs/e4ed9c7847bf5b2ca710fd53c3f1ce04c7d7aa565f9849c1f72ef0b3e9b94c18.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 92640,
+        "quantized_int32_pcm_sha256": "6ac54f62b6e0350afac5072e4579845fd6ac2770a943369747956b70d796f0fb"
+      }
+    },
+    {
+      "id": 290,
+      "source_context": {
+        "id": 290,
+        "audio_sha256": "9bf057e114db575ceb102a2223e3e9e38ebdbf43c8eb6887eab5f0a244b82312",
+        "samples": 94080,
+        "source_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+        "origin": 12285280,
+        "role": "development_candidate",
+        "recording": "R0014_M0091_M_SPK0187",
+        "local_indices": [
+          309
+        ],
+        "projected": [
+          {
+            "reference_index": 309,
+            "clip_samples": [
+              24000,
+              47040
+            ],
+            "donor_clip_start": 24000
+          }
+        ],
+        "local_action_spans": [
+          [
+            24000,
+            47040,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            24000,
+            47040,
+            0
+          ]
+        ],
+        "source_action_spans": [
+          [
+            24000,
+            47040,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            24000,
+            47040,
+            0
+          ]
+        ],
+        "group": "new_R0014_M0091_M_SPK0187",
+        "intervals": [
+          {
+            "package_id": "chinese-source-balance-v1",
+            "candidate_id": "R0014_M0091_M_SPK0187.108.-1",
+            "action": 0,
+            "audio_sha256": "9bf057e114db575ceb102a2223e3e9e38ebdbf43c8eb6887eab5f0a244b82312",
+            "recording": "R0014_M0091_M_SPK0187",
+            "speaker": "SPK0187",
+            "source_audio_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+            "role": "development_candidate",
+            "selected_samples": [
+              24000,
+              47040
+            ],
+            "source_samples": [
+              12309280,
+              12332320
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/9bf057e114db575ceb102a2223e3e9e38ebdbf43c8eb6887eab5f0a244b82312.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R0014_M0091_M_SPK0187.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            24000,
+            47040,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            24000,
+            47040,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            24000,
+            47040,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 26632,
+          "frames": 73
+        },
+        "raw10_grid": {
+          "offset": 212958,
+          "output_frames": 583,
+          "feature_offset": 214118,
+          "feature_frames": 587
+        },
+        "audio": "audio/9bf057e114db575ceb102a2223e3e9e38ebdbf43c8eb6887eab5f0a244b82312.wav"
+      },
+      "input": {
+        "file": "inputs/e888e3e436d3182593e98768877bcad1a0ddab2a7445e442e7a1c61773070069.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 94080,
+        "quantized_int32_pcm_sha256": "db7c7c6dd365f15e96dc2fb94bc58aeec9783db7f09b8b2eaf440930df90ff4e"
+      }
+    },
+    {
+      "id": 291,
+      "source_context": {
+        "id": 291,
+        "audio_sha256": "24a811c67af000b401b6a64b52e93db4a6adc36b42428336beefa607ad746967",
+        "samples": 100000,
+        "source_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+        "origin": 15487680,
+        "role": "development_candidate",
+        "recording": "R0014_M0091_M_SPK0187",
+        "local_indices": [
+          310
+        ],
+        "projected": [
+          {
+            "reference_index": 310,
+            "clip_samples": [
+              24000,
+              39360
+            ],
+            "donor_clip_start": 24000
+          }
+        ],
+        "local_action_spans": [
+          [
+            24000,
+            39360,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            24000,
+            39360,
+            0
+          ]
+        ],
+        "source_action_spans": [
+          [
+            24000,
+            39360,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            24000,
+            39360,
+            0
+          ]
+        ],
+        "group": "new_R0014_M0091_M_SPK0187",
+        "intervals": [
+          {
+            "package_id": "chinese-source-balance-v1",
+            "candidate_id": "R0014_M0091_M_SPK0187.132.-1",
+            "action": 0,
+            "audio_sha256": "24a811c67af000b401b6a64b52e93db4a6adc36b42428336beefa607ad746967",
+            "recording": "R0014_M0091_M_SPK0187",
+            "speaker": "SPK0187",
+            "source_audio_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+            "role": "development_candidate",
+            "selected_samples": [
+              24000,
+              39360
+            ],
+            "source_samples": [
+              15511680,
+              15527040
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 0,
+            "audio": "audio/24a811c67af000b401b6a64b52e93db4a6adc36b42428336beefa607ad746967.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R0014_M0091_M_SPK0187.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            24000,
+            39360,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            24000,
+            39360,
+            0
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            24000,
+            39360,
+            0
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 26705,
+          "frames": 78
+        },
+        "raw10_grid": {
+          "offset": 213541,
+          "output_frames": 620,
+          "feature_offset": 214705,
+          "feature_frames": 624
+        },
+        "audio": "audio/24a811c67af000b401b6a64b52e93db4a6adc36b42428336beefa607ad746967.wav"
+      },
+      "input": {
+        "file": "inputs/d348bfdafbb6a9b92d535a34cc9a9ef3aeb1b86b25bdb5511df8f7bb9c0a82c1.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 100000,
+        "quantized_int32_pcm_sha256": "3a966b64cafc1349c6260e7d37c742faeba910381344bc2301ba6accf2a0000f"
+      }
+    },
+    {
+      "id": 294,
+      "source_context": {
+        "id": 294,
+        "samples": 32000,
+        "role": "control",
+        "group": "seen_zero_regression",
+        "synthetic_zero": true,
+        "source_action_spans": [
+          [
+            0,
+            32000,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            0,
+            32000,
+            0
+          ]
+        ],
+        "intervals": [],
+        "source_default_spans": [
+          [
+            0,
+            32000,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            0,
+            32000,
+            0
+          ]
+        ],
+        "local_action_spans": [],
+        "local_safe_spans": [],
+        "local_pool_spans": [],
+        "nemotron_grid": {
+          "offset": 26865,
+          "frames": 24
+        },
+        "raw10_grid": {
+          "offset": 214816,
+          "output_frames": 195,
+          "feature_offset": 215992,
+          "feature_frames": 199
+        }
+      },
+      "input": {
+        "file": "inputs/7823b28dfb9443f9765cf24f02a672252f8ae4cb81f6f9c28015baa47be3c16f.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 32000,
+        "quantized_int32_pcm_sha256": "eec19bc6af0b3b6dfb97a08782c65f4bb3c3203e789a015d2008b0d689ad08be"
+      }
+    },
+    {
+      "id": 179,
+      "source_context": {
+        "id": 179,
+        "audio_sha256": "a7cb8853bb7f1e9e0e7a0ccb1540442bb2c0ff0a673ff8379df8d19ad74706e4",
+        "samples": 126880,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 8903200,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          195,
+          200
+        ],
+        "projected": [
+          {
+            "reference_index": 195,
+            "clip_samples": [
+              26560,
+              32240
+            ],
+            "donor_clip_start": 26560
+          },
+          {
+            "reference_index": 200,
+            "clip_samples": [
+              47040,
+              51840
+            ],
+            "donor_clip_start": 47040
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            32240,
+            1
+          ],
+          [
+            47040,
+            51840,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            32240,
+            1
+          ],
+          [
+            47040,
+            51840,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            26560,
+            32240,
+            1
+          ],
+          [
+            47040,
+            51840,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            26560,
+            32240,
+            1
+          ],
+          [
+            47040,
+            51840,
+            1
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.113.0",
+            "action": 1,
+            "audio_sha256": "a7cb8853bb7f1e9e0e7a0ccb1540442bb2c0ff0a673ff8379df8d19ad74706e4",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              32240
+            ],
+            "source_samples": [
+              8929760,
+              8935440
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/a7cb8853bb7f1e9e0e7a0ccb1540442bb2c0ff0a673ff8379df8d19ad74706e4.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          },
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.113.5",
+            "action": 1,
+            "audio_sha256": "a7cb8853bb7f1e9e0e7a0ccb1540442bb2c0ff0a673ff8379df8d19ad74706e4",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              47040,
+              51840
+            ],
+            "source_samples": [
+              8950240,
+              8955040
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/a7cb8853bb7f1e9e0e7a0ccb1540442bb2c0ff0a673ff8379df8d19ad74706e4.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            26560,
+            32240,
+            1
+          ],
+          [
+            47040,
+            51840,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            26560,
+            32240,
+            1
+          ],
+          [
+            47040,
+            51840,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            32240,
+            1
+          ],
+          [
+            47040,
+            51840,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 18064,
+          "frames": 99
+        },
+        "raw10_grid": {
+          "offset": 144454,
+          "output_frames": 788,
+          "feature_offset": 145170,
+          "feature_frames": 792
+        },
+        "audio": "audio/a7cb8853bb7f1e9e0e7a0ccb1540442bb2c0ff0a673ff8379df8d19ad74706e4.wav"
+      },
+      "input": {
+        "file": "inputs/cb7d1ae9ed36c37edc61d88c685f76954c2b6bba2844f435d684522915a628b7.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 126880,
+        "quantized_int32_pcm_sha256": "ce9026e4dc9b15b47f71466b418590b765b1ba9f558b58ef247ac2d08f0a2a73"
+      }
+    },
+    {
+      "id": 182,
+      "source_context": {
+        "id": 182,
+        "audio_sha256": "7b59472d41e713e4c9d5f9684048bb2acdadb5164a0f08ea4394e338396cc6f2",
+        "samples": 90880,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 820960,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          198
+        ],
+        "projected": [
+          {
+            "reference_index": 198,
+            "clip_samples": [
+              26560,
+              32080
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            32080,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            32080,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            26560,
+            32080,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            26560,
+            32080,
+            1
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.6.0",
+            "action": 1,
+            "audio_sha256": "7b59472d41e713e4c9d5f9684048bb2acdadb5164a0f08ea4394e338396cc6f2",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              32080
+            ],
+            "source_samples": [
+              847520,
+              853040
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/7b59472d41e713e4c9d5f9684048bb2acdadb5164a0f08ea4394e338396cc6f2.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            26560,
+            32080,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            26560,
+            32080,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            32080,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 18361,
+          "frames": 70
+        },
+        "raw10_grid": {
+          "offset": 146824,
+          "output_frames": 563,
+          "feature_offset": 147552,
+          "feature_frames": 567
+        },
+        "audio": "audio/7b59472d41e713e4c9d5f9684048bb2acdadb5164a0f08ea4394e338396cc6f2.wav"
+      },
+      "input": {
+        "file": "inputs/7976e137500bac2e5106d0c1026d052be8597010c6375608a4338a90c37914d2.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 90880,
+        "quantized_int32_pcm_sha256": "b37fc2e5240586e9bbe108f7eaba838d5835213dafd749893627527120fc42eb"
+      }
+    },
+    {
+      "id": 187,
+      "source_context": {
+        "id": 187,
+        "audio_sha256": "623944c691e14b3a8dfbedcd1e3de6a4cd25fbdb3cc4eae9107616f89c0179ed",
+        "samples": 124480,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 3968000,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          204
+        ],
+        "projected": [
+          {
+            "reference_index": 204,
+            "clip_samples": [
+              34240,
+              39680
+            ],
+            "donor_clip_start": 34240
+          }
+        ],
+        "local_action_spans": [
+          [
+            34240,
+            39680,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            34240,
+            39680,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            34240,
+            39680,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            34240,
+            39680,
+            1
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.49.3",
+            "action": 1,
+            "audio_sha256": "623944c691e14b3a8dfbedcd1e3de6a4cd25fbdb3cc4eae9107616f89c0179ed",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              34240,
+              39680
+            ],
+            "source_samples": [
+              4002240,
+              4007680
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/623944c691e14b3a8dfbedcd1e3de6a4cd25fbdb3cc4eae9107616f89c0179ed.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            34240,
+            39680,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            34240,
+            39680,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            34240,
+            39680,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 18744,
+          "frames": 97
+        },
+        "raw10_grid": {
+          "offset": 149883,
+          "output_frames": 773,
+          "feature_offset": 150631,
+          "feature_frames": 777
+        },
+        "audio": "audio/623944c691e14b3a8dfbedcd1e3de6a4cd25fbdb3cc4eae9107616f89c0179ed.wav"
+      },
+      "input": {
+        "file": "inputs/312f0568f350985b1c39780055f3be4640b575d5aac6f1a61796115609a5197a.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 124480,
+        "quantized_int32_pcm_sha256": "bf214353a130c08ccb21c55b76bda5aa462039b15deff8bae04f535cb3091904"
+      }
+    },
+    {
+      "id": 281,
+      "source_context": {
+        "id": 281,
+        "audio_sha256": "75f0f40e85d16165ecf7d20faf988b39286396c393463fd0c2f525e94c14fbf1",
+        "samples": 110880,
+        "source_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+        "origin": 26289280,
+        "role": "development_candidate",
+        "recording": "R0014_M0091_M_SPK0187",
+        "local_indices": [
+          300
+        ],
+        "projected": [
+          {
+            "reference_index": 300,
+            "clip_samples": [
+              24000,
+              25280
+            ],
+            "donor_clip_start": 24000
+          }
+        ],
+        "local_action_spans": [
+          [
+            24000,
+            25280,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            24000,
+            25280,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            24000,
+            25280,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            24000,
+            25280,
+            1
+          ]
+        ],
+        "group": "new_R0014_M0091_M_SPK0187",
+        "intervals": [
+          {
+            "package_id": "chinese-source-balance-v1",
+            "candidate_id": "R0014_M0091_M_SPK0187.240.0",
+            "action": 1,
+            "audio_sha256": "75f0f40e85d16165ecf7d20faf988b39286396c393463fd0c2f525e94c14fbf1",
+            "recording": "R0014_M0091_M_SPK0187",
+            "speaker": "SPK0187",
+            "source_audio_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+            "role": "development_candidate",
+            "selected_samples": [
+              24000,
+              25280
+            ],
+            "source_samples": [
+              26313280,
+              26314560
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/75f0f40e85d16165ecf7d20faf988b39286396c393463fd0c2f525e94c14fbf1.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R0014_M0091_M_SPK0187.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            24000,
+            25280,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            24000,
+            25280,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            24000,
+            25280,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 26140,
+          "frames": 86
+        },
+        "raw10_grid": {
+          "offset": 209020,
+          "output_frames": 688,
+          "feature_offset": 210144,
+          "feature_frames": 692
+        },
+        "audio": "audio/75f0f40e85d16165ecf7d20faf988b39286396c393463fd0c2f525e94c14fbf1.wav"
+      },
+      "input": {
+        "file": "inputs/aa76c026a90eb6ab4461194fb95849d3e421dee68acd1ce0e4351a0343650a3b.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 110880,
+        "quantized_int32_pcm_sha256": "e7b4ae16f76c202121bf24c2882f041a8c18be611113b6cd5b3d1a6a90248d6e"
+      }
+    },
+    {
+      "id": 282,
+      "source_context": {
+        "id": 282,
+        "audio_sha256": "2b13a8ef9f32bd9d18c1fed46ee34842059c401de3c2c86a8fe24a2efecbf065",
+        "samples": 66400,
+        "source_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+        "origin": 23696320,
+        "role": "development_candidate",
+        "recording": "R0014_M0091_M_SPK0187",
+        "local_indices": [
+          301
+        ],
+        "projected": [
+          {
+            "reference_index": 301,
+            "clip_samples": [
+              24000,
+              27840
+            ],
+            "donor_clip_start": 24000
+          }
+        ],
+        "local_action_spans": [
+          [
+            24000,
+            27840,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            24000,
+            27840,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            24000,
+            27840,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            24000,
+            27840,
+            1
+          ]
+        ],
+        "group": "new_R0014_M0091_M_SPK0187",
+        "intervals": [
+          {
+            "package_id": "chinese-source-balance-v1",
+            "candidate_id": "R0014_M0091_M_SPK0187.222.0",
+            "action": 1,
+            "audio_sha256": "2b13a8ef9f32bd9d18c1fed46ee34842059c401de3c2c86a8fe24a2efecbf065",
+            "recording": "R0014_M0091_M_SPK0187",
+            "speaker": "SPK0187",
+            "source_audio_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+            "role": "development_candidate",
+            "selected_samples": [
+              24000,
+              27840
+            ],
+            "source_samples": [
+              23720320,
+              23724160
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/2b13a8ef9f32bd9d18c1fed46ee34842059c401de3c2c86a8fe24a2efecbf065.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R0014_M0091_M_SPK0187.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            24000,
+            27840,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            24000,
+            27840,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            24000,
+            27840,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 26226,
+          "frames": 51
+        },
+        "raw10_grid": {
+          "offset": 209708,
+          "output_frames": 410,
+          "feature_offset": 210836,
+          "feature_frames": 414
+        },
+        "audio": "audio/2b13a8ef9f32bd9d18c1fed46ee34842059c401de3c2c86a8fe24a2efecbf065.wav"
+      },
+      "input": {
+        "file": "inputs/b4bf708dec7a1a9c18790303c5a2f131d031de80e416acbac68a7df6feaff7c5.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 66400,
+        "quantized_int32_pcm_sha256": "48dd1356946a04393968239ffe8d5aeff1930aaeef06b9b0f388648f854bf412"
+      }
+    },
+    {
+      "id": 283,
+      "source_context": {
+        "id": 283,
+        "audio_sha256": "99b1ae44c89a99d4006d55fbfa5ed703903ac3fe456f524d41319bb0c7d73a1f",
+        "samples": 55520,
+        "source_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+        "origin": 15359680,
+        "role": "development_candidate",
+        "recording": "R0014_M0091_M_SPK0187",
+        "local_indices": [
+          302
+        ],
+        "projected": [
+          {
+            "reference_index": 302,
+            "clip_samples": [
+              24000,
+              26800
+            ],
+            "donor_clip_start": 24000
+          }
+        ],
+        "local_action_spans": [
+          [
+            24000,
+            26800,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            24000,
+            26800,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            24000,
+            26800,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            24000,
+            26800,
+            1
+          ]
+        ],
+        "group": "new_R0014_M0091_M_SPK0187",
+        "intervals": [
+          {
+            "package_id": "chinese-source-balance-v1",
+            "candidate_id": "R0014_M0091_M_SPK0187.129.0",
+            "action": 1,
+            "audio_sha256": "99b1ae44c89a99d4006d55fbfa5ed703903ac3fe456f524d41319bb0c7d73a1f",
+            "recording": "R0014_M0091_M_SPK0187",
+            "speaker": "SPK0187",
+            "source_audio_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+            "role": "development_candidate",
+            "selected_samples": [
+              24000,
+              26800
+            ],
+            "source_samples": [
+              15383680,
+              15386480
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/99b1ae44c89a99d4006d55fbfa5ed703903ac3fe456f524d41319bb0c7d73a1f.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R0014_M0091_M_SPK0187.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            24000,
+            26800,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            24000,
+            26800,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            24000,
+            26800,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 26277,
+          "frames": 43
+        },
+        "raw10_grid": {
+          "offset": 210118,
+          "output_frames": 342,
+          "feature_offset": 211250,
+          "feature_frames": 346
+        },
+        "audio": "audio/99b1ae44c89a99d4006d55fbfa5ed703903ac3fe456f524d41319bb0c7d73a1f.wav"
+      },
+      "input": {
+        "file": "inputs/b26546b58a39bd3f219d88d03418de1d635e8c76894bbc681c72d311f367bfd2.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 55520,
+        "quantized_int32_pcm_sha256": "c7e4d54462e2794dda6cb5f2b2ee10ef1c42064111ad6a8b6ddb484c2c0bb97d"
+      }
+    },
+    {
+      "id": 284,
+      "source_context": {
+        "id": 284,
+        "audio_sha256": "6f4eb85327f5afc1beef608ff2e9f23620017167692a8ae20f2820180b9638d8",
+        "samples": 61760,
+        "source_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+        "origin": 23088800,
+        "role": "development_candidate",
+        "recording": "R0014_M0091_M_SPK0187",
+        "local_indices": [
+          303
+        ],
+        "projected": [
+          {
+            "reference_index": 303,
+            "clip_samples": [
+              24000,
+              25520
+            ],
+            "donor_clip_start": 24000
+          }
+        ],
+        "local_action_spans": [
+          [
+            24000,
+            25520,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            24000,
+            25520,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            24000,
+            25520,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            24000,
+            25520,
+            1
+          ]
+        ],
+        "group": "new_R0014_M0091_M_SPK0187",
+        "intervals": [
+          {
+            "package_id": "chinese-source-balance-v1",
+            "candidate_id": "R0014_M0091_M_SPK0187.215.0",
+            "action": 1,
+            "audio_sha256": "6f4eb85327f5afc1beef608ff2e9f23620017167692a8ae20f2820180b9638d8",
+            "recording": "R0014_M0091_M_SPK0187",
+            "speaker": "SPK0187",
+            "source_audio_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+            "role": "development_candidate",
+            "selected_samples": [
+              24000,
+              25520
+            ],
+            "source_samples": [
+              23112800,
+              23114320
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/6f4eb85327f5afc1beef608ff2e9f23620017167692a8ae20f2820180b9638d8.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R0014_M0091_M_SPK0187.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            24000,
+            25520,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            24000,
+            25520,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            24000,
+            25520,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 26320,
+          "frames": 48
+        },
+        "raw10_grid": {
+          "offset": 210460,
+          "output_frames": 381,
+          "feature_offset": 211596,
+          "feature_frames": 385
+        },
+        "audio": "audio/6f4eb85327f5afc1beef608ff2e9f23620017167692a8ae20f2820180b9638d8.wav"
+      },
+      "input": {
+        "file": "inputs/fa5155fc83f2ab1930073464d2d51f46e37e3c8ce2f7aeb5d83ed53d3cb374aa.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 61760,
+        "quantized_int32_pcm_sha256": "6defc1e1f5ea66a7651edf741c47b33be21f52b3988a1ee60048fe4932a4c87b"
+      }
+    },
+    {
+      "id": 286,
+      "source_context": {
+        "id": 286,
+        "audio_sha256": "3f56103d0d2d0dd0bec2a86265a46f386f9ad2dfbe3ac53d166d4bef9dbf7990",
+        "samples": 64800,
+        "source_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+        "origin": 8083360,
+        "role": "development_candidate",
+        "recording": "R0014_M0091_M_SPK0187",
+        "local_indices": [
+          305
+        ],
+        "projected": [
+          {
+            "reference_index": 305,
+            "clip_samples": [
+              24000,
+              33440
+            ],
+            "donor_clip_start": 24000
+          }
+        ],
+        "local_action_spans": [
+          [
+            24000,
+            33440,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            24000,
+            33440,
+            2
+          ]
+        ],
+        "source_action_spans": [
+          [
+            24000,
+            33440,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            24000,
+            33440,
+            2
+          ]
+        ],
+        "group": "new_R0014_M0091_M_SPK0187",
+        "intervals": [
+          {
+            "package_id": "chinese-source-balance-v1",
+            "candidate_id": "R0014_M0091_M_SPK0187.71.0",
+            "action": 0,
+            "audio_sha256": "3f56103d0d2d0dd0bec2a86265a46f386f9ad2dfbe3ac53d166d4bef9dbf7990",
+            "recording": "R0014_M0091_M_SPK0187",
+            "speaker": "SPK0187",
+            "source_audio_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+            "role": "development_candidate",
+            "selected_samples": [
+              24000,
+              33440
+            ],
+            "source_samples": [
+              8107360,
+              8116800
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 1,
+            "audio": "audio/3f56103d0d2d0dd0bec2a86265a46f386f9ad2dfbe3ac53d166d4bef9dbf7990.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R0014_M0091_M_SPK0187.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            24000,
+            33440,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            24000,
+            33440,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            24000,
+            33440,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 26407,
+          "frames": 50
+        },
+        "raw10_grid": {
+          "offset": 211155,
+          "output_frames": 400,
+          "feature_offset": 212299,
+          "feature_frames": 404
+        },
+        "audio": "audio/3f56103d0d2d0dd0bec2a86265a46f386f9ad2dfbe3ac53d166d4bef9dbf7990.wav"
+      },
+      "input": {
+        "file": "inputs/877fc96ce3e4629d3a027fac6b41c1b0064e893f58b9683ef790e67c37632e3f.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 64800,
+        "quantized_int32_pcm_sha256": "7d632979748c9027ba0c4b5681c39dea5e635bd86543934b905c63b5b2526a13"
+      }
+    },
+    {
+      "id": 288,
+      "source_context": {
+        "id": 288,
+        "audio_sha256": "92f19b8582e7a66340f98ef50a7e0d8f6c0a928a29866f7800274242bb676305",
+        "samples": 81920,
+        "source_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+        "origin": 19981280,
+        "role": "development_candidate",
+        "recording": "R0014_M0091_M_SPK0187",
+        "local_indices": [
+          307
+        ],
+        "projected": [
+          {
+            "reference_index": 307,
+            "clip_samples": [
+              41920,
+              47680
+            ],
+            "donor_clip_start": 41920
+          }
+        ],
+        "local_action_spans": [
+          [
+            41920,
+            47680,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            41920,
+            47680,
+            2
+          ]
+        ],
+        "source_action_spans": [
+          [
+            41920,
+            47680,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            41920,
+            47680,
+            2
+          ]
+        ],
+        "group": "new_R0014_M0091_M_SPK0187",
+        "intervals": [
+          {
+            "package_id": "chinese-source-balance-v1",
+            "candidate_id": "R0014_M0091_M_SPK0187.176.10",
+            "action": 0,
+            "audio_sha256": "92f19b8582e7a66340f98ef50a7e0d8f6c0a928a29866f7800274242bb676305",
+            "recording": "R0014_M0091_M_SPK0187",
+            "speaker": "SPK0187",
+            "source_audio_sha256": "b239e73464c8d2259188b71a708ec823a8845bf50a369fb228ed4154a5a99f0a",
+            "role": "development_candidate",
+            "selected_samples": [
+              41920,
+              47680
+            ],
+            "source_samples": [
+              20023200,
+              20028960
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 1,
+            "audio": "audio/92f19b8582e7a66340f98ef50a7e0d8f6c0a928a29866f7800274242bb676305.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R0014_M0091_M_SPK0187.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            41920,
+            47680,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            41920,
+            47680,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            41920,
+            47680,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 26497,
+          "frames": 63
+        },
+        "raw10_grid": {
+          "offset": 211877,
+          "output_frames": 507,
+          "feature_offset": 213029,
+          "feature_frames": 511
+        },
+        "audio": "audio/92f19b8582e7a66340f98ef50a7e0d8f6c0a928a29866f7800274242bb676305.wav"
+      },
+      "input": {
+        "file": "inputs/fa5c86010f1361a2bb9ae8f3d1c64a18599f678e830730ae2487497bffadbd8a.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 81920,
+        "quantized_int32_pcm_sha256": "d38663ac7f3f976bda4144d16b26b5156f7f3dc91c5942d69a091219799b35eb"
+      }
+    },
+    {
+      "id": 174,
+      "source_context": {
+        "id": 174,
+        "audio_sha256": "88f7d538d62001aae248f332492b6ccc1bcc4068b0d095df99f3f47771be9878",
+        "samples": 164000,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 381600,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          190,
+          206
+        ],
+        "projected": [
+          {
+            "reference_index": 190,
+            "clip_samples": [
+              25280,
+              27200
+            ],
+            "donor_clip_start": 25280
+          },
+          {
+            "reference_index": 206,
+            "clip_samples": [
+              61120,
+              64000
+            ],
+            "donor_clip_start": 61120
+          }
+        ],
+        "local_action_spans": [
+          [
+            25280,
+            27200,
+            1
+          ],
+          [
+            61120,
+            64000,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            25280,
+            27200,
+            1
+          ],
+          [
+            61120,
+            64000,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            25280,
+            27200,
+            1
+          ],
+          [
+            61120,
+            64000,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            25280,
+            27200,
+            1
+          ],
+          [
+            61120,
+            64000,
+            1
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.1.0",
+            "action": 1,
+            "audio_sha256": "88f7d538d62001aae248f332492b6ccc1bcc4068b0d095df99f3f47771be9878",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              25280,
+              27200
+            ],
+            "source_samples": [
+              406880,
+              408800
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/88f7d538d62001aae248f332492b6ccc1bcc4068b0d095df99f3f47771be9878.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          },
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.1.13",
+            "action": 1,
+            "audio_sha256": "88f7d538d62001aae248f332492b6ccc1bcc4068b0d095df99f3f47771be9878",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              61120,
+              64000
+            ],
+            "source_samples": [
+              442720,
+              445600
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/88f7d538d62001aae248f332492b6ccc1bcc4068b0d095df99f3f47771be9878.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            25280,
+            27200,
+            1
+          ],
+          [
+            61120,
+            64000,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            25280,
+            27200,
+            1
+          ],
+          [
+            61120,
+            64000,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            25280,
+            27200,
+            1
+          ],
+          [
+            61120,
+            64000,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 17630,
+          "frames": 128
+        },
+        "raw10_grid": {
+          "offset": 140992,
+          "output_frames": 1020,
+          "feature_offset": 141688,
+          "feature_frames": 1024
+        },
+        "audio": "audio/88f7d538d62001aae248f332492b6ccc1bcc4068b0d095df99f3f47771be9878.wav"
+      },
+      "input": {
+        "file": "inputs/1e95c00e3dd16a29da38a142f9f9f7186fc21b6e71ee6b8787b2c76df90279d3.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 164000,
+        "quantized_int32_pcm_sha256": "c62eeb990c696a46b935afd2e6f1c4c65ec03b82034fe4e637e3cab23b1ebd35"
+      }
+    },
+    {
+      "id": 176,
+      "source_context": {
+        "id": 176,
+        "audio_sha256": "b7fcc0f701440fb870b5b326489405b0b21a5df613e3078d764266bd4feccbb3",
+        "samples": 104480,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 5821920,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          192
+        ],
+        "projected": [
+          {
+            "reference_index": 192,
+            "clip_samples": [
+              26560,
+              31200
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            31200,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            31200,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            26560,
+            31200,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            26560,
+            31200,
+            1
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.71.0",
+            "action": 1,
+            "audio_sha256": "b7fcc0f701440fb870b5b326489405b0b21a5df613e3078d764266bd4feccbb3",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              31200
+            ],
+            "source_samples": [
+              5848480,
+              5853120
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/b7fcc0f701440fb870b5b326489405b0b21a5df613e3078d764266bd4feccbb3.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            26560,
+            31200,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            26560,
+            31200,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            31200,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 17826,
+          "frames": 81
+        },
+        "raw10_grid": {
+          "offset": 142555,
+          "output_frames": 648,
+          "feature_offset": 143259,
+          "feature_frames": 652
+        },
+        "audio": "audio/b7fcc0f701440fb870b5b326489405b0b21a5df613e3078d764266bd4feccbb3.wav"
+      },
+      "input": {
+        "file": "inputs/3e79671052e355c454890b5ae2245300c484c33f9938b6b4f0eaafc34b05452c.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 104480,
+        "quantized_int32_pcm_sha256": "ec755544f46dd380ac15e151e387c1344965b628cdd39aa70144d28c5e8a6ab4"
+      }
+    },
+    {
+      "id": 177,
+      "source_context": {
+        "id": 177,
+        "audio_sha256": "0d4ed68c39504c072061f1f01de3f618350c226158599c56c541919199dc36a2",
+        "samples": 92640,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 28354720,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          193
+        ],
+        "projected": [
+          {
+            "reference_index": 193,
+            "clip_samples": [
+              26560,
+              27840
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.394.0",
+            "action": 1,
+            "audio_sha256": "0d4ed68c39504c072061f1f01de3f618350c226158599c56c541919199dc36a2",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              27840
+            ],
+            "source_samples": [
+              28381280,
+              28382560
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/0d4ed68c39504c072061f1f01de3f618350c226158599c56c541919199dc36a2.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 17907,
+          "frames": 72
+        },
+        "raw10_grid": {
+          "offset": 143203,
+          "output_frames": 574,
+          "feature_offset": 143911,
+          "feature_frames": 578
+        },
+        "audio": "audio/0d4ed68c39504c072061f1f01de3f618350c226158599c56c541919199dc36a2.wav"
+      },
+      "input": {
+        "file": "inputs/01bca66ca16518c277e9e72a8fc9b051dbf631b2b36b3ba4232e7746cf7650c9.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 92640,
+        "quantized_int32_pcm_sha256": "73ca486156cdc8ca4ccfc5314b27d2122ec78e9f778637e495d9ac90fd6318ff"
+      }
+    },
+    {
+      "id": 178,
+      "source_context": {
+        "id": 178,
+        "audio_sha256": "00e220787b6f0a3fe741ce3dda18881854cad4a54d4f5e0a0c5945990c137aa0",
+        "samples": 109120,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 11193760,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          194
+        ],
+        "projected": [
+          {
+            "reference_index": 194,
+            "clip_samples": [
+              49600,
+              52160
+            ],
+            "donor_clip_start": 49600
+          }
+        ],
+        "local_action_spans": [
+          [
+            49600,
+            52160,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            49600,
+            52160,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            49600,
+            52160,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            49600,
+            52160,
+            1
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.148.4",
+            "action": 1,
+            "audio_sha256": "00e220787b6f0a3fe741ce3dda18881854cad4a54d4f5e0a0c5945990c137aa0",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              49600,
+              52160
+            ],
+            "source_samples": [
+              11243360,
+              11245920
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/00e220787b6f0a3fe741ce3dda18881854cad4a54d4f5e0a0c5945990c137aa0.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            49600,
+            52160,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            49600,
+            52160,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            49600,
+            52160,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 17979,
+          "frames": 85
+        },
+        "raw10_grid": {
+          "offset": 143777,
+          "output_frames": 677,
+          "feature_offset": 144489,
+          "feature_frames": 681
+        },
+        "audio": "audio/00e220787b6f0a3fe741ce3dda18881854cad4a54d4f5e0a0c5945990c137aa0.wav"
+      },
+      "input": {
+        "file": "inputs/d74a517dedc0431c8dc9f234358f083120f8c42ed885491d8f561a2687927b97.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 109120,
+        "quantized_int32_pcm_sha256": "09b6a4e1af05d60a2f11089a41558c41091b7f09743930e71587568323040a01"
+      }
+    },
+    {
+      "id": 180,
+      "source_context": {
+        "id": 180,
+        "audio_sha256": "050fadd9e87eb42817e924fb70460f3000e7b3cff2941633e482e1388843ed88",
+        "samples": 68800,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 9714400,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          196
+        ],
+        "projected": [
+          {
+            "reference_index": 196,
+            "clip_samples": [
+              26560,
+              27840
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.126.0",
+            "action": 1,
+            "audio_sha256": "050fadd9e87eb42817e924fb70460f3000e7b3cff2941633e482e1388843ed88",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              27840
+            ],
+            "source_samples": [
+              9740960,
+              9742240
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/050fadd9e87eb42817e924fb70460f3000e7b3cff2941633e482e1388843ed88.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 18163,
+          "frames": 53
+        },
+        "raw10_grid": {
+          "offset": 145242,
+          "output_frames": 425,
+          "feature_offset": 145962,
+          "feature_frames": 429
+        },
+        "audio": "audio/050fadd9e87eb42817e924fb70460f3000e7b3cff2941633e482e1388843ed88.wav"
+      },
+      "input": {
+        "file": "inputs/82125527c690bca41bde206a1eb8d425eec077f540cf79b25ab78a18a4b7180c.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 68800,
+        "quantized_int32_pcm_sha256": "d1e28085d8f626602f779eb93ab3b781b744b10aa271dbb61ac7201b1d7bc1e5"
+      }
+    },
+    {
+      "id": 181,
+      "source_context": {
+        "id": 181,
+        "audio_sha256": "c27be2f0b86905186e947f0fe47c94df01006ecad57d2041a9184e539c154970",
+        "samples": 185920,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 12982080,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          197
+        ],
+        "projected": [
+          {
+            "reference_index": 197,
+            "clip_samples": [
+              26560,
+              30400
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            30400,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            30400,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            26560,
+            30400,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            26560,
+            30400,
+            1
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.175.0",
+            "action": 1,
+            "audio_sha256": "c27be2f0b86905186e947f0fe47c94df01006ecad57d2041a9184e539c154970",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              30400
+            ],
+            "source_samples": [
+              13008640,
+              13012480
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/c27be2f0b86905186e947f0fe47c94df01006ecad57d2041a9184e539c154970.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            26560,
+            30400,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            26560,
+            30400,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            30400,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 18216,
+          "frames": 145
+        },
+        "raw10_grid": {
+          "offset": 145667,
+          "output_frames": 1157,
+          "feature_offset": 146391,
+          "feature_frames": 1161
+        },
+        "audio": "audio/c27be2f0b86905186e947f0fe47c94df01006ecad57d2041a9184e539c154970.wav"
+      },
+      "input": {
+        "file": "inputs/a8e86f9c3a8ffa67083320588c81425cef688e5cd386d82aa29631e2cffed893.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 185920,
+        "quantized_int32_pcm_sha256": "29723299edf157f55b6684827ef2d1eafc90282d380da30073d4e78291be7ffd"
+      }
+    },
+    {
+      "id": 183,
+      "source_context": {
+        "id": 183,
+        "audio_sha256": "fdac6cf5ce530243dd764080f086b30ae30339646a925d2eb58020e7afa45d28",
+        "samples": 73280,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 3884160,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          199
+        ],
+        "projected": [
+          {
+            "reference_index": 199,
+            "clip_samples": [
+              26560,
+              29920
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            29920,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            29920,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            26560,
+            29920,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            26560,
+            29920,
+            1
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.47.0",
+            "action": 1,
+            "audio_sha256": "fdac6cf5ce530243dd764080f086b30ae30339646a925d2eb58020e7afa45d28",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              29920
+            ],
+            "source_samples": [
+              3910720,
+              3914080
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/fdac6cf5ce530243dd764080f086b30ae30339646a925d2eb58020e7afa45d28.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            26560,
+            29920,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            26560,
+            29920,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            29920,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 18431,
+          "frames": 57
+        },
+        "raw10_grid": {
+          "offset": 147387,
+          "output_frames": 453,
+          "feature_offset": 148119,
+          "feature_frames": 457
+        },
+        "audio": "audio/fdac6cf5ce530243dd764080f086b30ae30339646a925d2eb58020e7afa45d28.wav"
+      },
+      "input": {
+        "file": "inputs/6839f7352f5bfe2b501d406b1d743aa4984a427d06c54c43f4a0dff87990327f.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 73280,
+        "quantized_int32_pcm_sha256": "44b57bc131c917bb59cef54dfb25cb8dacac588cdd5cfc3a5414892c234ce5d4"
+      }
+    },
+    {
+      "id": 184,
+      "source_context": {
+        "id": 184,
+        "audio_sha256": "19a8324b345e2050abaccd38ce97966a8dfb09932f544305c084d3761bd0117a",
+        "samples": 64320,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 26008640,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          201
+        ],
+        "projected": [
+          {
+            "reference_index": 201,
+            "clip_samples": [
+              27840,
+              31680
+            ],
+            "donor_clip_start": 27840
+          }
+        ],
+        "local_action_spans": [
+          [
+            27840,
+            31680,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            27840,
+            31680,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            27840,
+            31680,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            27840,
+            31680,
+            1
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.367.0",
+            "action": 1,
+            "audio_sha256": "19a8324b345e2050abaccd38ce97966a8dfb09932f544305c084d3761bd0117a",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              27840,
+              31680
+            ],
+            "source_samples": [
+              26036480,
+              26040320
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/19a8324b345e2050abaccd38ce97966a8dfb09932f544305c084d3761bd0117a.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            27840,
+            31680,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            27840,
+            31680,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            27840,
+            31680,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 18488,
+          "frames": 50
+        },
+        "raw10_grid": {
+          "offset": 147840,
+          "output_frames": 397,
+          "feature_offset": 148576,
+          "feature_frames": 401
+        },
+        "audio": "audio/19a8324b345e2050abaccd38ce97966a8dfb09932f544305c084d3761bd0117a.wav"
+      },
+      "input": {
+        "file": "inputs/c460e7762a1beacbf32ff264b22ce7faa192949d852136d8494ac6bd08c8dae2.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 64320,
+        "quantized_int32_pcm_sha256": "a8fc3c8a1521c6c7e9c7f5599431c71ba211492bf60155316510f0fc0e1e5c90"
+      }
+    },
+    {
+      "id": 185,
+      "source_context": {
+        "id": 185,
+        "audio_sha256": "4eac30a26ae86175dcabff8c8603573ed6aa781fde851d640a415c51b6a04f01",
+        "samples": 159680,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 7238240,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          202
+        ],
+        "projected": [
+          {
+            "reference_index": 202,
+            "clip_samples": [
+              48320,
+              49600
+            ],
+            "donor_clip_start": 48320
+          }
+        ],
+        "local_action_spans": [
+          [
+            48320,
+            49600,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            48320,
+            49600,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            48320,
+            49600,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            48320,
+            49600,
+            1
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.91.8",
+            "action": 1,
+            "audio_sha256": "4eac30a26ae86175dcabff8c8603573ed6aa781fde851d640a415c51b6a04f01",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              48320,
+              49600
+            ],
+            "source_samples": [
+              7286560,
+              7287840
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/4eac30a26ae86175dcabff8c8603573ed6aa781fde851d640a415c51b6a04f01.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            48320,
+            49600,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            48320,
+            49600,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            48320,
+            49600,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 18538,
+          "frames": 124
+        },
+        "raw10_grid": {
+          "offset": 148237,
+          "output_frames": 993,
+          "feature_offset": 148977,
+          "feature_frames": 997
+        },
+        "audio": "audio/4eac30a26ae86175dcabff8c8603573ed6aa781fde851d640a415c51b6a04f01.wav"
+      },
+      "input": {
+        "file": "inputs/d39e6a04feb5a39ea697a64de64ecf3561aafeedf2ff161ad3e01d2b06502a2c.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 159680,
+        "quantized_int32_pcm_sha256": "8286aaea0e9227d671c5ba43a8347e5fb903d071192ee30fa98664c44301aebb"
+      }
+    },
+    {
+      "id": 186,
+      "source_context": {
+        "id": 186,
+        "audio_sha256": "05594d4747c46ef0fc70382f095f1b7eb1c409e4269ce65f2d2479eb32169c00",
+        "samples": 105280,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 5219680,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          203
+        ],
+        "projected": [
+          {
+            "reference_index": 203,
+            "clip_samples": [
+              57280,
+              61840
+            ],
+            "donor_clip_start": 57280
+          }
+        ],
+        "local_action_spans": [
+          [
+            57280,
+            61840,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            57280,
+            61840,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            57280,
+            61840,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            57280,
+            61840,
+            1
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.65.10",
+            "action": 1,
+            "audio_sha256": "05594d4747c46ef0fc70382f095f1b7eb1c409e4269ce65f2d2479eb32169c00",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              57280,
+              61840
+            ],
+            "source_samples": [
+              5276960,
+              5281520
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/05594d4747c46ef0fc70382f095f1b7eb1c409e4269ce65f2d2479eb32169c00.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            57280,
+            61840,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            57280,
+            61840,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            57280,
+            61840,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 18662,
+          "frames": 82
+        },
+        "raw10_grid": {
+          "offset": 149230,
+          "output_frames": 653,
+          "feature_offset": 149974,
+          "feature_frames": 657
+        },
+        "audio": "audio/05594d4747c46ef0fc70382f095f1b7eb1c409e4269ce65f2d2479eb32169c00.wav"
+      },
+      "input": {
+        "file": "inputs/6184adb1c3352e428fd26cb9efe60e120520d67f8f8f4c031c269bd9c53e10a7.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 105280,
+        "quantized_int32_pcm_sha256": "975fc1d672a2f2f4d6b28c5c27e3f55171833028d3a9d5c12339751190b0d0ea"
+      }
+    },
+    {
+      "id": 188,
+      "source_context": {
+        "id": 188,
+        "audio_sha256": "f1acd75c1c4da33f90829a52b9f5b60bf17bf977b00b8cb9a675d2814b042f94",
+        "samples": 83840,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 11066080,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          205
+        ],
+        "projected": [
+          {
+            "reference_index": 205,
+            "clip_samples": [
+              32960,
+              37600
+            ],
+            "donor_clip_start": 32960
+          }
+        ],
+        "local_action_spans": [
+          [
+            32960,
+            37600,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            32960,
+            37600,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            32960,
+            37600,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            32960,
+            37600,
+            1
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.145.2",
+            "action": 1,
+            "audio_sha256": "f1acd75c1c4da33f90829a52b9f5b60bf17bf977b00b8cb9a675d2814b042f94",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              32960,
+              37600
+            ],
+            "source_samples": [
+              11099040,
+              11103680
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/f1acd75c1c4da33f90829a52b9f5b60bf17bf977b00b8cb9a675d2814b042f94.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            32960,
+            37600,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            32960,
+            37600,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            32960,
+            37600,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 18841,
+          "frames": 65
+        },
+        "raw10_grid": {
+          "offset": 150656,
+          "output_frames": 519,
+          "feature_offset": 151408,
+          "feature_frames": 523
+        },
+        "audio": "audio/f1acd75c1c4da33f90829a52b9f5b60bf17bf977b00b8cb9a675d2814b042f94.wav"
+      },
+      "input": {
+        "file": "inputs/15d16b0388cb2eb69f963379d72d9dd98382957bd46ac97b906b77fbdc089b34.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 83840,
+        "quantized_int32_pcm_sha256": "4d6947c3a150efad6e6f46fad4923445731dcac89b747b8985565d6da1c48ccb"
+      }
+    },
+    {
+      "id": 189,
+      "source_context": {
+        "id": 189,
+        "audio_sha256": "a1c37c3bc23bd254a28de78e7f6a19ffadbcd6787e38d9ec170acf22e6abebd1",
+        "samples": 103200,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 2381600,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          207
+        ],
+        "projected": [
+          {
+            "reference_index": 207,
+            "clip_samples": [
+              26560,
+              29120
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            29120,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            29120,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            26560,
+            29120,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            26560,
+            29120,
+            1
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.28.0",
+            "action": 1,
+            "audio_sha256": "a1c37c3bc23bd254a28de78e7f6a19ffadbcd6787e38d9ec170acf22e6abebd1",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              29120
+            ],
+            "source_samples": [
+              2408160,
+              2410720
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/a1c37c3bc23bd254a28de78e7f6a19ffadbcd6787e38d9ec170acf22e6abebd1.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            26560,
+            29120,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            26560,
+            29120,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            29120,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 18906,
+          "frames": 80
+        },
+        "raw10_grid": {
+          "offset": 151175,
+          "output_frames": 640,
+          "feature_offset": 151931,
+          "feature_frames": 644
+        },
+        "audio": "audio/a1c37c3bc23bd254a28de78e7f6a19ffadbcd6787e38d9ec170acf22e6abebd1.wav"
+      },
+      "input": {
+        "file": "inputs/5a4628d0aa1d38b28ba13a94afdb227e13c3b755106e24687cedb1804ac84687.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 103200,
+        "quantized_int32_pcm_sha256": "2b8b642077d806ea57e0876cdb2e2daa197c4772570be46a05cf45d8ea3fc9ee"
+      }
+    },
+    {
+      "id": 190,
+      "source_context": {
+        "id": 190,
+        "audio_sha256": "08663f4b75d26d3873a962b0df4f39f01023b31dcfe19507a7b83e8e3355ac23",
+        "samples": 96320,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 2333280,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          208
+        ],
+        "projected": [
+          {
+            "reference_index": 207,
+            "clip_samples": [
+              74880,
+              77440
+            ],
+            "donor_clip_start": 26560
+          },
+          {
+            "reference_index": 208,
+            "clip_samples": [
+              26560,
+              27840
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "source_action_spans": [
+          [
+            74880,
+            77440,
+            1
+          ],
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            74880,
+            77440,
+            1
+          ],
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.27.0",
+            "action": 1,
+            "audio_sha256": "08663f4b75d26d3873a962b0df4f39f01023b31dcfe19507a7b83e8e3355ac23",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              27840
+            ],
+            "source_samples": [
+              2359840,
+              2361120
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 1,
+            "safe_action": 1,
+            "audio": "audio/08663f4b75d26d3873a962b0df4f39f01023b31dcfe19507a7b83e8e3355ac23.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            74880,
+            77440,
+            1
+          ],
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            74880,
+            77440,
+            1
+          ],
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            27840,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 18986,
+          "frames": 75
+        },
+        "raw10_grid": {
+          "offset": 151815,
+          "output_frames": 597,
+          "feature_offset": 152575,
+          "feature_frames": 601
+        },
+        "audio": "audio/08663f4b75d26d3873a962b0df4f39f01023b31dcfe19507a7b83e8e3355ac23.wav"
+      },
+      "input": {
+        "file": "inputs/5d0792c056124124d9c779cc6057435f585db72777bf3503c3e527931dde6ae8.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 96320,
+        "quantized_int32_pcm_sha256": "e1470cbe0340eb39db1c3e14bdec61fb33da5fc72cb856bb155c6d809ed6bee3"
+      }
+    },
+    {
+      "id": 194,
+      "source_context": {
+        "id": 194,
+        "audio_sha256": "868f93fb8424fe46041876b5aa473d6e455cabe469e9d90139ee7f31b24c57c4",
+        "samples": 116640,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 19198400,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          212
+        ],
+        "projected": [
+          {
+            "reference_index": 212,
+            "clip_samples": [
+              56000,
+              62400
+            ],
+            "donor_clip_start": 56000
+          }
+        ],
+        "local_action_spans": [
+          [
+            56000,
+            62400,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            56000,
+            62400,
+            2
+          ]
+        ],
+        "source_action_spans": [
+          [
+            56000,
+            62400,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            56000,
+            62400,
+            2
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.269.7",
+            "action": 0,
+            "audio_sha256": "868f93fb8424fe46041876b5aa473d6e455cabe469e9d90139ee7f31b24c57c4",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              56000,
+              62400
+            ],
+            "source_samples": [
+              19254400,
+              19260800
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 1,
+            "audio": "audio/868f93fb8424fe46041876b5aa473d6e455cabe469e9d90139ee7f31b24c57c4.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            56000,
+            62400,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            56000,
+            62400,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            56000,
+            62400,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 19223,
+          "frames": 91
+        },
+        "raw10_grid": {
+          "offset": 153702,
+          "output_frames": 724,
+          "feature_offset": 154478,
+          "feature_frames": 728
+        },
+        "audio": "audio/868f93fb8424fe46041876b5aa473d6e455cabe469e9d90139ee7f31b24c57c4.wav"
+      },
+      "input": {
+        "file": "inputs/6013bda94bed2d7a2ac87bb4f8969150aba37c97c379a5630b2a0b3bd73ffa3e.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 116640,
+        "quantized_int32_pcm_sha256": "e88560cfc0f8419e50649152dc67497204493d849946f3fd28f95891b25895f2"
+      }
+    },
+    {
+      "id": 195,
+      "source_context": {
+        "id": 195,
+        "audio_sha256": "5819f47368cbc28294edcb318d20e2e35e701be47acfece69fa17b13782a3688",
+        "samples": 96320,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 20974080,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          213
+        ],
+        "projected": [
+          {
+            "reference_index": 213,
+            "clip_samples": [
+              26560,
+              31680
+            ],
+            "donor_clip_start": 26560
+          }
+        ],
+        "local_action_spans": [
+          [
+            26560,
+            31680,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            26560,
+            31680,
+            2
+          ]
+        ],
+        "source_action_spans": [
+          [
+            26560,
+            31680,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            26560,
+            31680,
+            2
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.289.0",
+            "action": 0,
+            "audio_sha256": "5819f47368cbc28294edcb318d20e2e35e701be47acfece69fa17b13782a3688",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              26560,
+              31680
+            ],
+            "source_samples": [
+              21000640,
+              21005760
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 1,
+            "audio": "audio/5819f47368cbc28294edcb318d20e2e35e701be47acfece69fa17b13782a3688.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            26560,
+            31680,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            26560,
+            31680,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            26560,
+            31680,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 19314,
+          "frames": 75
+        },
+        "raw10_grid": {
+          "offset": 154426,
+          "output_frames": 597,
+          "feature_offset": 155206,
+          "feature_frames": 601
+        },
+        "audio": "audio/5819f47368cbc28294edcb318d20e2e35e701be47acfece69fa17b13782a3688.wav"
+      },
+      "input": {
+        "file": "inputs/22046164efa105ed116a58a568eb0d1823c54bb749c3b0176cb7633bcdfc3e85.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 96320,
+        "quantized_int32_pcm_sha256": "c44f50a898dc52636f9d43077330828708afbd1549e82f5a1713ad5601e0c009"
+      }
+    },
+    {
+      "id": 196,
+      "source_context": {
+        "id": 196,
+        "audio_sha256": "f63e2640ca3d873cea8dd8212ae7b3838405be8216a0eda70e1902cf3ce6ef80",
+        "samples": 127200,
+        "source_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+        "origin": 8210400,
+        "role": "development_candidate",
+        "recording": "R1019_M1928_F_SPK1909",
+        "local_indices": [
+          214
+        ],
+        "projected": [
+          {
+            "reference_index": 214,
+            "clip_samples": [
+              64960,
+              75680
+            ],
+            "donor_clip_start": 64960
+          }
+        ],
+        "local_action_spans": [
+          [
+            64960,
+            75680,
+            0
+          ]
+        ],
+        "local_pool_spans": [
+          [
+            64960,
+            75680,
+            2
+          ]
+        ],
+        "source_action_spans": [
+          [
+            64960,
+            75680,
+            0
+          ]
+        ],
+        "source_pool_spans": [
+          [
+            64960,
+            75680,
+            2
+          ]
+        ],
+        "group": "old_development_R1019_M1928_F_SPK1909",
+        "intervals": [
+          {
+            "package_id": "chinese-joint-supervision-v1",
+            "candidate_id": "R1019_M1928_F_SPK1909.103.15",
+            "action": 0,
+            "audio_sha256": "f63e2640ca3d873cea8dd8212ae7b3838405be8216a0eda70e1902cf3ce6ef80",
+            "recording": "R1019_M1928_F_SPK1909",
+            "speaker": "SPK1909",
+            "source_audio_sha256": "63664d299e1a020118ee13a9c2642a3972c77926d2c2997b3ad11ca9ac39ef02",
+            "role": "development_candidate",
+            "selected_samples": [
+              64960,
+              75680
+            ],
+            "source_samples": [
+              8275360,
+              8286080
+            ],
+            "sample_rate": 16000,
+            "reviewers": [
+              "jarvis"
+            ],
+            "qualification": "primary_review_only",
+            "default_action": 0,
+            "safe_action": 1,
+            "audio": "audio/f63e2640ca3d873cea8dd8212ae7b3838405be8216a0eda70e1902cf3ce6ef80.wav",
+            "external_original_recording": ".cache/baseline/alimeeting/R1019_M1928_F_SPK1909.wav"
+          }
+        ],
+        "source_default_spans": [
+          [
+            64960,
+            75680,
+            0
+          ]
+        ],
+        "source_safe_spans": [
+          [
+            64960,
+            75680,
+            1
+          ]
+        ],
+        "local_safe_spans": [
+          [
+            64960,
+            75680,
+            1
+          ]
+        ],
+        "nemotron_grid": {
+          "offset": 19389,
+          "frames": 99
+        },
+        "raw10_grid": {
+          "offset": 155023,
+          "output_frames": 790,
+          "feature_offset": 155807,
+          "feature_frames": 794
+        },
+        "audio": "audio/f63e2640ca3d873cea8dd8212ae7b3838405be8216a0eda70e1902cf3ce6ef80.wav"
+      },
+      "input": {
+        "file": "inputs/ad3906884273386f0c83df014902b80806cd1526276afdfe7e614319e7a6ea5a.npz",
+        "format": "quantized_PCM",
+        "sample_rate": 16000,
+        "samples": 127200,
+        "quantized_int32_pcm_sha256": "db89f666054851073342b9f9e6a62f71bc88597c69d10a4493e3cea878d508e2"
+      }
+    }
+  ],
+  "original_evidence": "evidence/build/research/qwen3-asr-bounded-prefix-quality-v1/Dev-data.json",
+  "limitation": "48 real contexts plus two synthetic zero controls. Repeatedly evaluated; not independent final acceptance and not used in the Build16 optimizer."
+}

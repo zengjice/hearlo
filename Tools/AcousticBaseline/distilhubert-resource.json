@@ -1,0 +1,24 @@
+{
+  "model": "ntu-spml/distilhubert",
+  "revision": "fa87d96265d6b7af66e112faff6ff44df419cec9",
+  "license": "Apache-2.0 (author model card)",
+  "files": {
+    "README.md": {
+      "sha256": "66d58120d6c4456a3bc9aa82f96187174d5a49e9ad79b4702477059a44c94901",
+      "bytes": 2053
+    },
+    "config.json": {
+      "sha256": "0427043d1c4c8d58298d2050420a0c2ce85c8b92ec3865eaecc62c3fc5a97006",
+      "bytes": 1302
+    },
+    "preprocessor_config.json": {
+      "sha256": "7a8f0fc8ee1272ed28a8b468e183c56a19329a92babd3ca8d4d21ae02ba511cd",
+      "bytes": 214
+    },
+    "model.safetensors": {
+      "sha256": "77ad8f985c97750d8d27d6950c917800d80732a141370bf316058bded71a6cbe",
+      "bytes": 93973272
+    }
+  },
+  "source_url": "https://huggingface.co/ntu-spml/distilhubert/tree/fa87d96265d6b7af66e112faff6ff44df419cec9"
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>com.gravtice.hearlo.audio.driver</string>
+    <key>CFBundleName</key><string>Hearlo Audio</string>
+    <key>CFBundleExecutable</key><string>HearloAudio</string>
+    <key>CFBundlePackageType</key><string>BNDL</string>
+    <key>CFBundleShortVersionString</key><string>@PROJECT_VERSION@</string>
+    <key>CFBundleVersion</key><string>@HEARLO_BUILD_NUMBER@</string>
+    <key>CFPlugInDynamicRegistration</key><false/>
+    <key>CFPlugInFactories</key>
+    <dict><key>592B0D5E-8651-4D78-A316-B9B1366D4609</key><string>HearloDriverFactory</string></dict>
+    <key>CFPlugInTypes</key>
+    <dict><key>443ABAB8-E7B3-491A-B985-BEB9187030DB</key>
+        <array><string>592B0D5E-8651-4D78-A316-B9B1366D4609</string></array>
+    </dict>
+</dict>
+</plist>

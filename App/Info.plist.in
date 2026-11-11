@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+    <key>CFBundleIdentifier</key><string>com.gravtice.hearlo</string>
+    <key>CFBundleName</key><string>Hearlo</string>
+    <key>CFBundleDisplayName</key><string>Hearlo</string>
+    <key>CFBundleExecutable</key><string>Hearlo</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>0.2.0</string>
+    <key>CFBundleVersion</key><string>@HEARLO_BUILD_NUMBER@</string>
+    <key>HearloQwenMetal</key><string>@HEARLO_QWEN_AVAILABLE@</string>
+    <key>HearloModelKind</key><string>@HEARLO_ACOUSTIC_MODEL_KIND@</string>
+    <key>LSMinimumSystemVersion</key><string>14.2</string>
+    <key>LSUIElement</key><true/>
+    <key>NSAudioCaptureUsageDescription</key><string>Hearlo 需要读取你选中应用的播放声音，在本机调整后送到扬声器或耳机；不会保存或上传录音。</string>
+</dict></plist>

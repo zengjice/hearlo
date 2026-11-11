@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B20 静音边缘对照</title>
+<style>
+  :root {color-scheme:light; font-family:system-ui,-apple-system,sans-serif; color:#172435; background:#f3f5f8}
+  body {max-width:860px; margin:40px auto; padding:0 20px 50px; line-height:1.65}
+  h1 {font-size:28px; margin-bottom:8px} p {margin:12px 0}
+  .card {background:white; border:1px solid #dce2eb; border-radius:16px; padding:24px; margin:20px 0}
+  .muted {color:#576577; font-size:14px} .notice {background:#fff2ce; padding:14px 18px; border-radius:10px}
+  button,select {font:inherit; border:1px solid #c7d0de; background:#fff; border-radius:9px; padding:9px 14px; cursor:pointer}
+  button[aria-pressed="true"] {color:white; background:#1262ca; border-color:#1262ca}
+  button:focus-visible,select:focus-visible {outline:3px solid #6fa9ff; outline-offset:2px}
+  button:disabled {cursor:wait; opacity:.55} .row {display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+  audio {width:100%; margin:20px 0 8px} [hidden] {display:none!important}
+  .label {font-weight:650; margin-bottom:12px} #error {color:#a32619}
+  #segments button {font-size:14px} select {max-width:100%} a {color:#1259b2}
+</style>
+<h1>静音边缘对照</h1>
+<p>完整 <strong>1 分 55.86 秒</strong>。新增 C 版：同一识别结果、同一到达时刻，仅在静音两端加 3 毫秒过渡，中间仍完全静音。<br>此对照只验证硬切破音，不补漏检、不填预测空隙。尚未装入产品。</p>
+<p class="notice">试听前先停止 Hearlo 接入，避免对试听声音再次处理。页面不会自动播放。</p>
+<section class="card">
+  <div class="label">同一位置切换版本</div>
+  <div class="row">
+    <button id="original" aria-pressed="true" disabled>A · 原音</button>
+    <button id="processed" aria-pressed="false" disabled>B · B20 实录</button>
+    <button id="candidate" aria-pressed="false" disabled>C · 短边缘过渡</button>
+  </div>
+  <audio id="originalAudio" controls preload="metadata" src="/audio/original.wav"></audio>
+  <audio id="processedAudio" controls preload="metadata" src="/audio/b20-processed.wav" hidden></audio>
+  <audio id="candidateAudio" controls preload="metadata" src="/audio/declick-3ms.wav" hidden></audio>
+  <div class="row">
+    <button id="back" disabled>后退 5 秒</button>
+    <button id="start" disabled>回到开头</button>
+    <span id="position" class="muted">正在载入…</span>
+  </div>
+  <p class="muted">切换时保持播放位置；播放中切换会接着播放。想重听同一句，可先后退 5 秒。</p>
+  <p id="error" role="alert"></p>
+</section>
+<section class="card">
+  <div class="label">优先对照这两处</div>
+  <div class="row"><button id="edgeExample" disabled>从 0:15 开始 · 硬切边缘</button><button id="gapExample" disabled>从 1:02 开始 · 断续预测</button></div>
+  <p class="muted">这里只是信号分析定位，不是已确认的填充音标签。可先听 B，再后退 5 秒切 C。</p>
+</section>
+<section class="card">
+  <div class="label">跳到采样分段</div>
+  <div id="segments" class="row"></div>
+  <p class="muted">7 段已按顺序连续拼接，可直接从头听到尾。分段按钮只跳转，不截短音频。</p>
+  <label for="intervals">跳到实际静音位置（提前 2 秒）</label>
+  <p><select id="intervals"><option value="">选择一个位置…</option></select></p>
+  <p id="stats" class="muted"></p>
+</section>
+<section class="card">
+  <div class="label">听完可保存简单反馈</div>
+  <form id="feedback">
+  <p><label>与 B20 相比，C 版破音或断续：<select name="artifacts" required><option value="">请选择…</option><option value="better">减轻</option><option value="same">差不多</option><option value="worse">更严重</option><option value="uncertain">不确定</option></select></label></p>
+  <p><label>C 版是否影响正常词：<select name="normal_content" required><option value="">请选择…</option><option value="no">未察觉</option><option value="yes">有影响</option><option value="uncertain">不确定</option></select></label></p>
+  <p><label>可选备注（问题位置等）<br><textarea name="notes" rows="3" maxlength="2000" style="width:95%;font:inherit"></textarea></label></p>
+  <button type="submit">保存反馈到本机</button><p id="saveStatus" role="status"></p>
+  </form>
+</section>
+<p class="muted">A、B 为包内实录。C 使用同命令和到达时刻经原生增益代码重放，不是重新识别，不扩大处理范围。没有新增延迟、归一化或时间删除。这里是本次采样的全部内容，不代表整场会议。</p>
+<p><a href="/audio/original.wav">打开完整原音 WAV</a> · <a href="/audio/b20-processed.wav">打开完整 B20 处理后 WAV</a></p>
+<script>
+const original = document.querySelector('#originalAudio');
+const candidate = document.querySelector("#candidateAudio");
+const processed = document.querySelector('#processedAudio');
+const error = document.querySelector('#error');
+const buttons = [document.querySelector('#original'), document.querySelector('#processed'), document.querySelector('#candidate')];
+let active = original;
+const stamp = t => `${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5,'0')}`;
+function position() {
+  document.querySelector('#position').textContent = `${stamp(active.currentTime)} / ${stamp(active.duration || 115.86)}`;
+}
+function seek(t) {
+  active.currentTime = Math.max(0, Math.min(t, active.duration));
+  position();
+}
+function switchVersion(next) {
+  if (next === active) return;
+  const time = active.currentTime, playing = !active.paused && !active.ended;
+  const volume = active.volume, muted = active.muted, speed = active.playbackRate;
+  active.pause(); active.hidden = true;
+  active = next; active.hidden = false;
+  active.volume = volume; active.muted = muted; active.playbackRate = speed;
+  seek(time);
+  buttons[0].setAttribute('aria-pressed', active === original);
+  buttons[1].setAttribute('aria-pressed', active === processed);
+  buttons[2].setAttribute('aria-pressed', active === candidate);
+  if (playing) active.play().catch(() => error.textContent = '请点击播放按钮继续播放。');
+}
+for (const player of [original, processed, candidate]) {
+  player.addEventListener('timeupdate', () => {if (player === active) position()});
+  player.addEventListener('error', () => error.textContent = '音频读取失败，请确认 Inbox 移动盘仍已连接。');
+}
+function ready(player) {
+  if (player.error) return Promise.reject(new Error('音频加载失败'));
+  if (player.readyState >= 1) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    player.addEventListener('loadedmetadata', resolve, {once:true});
+    player.addEventListener('error', reject, {once:true});
+  });
+}
+buttons[0].onclick = () => switchVersion(original);
+buttons[1].onclick = () => switchVersion(processed);
+buttons[2].onclick = () => switchVersion(candidate);
+document.querySelector("#edgeExample").onclick = () => seek(15);
+document.querySelector("#gapExample").onclick = () => seek(62);
+document.querySelector('#back').onclick = () => seek(active.currentTime - 5);
+document.querySelector('#start').onclick = () => seek(0);
+Promise.all([ready(original), ready(processed), ready(candidate), fetch('/recording.json').then(r => {
+  if (!r.ok) throw new Error('记录加载失败'); return r.json();
+})]).then(([, , , info]) => {
+  for (const button of [...buttons, document.querySelector('#back'), document.querySelector('#start'), document.querySelector('#edgeExample'), document.querySelector('#gapExample')]) button.disabled = false;
+  for (const segment of info.segments) {
+    const button = document.createElement('button');
+    button.textContent = `第 ${segment.index} 段 · ${stamp(segment.start_sec)}`;
+    button.onclick = () => seek(segment.start_sec);
+    document.querySelector('#segments').append(button);
+  }
+  for (const [index, interval] of info.muted_intervals.entries()) {
+    const option = document.createElement('option');
+    option.value = Math.max(0, interval.start_sec - 2);
+    option.textContent = `${index+1} · ${stamp(interval.start_sec)}–${stamp(interval.end_sec)}`;
+    document.querySelector('#intervals').append(option);
+  }
+  document.querySelector('#intervals').onchange = e => {if (e.target.value !== '') seek(Number(e.target.value))};
+  document.querySelector('#stats').textContent = `静音总计 ${info.muted_sec.toFixed(2)} 秒；这里按连续静音区间列出，不等于填充音数量。`;
+  position();
+}).catch(() => error.textContent = '试听文件未能完整载入，请确认本地服务和 Inbox 移动盘可用后刷新。');
+document.querySelector('#feedback').onsubmit = async e => {
+  e.preventDefault();
+  const status = document.querySelector('#saveStatus');
+  const data = Object.fromEntries(new FormData(e.target));
+  data.position_sec = active.currentTime;
+  data.reviewed_audio = 'ca717f16b175f67cef9286aba96d659c216607243a7faad5feb3233deeb0d101';
+  status.textContent = '正在保存…';
+  try {
+    const response = await fetch('/declick-feedback', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+    if (!response.ok) throw new Error('save failed');
+    status.textContent = '已保存到本机，无需下载文件。';
+  } catch { status.textContent = '保存失败，选择仍保留在页面中，请勿关闭。'; }
+};
+</script>
+</html>
