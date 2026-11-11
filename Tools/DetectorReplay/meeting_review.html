@@ -4,9 +4,9 @@
 *{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:24px auto;padding:0 18px;background:#f7f8fa;color:#202733}button,input,select,textarea{font:inherit}button{padding:7px 12px;margin:4px;border:1px solid #b9c5d3;border-radius:7px;background:white;cursor:pointer}button:disabled{opacity:.5;cursor:default}.primary{background:#076bd1;color:white;border-color:#076bd1}section{background:white;border:1px solid #dde3e9;border-radius:12px;padding:18px;margin:16px 0}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}h1{font-size:26px}h2{font-size:20px;margin:6px 0}.muted{color:#526071;font-size:14px}.error{color:#a32626}canvas{width:100%;height:190px;background:#fafcfe;border:1px solid #d3dce8;touch-action:none;cursor:crosshair}label{display:inline-block;margin:5px}input[type=number]{width:115px;padding:6px}select{padding:6px}textarea{width:100%;height:60px}.range-row{display:flex;align-items:center;gap:7px;padding:7px;border-bottom:1px solid #e4e8ee}.range-row.active{background:#edf4ff}.pill{padding:2px 8px;border-radius:12px;font-size:13px;background:#eee}.weaken{background:#d8eede}.keep{background:#dae9fc}.unknown{background:#ffedc5}.sticky{position:sticky;bottom:0;background:#f7f8faf5;padding:12px 0;border-top:1px solid #cbd5df}#status{min-height:24px}#segments button.current{border:2px solid #076bd1}#stats{font-weight:600}#load-error{color:#a32626}details{margin:12px 0}kbd{background:#eee;padding:2px 4px}
 .range-row{display:block;padding:12px 8px}.range-row .row{gap:6px}.range-row button{margin:4px 0}h3{font-size:17px;margin:18px 0 6px}
 </style></head><body>
-<h1>会议采样标注 · 共 97.3 秒</h1>
-<p>共 10 段。听原声，核对范围：<strong>弱化</strong>仅指犹豫“呃／额”；<strong>保留</strong>用于正常词、嗯、的等；听不准就选<strong>不确定</strong>。不需要逐字转录。</p>
-<p class="muted">已有 5 条内容确认已带入，其余为机器建议。先停止 Hearlo 接入，避免原声被再次处理。本页不录音、不上传；保存直接写入本机，不下载文件。</p>
+<h1 id="review-title">会议采样标注</h1>
+<p id="review-intro">听原声，核对范围：弱化仅指犹豫“呃／额”；保留用于正常词、嗯、的等；听不准就选不确定。不需要逐字转录。</p>
+<p class="muted" id="review-source">先停止 Hearlo 接入，避免原声被再次处理。本页不录音、不上传；保存直接写入本机，不下载文件。</p>
 <div id="load-error" role="alert"></div><p id="stats">正在加载…</p><nav id="segments" aria-label="段落"></nav>
 <section id="card" hidden>
  <h2 id="heading"></h2><p id="coverage"></p>
@@ -34,5 +34,5 @@
  <div class="row"><button id="previous">上一段</button><button id="next">下一段</button></div>
 </section>
 <div class="sticky"><button id="save" class="primary" disabled>保存草稿和确认到本机</button><span id="draft-status" class="muted"></span><div id="status" role="status" aria-live="polite"></div></div>
-<details><summary>这份标注怎么用于训练？</summary><p>确认后的范围按“弱化／保留／不确定”整理。边界附近会留出一小段不参与监督，未检查内容和不确定区域也不参与训练。本采样将只作补充训练或回归检查；验收效果需使用另一场会议。</p></details>
+<details><summary>这些确认如何使用？</summary><p id="review-usage">确认后的范围按“弱化／保留／不确定”整理。边界附近会留出一小段不参与监督，未检查内容和不确定区域也不参与训练。本采样将只作补充训练或回归检查；验收效果需使用另一场会议。</p></details>
 <script src="/meeting_review_state.js"></script><script src="/meeting_review.js"></script></body></html>

@@ -1,0 +1,79 @@
+{
+  "schema": "hearlo-continuous-annotation-package-v1",
+  "source_id": "07B63F3C",
+  "source_rate": 48000,
+  "source_frames": 5561280,
+  "channels": 2,
+  "audio_file": "../../reports/meeting-07b63f3c-b20-v1/data/audio/original.wav",
+  "audio_sha256": "4b9a37323082e35c9fa2b32208994fffa2083f8af053830f3148c79f12f56b5f",
+  "original_source_path": "build/reports/meeting-07b63f3c-b20-v1/data/audio/original.wav",
+  "original_source_sha256": "4b9a37323082e35c9fa2b32208994fffa2083f8af053830f3148c79f12f56b5f",
+  "primary_feedback_path": "datasets/2026-11-11-b20-v1/boundary-feedback.json",
+  "primary_feedback_sha256": "6f35c02b1477b186dc4399dacdc2056d4b77e45244e2f9a0ec4aa916042cb671",
+  "role": "diagnostic_boundary_reference_only",
+  "training_gate": false,
+  "edge_uncertainty_samples": 960,
+  "initial_prior_content_count": 0,
+  "machine_proposal_count": 3,
+  "review_title": "B20 边界核对 · 只选 3 处",
+  "review_intro": "这3处是相邻静音片段较多的长范围，未必就是你听到的问题。请听原声和“只听这段”，拖动金色边缘使范围完整包含呃／额且不夹正常词；把标签从“不确定”改成“弱化”或“保留”。微调后勾选已听音，选“只确认所标范围”，再保存到本机。无需重做旧标注。",
+  "usage_intro": "本页仅定位边界问题，不自动训练。只选了原录音中的3处，其余声音保持未知。合并建议不是已确认的填充音，也不是新模型输出。未来如用本会议适配，不能再将它当独立验收。",
+  "segments": [
+    {
+      "id": "boundary-01",
+      "start": 1751905,
+      "end": 1900705,
+      "context_start": 1703905,
+      "context_end": 1948705,
+      "annotations": [
+        {
+          "id": "proposal-01",
+          "start": 1799905,
+          "end": 1852705,
+          "label": "unknown",
+          "origin": "model_proposal",
+          "prior_content_confirmed": false,
+          "note": "由 2 个相邻静音片段合并成可编辑建议；空隙不是已确认填充音。请核起止和内容。"
+        }
+      ]
+    },
+    {
+      "id": "boundary-02",
+      "start": 2527585,
+      "end": 2668705,
+      "context_start": 2479585,
+      "context_end": 2716705,
+      "annotations": [
+        {
+          "id": "proposal-02",
+          "start": 2575585,
+          "end": 2620705,
+          "label": "unknown",
+          "origin": "model_proposal",
+          "prior_content_confirmed": false,
+          "note": "由 3 个相邻静音片段合并成可编辑建议；空隙不是已确认填充音。请核起止和内容。"
+        }
+      ]
+    },
+    {
+      "id": "boundary-03",
+      "start": 2991360,
+      "end": 3168865,
+      "context_start": 2943360,
+      "context_end": 3216865,
+      "annotations": [
+        {
+          "id": "proposal-03",
+          "start": 3039360,
+          "end": 3120865,
+          "label": "unknown",
+          "origin": "model_proposal",
+          "prior_content_confirmed": false,
+          "note": "由 7 个相邻静音片段合并成可编辑建议；空隙不是已确认填充音。请核起止和内容。"
+        }
+      ]
+    }
+  ],
+  "source_proposal_sha256": "843ff34c5f890f4e41392caa9c19c353f107725c2be9a18879b4b18d6edd4d21",
+  "package_sha256": "783c440805c8ea83e77e53c82e5294c6292592f83a4276b5d5eb840c1d329a9f"
+}

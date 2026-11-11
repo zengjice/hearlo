@@ -41,6 +41,17 @@ class MeetingReviewTests(unittest.TestCase):
         self.assertEqual(self.at(r,100), 'unknown')
         self.assertEqual(self.at(r,300), 'weaken')
 
+    def test_selected_excerpts_leave_all_unshown_source_unknown(self):
+        package=copy.deepcopy(self.package)
+        package['segments']=[{'id':'a','start':100,'end':800},{'id':'b','start':1200,'end':1600}]
+        r=m.supervision(package,{'a':self.row,'b':{'coverage':'complete','annotations':[]}})
+        for frame in (0,99,800,1000,1600,1999):self.assertEqual(self.at(r,frame),'unknown')
+        self.assertEqual(sum(x['end']-x['start'] for x in r['ranges']),2000)
+
+    def test_unordered_segments_fail_explicitly(self):
+        package=copy.deepcopy(self.package);package['segments'].reverse()
+        with self.assertRaises(ValueError):m.supervision(package,{})
+
     def test_explicit_unknown_survives_complete_and_keep_is_supervised(self):
         row = copy.deepcopy(self.row)
         row['annotations'] += [{'id':'y','start':600,'end':700,'label':'unknown'},

@@ -1,0 +1,6300 @@
+{
+  "checks": {
+    "old_meeting_no_new_known_keep": true,
+    "old_meeting_targets_retained": true,
+    "dev_no_new_known_keep": true,
+    "dev_targets_retained": true
+  },
+  "regression_passed": true,
+  "old_meeting": {
+    "commands": 361,
+    "adjusted_commands": 26,
+    "added_mask_ms": 37.0,
+    "removed_mask_ms": 54.0,
+    "python_function_p95_ms": 0.289583,
+    "movements": [
+      {
+        "old_sec": [
+          5.218,
+          5.258
+        ],
+        "new_sec": [
+          5.218,
+          5.27
+        ],
+        "delta_ms": [
+          0.0,
+          12.0
+        ],
+        "available_sec": 5.3,
+        "played_sec": 5.2,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.006116977463519961,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0009148436266481578,
+            "active_rms": 0.0028556648370963323
+          },
+          "read_start": 249600,
+          "read_end": 253824
+        }
+      },
+      {
+        "old_sec": [
+          5.278,
+          5.318
+        ],
+        "new_sec": [
+          5.296,
+          5.319
+        ],
+        "delta_ms": [
+          18.0,
+          1.0
+        ],
+        "available_sec": 5.36,
+        "played_sec": 5.26,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.003093778548580519,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0005500265432357706,
+            "active_rms": 0.0020377274638564667
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.00044157703108196796,
+            "active_rms": 0.0015096983249223341
+          },
+          "read_start": 252480,
+          "read_end": 256704
+        }
+      },
+      {
+        "old_sec": [
+          5.298,
+          5.338
+        ],
+        "new_sec": [
+          5.297,
+          5.32
+        ],
+        "delta_ms": [
+          -1.0,
+          -18.0
+        ],
+        "available_sec": 5.38,
+        "played_sec": 5.28,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.0030937785485805193,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0005557277951031427,
+            "active_rms": 0.0024320051965321995
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.00034606114457416573,
+            "active_rms": 0.001268009972131114
+          },
+          "read_start": 253440,
+          "read_end": 257664
+        }
+      },
+      {
+        "old_sec": [
+          5.438,
+          5.478
+        ],
+        "new_sec": [
+          5.443,
+          5.478
+        ],
+        "delta_ms": [
+          5.0,
+          0.0
+        ],
+        "available_sec": 5.52,
+        "played_sec": 5.42,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.06525246379987765,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.007056093525781423,
+            "active_rms": 0.02422020169194543
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 260160,
+          "read_end": 264384
+        }
+      },
+      {
+        "old_sec": [
+          12.198,
+          12.238
+        ],
+        "new_sec": [
+          12.218,
+          12.238
+        ],
+        "delta_ms": [
+          20.0,
+          0.0
+        ],
+        "available_sec": 12.28,
+        "played_sec": 12.18,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 5.0219500343737926e-05,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 3.4539557611495166e-13,
+            "active_rms": 2.722103825370084e-05
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 584640,
+          "read_end": 588864
+        }
+      },
+      {
+        "old_sec": [
+          19.18,
+          19.198
+        ],
+        "new_sec": [
+          19.18,
+          19.216
+        ],
+        "delta_ms": [
+          0.0,
+          18.0
+        ],
+        "available_sec": 19.28,
+        "played_sec": 19.18,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.008665535983673698,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0016614705539517262,
+            "active_rms": 0.006929844823472865
+          },
+          "read_start": 920640,
+          "read_end": 922944
+        }
+      },
+      {
+        "old_sec": [
+          19.18,
+          19.218
+        ],
+        "new_sec": [
+          19.18,
+          19.234
+        ],
+        "delta_ms": [
+          0.0,
+          16.0
+        ],
+        "available_sec": 19.28,
+        "played_sec": 19.18,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.006900910872320463,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0010636535033578494,
+            "active_rms": 0.003691204413206558
+          },
+          "read_start": 920640,
+          "read_end": 923904
+        }
+      },
+      {
+        "old_sec": [
+          19.858,
+          19.898
+        ],
+        "new_sec": [
+          19.858,
+          19.903
+        ],
+        "delta_ms": [
+          0.0,
+          5.0
+        ],
+        "available_sec": 19.94,
+        "played_sec": 19.84,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.0015189630707257555,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0002323282964966509,
+            "active_rms": 0.0007514262281607113
+          },
+          "read_start": 952320,
+          "read_end": 956544
+        }
+      },
+      {
+        "old_sec": [
+          32.518,
+          32.558
+        ],
+        "new_sec": [
+          32.518,
+          32.566
+        ],
+        "delta_ms": [
+          0.0,
+          8.0
+        ],
+        "available_sec": 32.6,
+        "played_sec": 32.5,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.0032569841220939587,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.000422104830903166,
+            "active_rms": 0.0013504874626727897
+          },
+          "read_start": 1560000,
+          "read_end": 1564224
+        }
+      },
+      {
+        "old_sec": [
+          32.538,
+          32.578
+        ],
+        "new_sec": [
+          32.538,
+          32.568
+        ],
+        "delta_ms": [
+          0.0,
+          -10.0
+        ],
+        "available_sec": 32.62,
+        "played_sec": 32.52,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.0019660433734194523,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0003278645970492452,
+            "active_rms": 0.0009838740204954365
+          },
+          "read_start": 1560960,
+          "read_end": 1565184
+        }
+      },
+      {
+        "old_sec": [
+          37.02,
+          37.058
+        ],
+        "new_sec": [
+          37.038,
+          37.058
+        ],
+        "delta_ms": [
+          18.0,
+          0.0
+        ],
+        "available_sec": 37.12,
+        "played_sec": 37.02,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.0058592205714585914,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.00034689021717261624,
+            "active_rms": 0.002175169795454233
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 1776960,
+          "read_end": 1780224
+        }
+      },
+      {
+        "old_sec": [
+          50.08,
+          50.118
+        ],
+        "new_sec": [
+          50.09,
+          50.118
+        ],
+        "delta_ms": [
+          10.0,
+          0.0
+        ],
+        "available_sec": 50.18,
+        "played_sec": 50.08,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.019820134482244497,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0022046999004031943,
+            "active_rms": 0.013608907020136082
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 2403840,
+          "read_end": 2407104
+        }
+      },
+      {
+        "old_sec": [
+          50.098,
+          50.138
+        ],
+        "new_sec": [
+          50.108,
+          50.138
+        ],
+        "delta_ms": [
+          10.0,
+          0.0
+        ],
+        "available_sec": 50.18,
+        "played_sec": 50.08,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.0779761954012689,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.014126581161035599,
+            "active_rms": 0.048886966191751646
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 2403840,
+          "read_end": 2408064
+        }
+      },
+      {
+        "old_sec": [
+          50.118,
+          50.158
+        ],
+        "new_sec": [
+          50.109,
+          50.158
+        ],
+        "delta_ms": [
+          -9.0,
+          0.0
+        ],
+        "available_sec": 50.18,
+        "played_sec": 50.08,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.08794730415980472,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.014963616020453773,
+            "active_rms": 0.05141086954396893
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 2404224,
+          "read_end": 2408640
+        }
+      },
+      {
+        "old_sec": [
+          55.26,
+          55.298
+        ],
+        "new_sec": [
+          55.274,
+          55.298
+        ],
+        "delta_ms": [
+          14.0,
+          0.0
+        ],
+        "available_sec": 55.36,
+        "played_sec": 55.26,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.02535027590404615,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0005716747102076995,
+            "active_rms": 0.009840110004605915
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 2652480,
+          "read_end": 2655744
+        }
+      },
+      {
+        "old_sec": [
+          65.438,
+          65.478
+        ],
+        "new_sec": [
+          65.454,
+          65.478
+        ],
+        "delta_ms": [
+          16.0,
+          0.0
+        ],
+        "available_sec": 65.52,
+        "played_sec": 65.42,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.05113844687143755,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0008733439076259339,
+            "active_rms": 0.02648255354958244
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 3140160,
+          "read_end": 3144384
+        }
+      },
+      {
+        "old_sec": [
+          65.58,
+          65.618
+        ],
+        "new_sec": [
+          65.58,
+          65.602
+        ],
+        "delta_ms": [
+          0.0,
+          -16.0
+        ],
+        "available_sec": 65.68,
+        "played_sec": 65.58,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.016262380869745113,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0018617041862835273,
+            "active_rms": 0.007048945830772965
+          },
+          "read_start": 3147840,
+          "read_end": 3151104
+        }
+      },
+      {
+        "old_sec": [
+          72.938,
+          72.978
+        ],
+        "new_sec": [
+          72.95,
+          72.978
+        ],
+        "delta_ms": [
+          12.0,
+          0.0
+        ],
+        "available_sec": 73.0,
+        "played_sec": 72.9,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.06793972111314817,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.001318343369097802,
+            "active_rms": 0.02425044879407309
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 3499584,
+          "read_end": 3504000
+        }
+      },
+      {
+        "old_sec": [
+          72.958,
+          72.998
+        ],
+        "new_sec": [
+          72.954,
+          72.998
+        ],
+        "delta_ms": [
+          -4.0,
+          0.0
+        ],
+        "available_sec": 73.04,
+        "played_sec": 72.94,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.06967552876507732,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.010988148393570292,
+            "active_rms": 0.0518229948948425
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 3501120,
+          "read_end": 3505344
+        }
+      },
+      {
+        "old_sec": [
+          74.138,
+          74.178
+        ],
+        "new_sec": [
+          74.149,
+          74.178
+        ],
+        "delta_ms": [
+          11.0,
+          0.0
+        ],
+        "available_sec": 74.2,
+        "played_sec": 74.1,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.03830359657984694,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.005024467655080835,
+            "active_rms": 0.01538307303854888
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 3557184,
+          "read_end": 3561600
+        }
+      },
+      {
+        "old_sec": [
+          74.258,
+          74.298
+        ],
+        "new_sec": [
+          74.258,
+          74.303
+        ],
+        "delta_ms": [
+          0.0,
+          5.0
+        ],
+        "available_sec": 74.34,
+        "played_sec": 74.24,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.08398276897445309,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.015100342151377583,
+            "active_rms": 0.05783532089532421
+          },
+          "read_start": 3563520,
+          "read_end": 3567744
+        }
+      },
+      {
+        "old_sec": [
+          74.278,
+          74.318
+        ],
+        "new_sec": [
+          74.278,
+          74.307
+        ],
+        "delta_ms": [
+          0.0,
+          -11.0
+        ],
+        "available_sec": 74.34,
+        "played_sec": 74.24,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.0786094156266932,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.008585894838573208,
+            "active_rms": 0.027800404793767258
+          },
+          "read_start": 3563904,
+          "read_end": 3568320
+        }
+      },
+      {
+        "old_sec": [
+          79.518,
+          79.558
+        ],
+        "new_sec": [
+          79.529,
+          79.558
+        ],
+        "delta_ms": [
+          11.0,
+          0.0
+        ],
+        "available_sec": 79.6,
+        "played_sec": 79.5,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.06580099775831379,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.007114623148494949,
+            "active_rms": 0.031203114029243608
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 3816000,
+          "read_end": 3820224
+        }
+      },
+      {
+        "old_sec": [
+          79.538,
+          79.578
+        ],
+        "new_sec": [
+          79.533,
+          79.578
+        ],
+        "delta_ms": [
+          -5.0,
+          0.0
+        ],
+        "available_sec": 79.62,
+        "played_sec": 79.52,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.09299109026443732,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.014421024867444966,
+            "active_rms": 0.043436819990929736
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 3816960,
+          "read_end": 3821184
+        }
+      },
+      {
+        "old_sec": [
+          82.358,
+          82.398
+        ],
+        "new_sec": [
+          82.346,
+          82.398
+        ],
+        "delta_ms": [
+          -12.0,
+          0.0
+        ],
+        "available_sec": 82.42,
+        "played_sec": 82.32,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.17441654229338516,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.024724839276043555,
+            "active_rms": 0.07922069775483605
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 3951744,
+          "read_end": 3956160
+        }
+      },
+      {
+        "old_sec": [
+          90.958,
+          90.998
+        ],
+        "new_sec": [
+          90.958,
+          91.016
+        ],
+        "delta_ms": [
+          0.0,
+          18.0
+        ],
+        "available_sec": 91.04,
+        "played_sec": 90.94,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.0025195048493116268,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0004954540269130619,
+            "active_rms": 0.0015896462161827881
+          },
+          "read_start": 4365120,
+          "read_end": 4369344
+        }
+      }
+    ],
+    "before": {
+      "known_keep_samples": 0,
+      "targets": [
+        {
+          "id": "detector-02",
+          "fraction": 0.9285714285714286,
+          "covered_half": true
+        },
+        {
+          "id": "detector-05",
+          "fraction": 0.9818181818181818,
+          "covered_half": true
+        },
+        {
+          "id": "detector-08",
+          "fraction": 0.9589285714285715,
+          "covered_half": true
+        },
+        {
+          "id": "detector-10",
+          "fraction": 0.9791666666666666,
+          "covered_half": true
+        },
+        {
+          "id": "detector-14",
+          "fraction": 0.9515151515151515,
+          "covered_half": true
+        },
+        {
+          "id": "detector-17",
+          "fraction": 0.8210526315789474,
+          "covered_half": true
+        },
+        {
+          "id": "detector-18",
+          "fraction": 0.9516129032258065,
+          "covered_half": true
+        },
+        {
+          "id": "detector-23",
+          "fraction": 0.8333333333333334,
+          "covered_half": true
+        },
+        {
+          "id": "detector-27",
+          "fraction": 0.975,
+          "covered_half": true
+        },
+        {
+          "id": "detector-28",
+          "fraction": 0.9804878048780488,
+          "covered_half": true
+        },
+        {
+          "id": "detector-32",
+          "fraction": 0.9777777777777777,
+          "covered_half": true
+        },
+        {
+          "id": "detector-36",
+          "fraction": 0.89,
+          "covered_half": true
+        },
+        {
+          "id": "detector-37",
+          "fraction": 1.0,
+          "covered_half": true
+        },
+        {
+          "id": "detector-38",
+          "fraction": 0.9764705882352941,
+          "covered_half": true
+        },
+        {
+          "id": "detector-40",
+          "fraction": 0.8166666666666667,
+          "covered_half": true
+        },
+        {
+          "id": "detector-48",
+          "fraction": 0.9771428571428571,
+          "covered_half": true
+        }
+      ]
+    },
+    "after": {
+      "known_keep_samples": 0,
+      "targets": [
+        {
+          "id": "detector-02",
+          "fraction": 0.8904761904761904,
+          "covered_half": true
+        },
+        {
+          "id": "detector-05",
+          "fraction": 0.8909090909090909,
+          "covered_half": true
+        },
+        {
+          "id": "detector-08",
+          "fraction": 0.9633928571428572,
+          "covered_half": true
+        },
+        {
+          "id": "detector-10",
+          "fraction": 0.9791666666666666,
+          "covered_half": true
+        },
+        {
+          "id": "detector-14",
+          "fraction": 0.9515151515151515,
+          "covered_half": true
+        },
+        {
+          "id": "detector-17",
+          "fraction": 0.8210526315789474,
+          "covered_half": true
+        },
+        {
+          "id": "detector-18",
+          "fraction": 0.9516129032258065,
+          "covered_half": true
+        },
+        {
+          "id": "detector-23",
+          "fraction": 0.8333333333333334,
+          "covered_half": true
+        },
+        {
+          "id": "detector-27",
+          "fraction": 0.975,
+          "covered_half": true
+        },
+        {
+          "id": "detector-28",
+          "fraction": 0.9804878048780488,
+          "covered_half": true
+        },
+        {
+          "id": "detector-32",
+          "fraction": 0.9777777777777777,
+          "covered_half": true
+        },
+        {
+          "id": "detector-36",
+          "fraction": 0.89,
+          "covered_half": true
+        },
+        {
+          "id": "detector-37",
+          "fraction": 1.0,
+          "covered_half": true
+        },
+        {
+          "id": "detector-38",
+          "fraction": 0.9764705882352941,
+          "covered_half": true
+        },
+        {
+          "id": "detector-40",
+          "fraction": 0.8166666666666667,
+          "covered_half": true
+        },
+        {
+          "id": "detector-48",
+          "fraction": 0.9771428571428571,
+          "covered_half": true
+        }
+      ]
+    },
+    "source_sha256": "a0f4dda1eb7cfcb6479ff8f1869bf8ce8224fccd4662818489c62f5dcfe3871b",
+    "lost_targets": [],
+    "additional_known_keep_samples": 0
+  },
+  "development": {
+    "contexts": 50,
+    "additional_known_keep_samples": 0,
+    "before_half": 20,
+    "after_half": 20,
+    "lost_targets": [],
+    "adjusted_commands": 106,
+    "rows": [
+      {
+        "commands": 0,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": null,
+        "movements": [],
+        "id": "zero6",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 22,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.25579375,
+        "movements": [],
+        "id": "292",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 30,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.2281587,
+        "movements": [],
+        "id": "175",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.378.0",
+              "fraction": 0.8875,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.378.0",
+              "fraction": 0.8875,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 15,
+        "adjusted_commands": 5,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 11.0,
+        "python_function_p95_ms": 0.2286498999999999,
+        "movements": [
+          {
+            "old_sec": [
+              1.64,
+              1.678
+            ],
+            "new_sec": [
+              1.659,
+              1.678
+            ],
+            "delta_ms": [
+              19.0,
+              0.0
+            ],
+            "available_sec": 1.74,
+            "played_sec": 1.64,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.012261319658202962,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0020749119957895854,
+                "active_rms": 0.0076936102148565605
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26240,
+              "read_end": 27328
+            }
+          },
+          {
+            "old_sec": [
+              1.658,
+              1.698
+            ],
+            "new_sec": [
+              1.659,
+              1.698
+            ],
+            "delta_ms": [
+              1.0,
+              0.0
+            ],
+            "available_sec": 1.74,
+            "played_sec": 1.64,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.017834042239351817,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0020749119957895854,
+                "active_rms": 0.0076936102148565605
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26240,
+              "read_end": 27648
+            }
+          },
+          {
+            "old_sec": [
+              1.678,
+              1.718
+            ],
+            "new_sec": [
+              1.662,
+              1.718
+            ],
+            "delta_ms": [
+              -16.0,
+              0.0
+            ],
+            "available_sec": 1.74,
+            "played_sec": 1.64,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.020184805439040845,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0036779426980640575,
+                "active_rms": 0.016518552547864017
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26368,
+              "read_end": 27840
+            }
+          },
+          {
+            "old_sec": [
+              1.918,
+              1.958
+            ],
+            "new_sec": [
+              1.928,
+              1.958
+            ],
+            "delta_ms": [
+              10.0,
+              0.0
+            ],
+            "available_sec": 1.98,
+            "played_sec": 1.88,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.047882115681225565,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.006882891585911051,
+                "active_rms": 0.023638011374327566
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 30208,
+              "read_end": 31680
+            }
+          },
+          {
+            "old_sec": [
+              1.938,
+              1.978
+            ],
+            "new_sec": [
+              1.93,
+              1.978
+            ],
+            "delta_ms": [
+              -8.0,
+              0.0
+            ],
+            "available_sec": 2.0,
+            "played_sec": 1.9,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.04997635903320903,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.008613086344661118,
+                "active_rms": 0.0299528878861257
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 30528,
+              "read_end": 32000
+            }
+          }
+        ],
+        "id": "191",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.110.0",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.110.0",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 0,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": null,
+        "movements": [],
+        "id": "192",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 0,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": null,
+        "movements": [],
+        "id": "193",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 9,
+        "adjusted_commands": 2,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.28509159999999995,
+        "movements": [
+          {
+            "old_sec": [
+              0.338,
+              0.378
+            ],
+            "new_sec": [
+              0.348,
+              0.378
+            ],
+            "delta_ms": [
+              10.0,
+              0.0
+            ],
+            "available_sec": 0.42,
+            "played_sec": 0.32,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.047882115681225565,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.006882891585911051,
+                "active_rms": 0.023638011374327566
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 5120,
+              "read_end": 6528
+            }
+          },
+          {
+            "old_sec": [
+              0.358,
+              0.398
+            ],
+            "new_sec": [
+              0.35,
+              0.398
+            ],
+            "delta_ms": [
+              -8.0,
+              0.0
+            ],
+            "available_sec": 0.42,
+            "played_sec": 0.32,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.04997635903320903,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.008613086344661118,
+                "active_rms": 0.0299528878861257
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 5248,
+              "read_end": 6720
+            }
+          }
+        ],
+        "id": "197",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 0,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": null,
+        "movements": [],
+        "id": "198",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 9,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.23939139999999998,
+        "movements": [],
+        "id": "199",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 0,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": null,
+        "movements": [],
+        "id": "200",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 5,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.2683414,
+        "movements": [],
+        "id": "201",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 16,
+        "adjusted_commands": 6,
+        "added_mask_ms": 5.0,
+        "removed_mask_ms": 24.0,
+        "python_function_p95_ms": 0.20669775,
+        "movements": [
+          {
+            "old_sec": [
+              1.298,
+              1.338
+            ],
+            "new_sec": [
+              1.298,
+              1.336
+            ],
+            "delta_ms": [
+              0.0,
+              -2.0
+            ],
+            "available_sec": 1.36,
+            "played_sec": 1.26,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.012781771421751797,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0015660231328657231,
+                "active_rms": 0.004790551443042274
+              },
+              "read_start": 20288,
+              "read_end": 21760
+            }
+          },
+          {
+            "old_sec": [
+              1.32,
+              1.358
+            ],
+            "new_sec": [
+              1.32,
+              1.341
+            ],
+            "delta_ms": [
+              0.0,
+              -17.0
+            ],
+            "available_sec": 1.42,
+            "played_sec": 1.32,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.004710653731153192,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0006746257332153216,
+                "active_rms": 0.00206898151655201
+              },
+              "read_start": 21120,
+              "read_end": 22208
+            }
+          },
+          {
+            "old_sec": [
+              1.338,
+              1.378
+            ],
+            "new_sec": [
+              1.353,
+              1.378
+            ],
+            "delta_ms": [
+              15.0,
+              0.0
+            ],
+            "available_sec": 1.42,
+            "played_sec": 1.32,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.0036301467247459892,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0006256103515625,
+                "active_rms": 0.005045330774998343
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 21120,
+              "read_end": 22528
+            }
+          },
+          {
+            "old_sec": [
+              1.458,
+              1.498
+            ],
+            "new_sec": [
+              1.461,
+              1.48
+            ],
+            "delta_ms": [
+              3.0,
+              -18.0
+            ],
+            "available_sec": 1.52,
+            "played_sec": 1.42,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.006121769316169286,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0002889919581556605,
+                "active_rms": 0.005506874564303085
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0006692375115746837,
+                "active_rms": 0.00229428465092482
+              },
+              "read_start": 22848,
+              "read_end": 24320
+            }
+          },
+          {
+            "old_sec": [
+              1.48,
+              1.518
+            ],
+            "new_sec": [
+              1.49,
+              1.518
+            ],
+            "delta_ms": [
+              10.0,
+              0.0
+            ],
+            "available_sec": 1.58,
+            "played_sec": 1.48,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.00519273542535569,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0006692375115746837,
+                "active_rms": 0.006649188697694588
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 23680,
+              "read_end": 24768
+            }
+          },
+          {
+            "old_sec": [
+              1.56,
+              1.598
+            ],
+            "new_sec": [
+              1.58,
+              1.603
+            ],
+            "delta_ms": [
+              20.0,
+              5.0
+            ],
+            "available_sec": 1.66,
+            "played_sec": 1.56,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.0022699917689750788,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0003029263564467136,
+                "active_rms": 0.0012948276102844607
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0004364720534051264,
+                "active_rms": 0.0018584303058852573
+              },
+              "read_start": 24960,
+              "read_end": 26048
+            }
+          }
+        ],
+        "id": "202",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 5,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.2691666,
+        "movements": [],
+        "id": "203",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 7,
+        "adjusted_commands": 2,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.22916249999999996,
+        "movements": [
+          {
+            "old_sec": [
+              0.018,
+              0.058
+            ],
+            "new_sec": [
+              0.018,
+              0.041
+            ],
+            "delta_ms": [
+              0.0,
+              -17.0
+            ],
+            "available_sec": 0.1,
+            "played_sec": 0.0,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.00820920340520934,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0011142468865650442,
+                "active_rms": 0.004785447938942756
+              },
+              "read_start": 0,
+              "read_end": 1408
+            }
+          },
+          {
+            "old_sec": [
+              0.958,
+              0.998
+            ],
+            "new_sec": [
+              0.958,
+              1.003
+            ],
+            "delta_ms": [
+              0.0,
+              5.0
+            ],
+            "available_sec": 1.02,
+            "played_sec": 0.92,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.004243355150836424,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0008411558846216634,
+                "active_rms": 0.0034805294506803667
+              },
+              "read_start": 14848,
+              "read_end": 16320
+            }
+          }
+        ],
+        "id": "204",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 16,
+        "adjusted_commands": 1,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.20536474999999998,
+        "movements": [
+          {
+            "old_sec": [
+              0.218,
+              0.258
+            ],
+            "new_sec": [
+              0.227,
+              0.258
+            ],
+            "delta_ms": [
+              9.0,
+              0.0
+            ],
+            "available_sec": 0.28,
+            "played_sec": 0.18,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.016132986703564483,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0006511544090244423,
+                "active_rms": 0.006522351491495046
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 3008,
+              "read_end": 4480
+            }
+          }
+        ],
+        "id": "205",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 20,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.21862260000000008,
+        "movements": [],
+        "id": "206",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 6,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.258531,
+        "movements": [],
+        "id": "207",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 9,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.22229159999999998,
+        "movements": [],
+        "id": "208",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 5,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.2291,
+        "movements": [],
+        "id": "209",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 1,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.270583,
+        "movements": [],
+        "id": "285",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 0,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": null,
+        "movements": [],
+        "id": "287",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 3,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.2561247,
+        "movements": [],
+        "id": "289",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 6,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.31750049999999996,
+        "movements": [],
+        "id": "290",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 1,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.277959,
+        "movements": [],
+        "id": "291",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 0,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": null,
+        "movements": [],
+        "id": "294",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 57,
+        "adjusted_commands": 4,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.20964199999999986,
+        "movements": [
+          {
+            "old_sec": [
+              1.64,
+              1.678
+            ],
+            "new_sec": [
+              1.65,
+              1.678
+            ],
+            "delta_ms": [
+              10.0,
+              0.0
+            ],
+            "available_sec": 1.74,
+            "played_sec": 1.64,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.017439557522895652,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0010591155056128305,
+                "active_rms": 0.008349566989367244
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26240,
+              "read_end": 27328
+            }
+          },
+          {
+            "old_sec": [
+              1.658,
+              1.698
+            ],
+            "new_sec": [
+              1.654,
+              1.698
+            ],
+            "delta_ms": [
+              -4.0,
+              0.0
+            ],
+            "available_sec": 1.74,
+            "played_sec": 1.64,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.025611897118622072,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.003367135411775685,
+                "active_rms": 0.0130192343902336
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26240,
+              "read_end": 27648
+            }
+          },
+          {
+            "old_sec": [
+              2.898,
+              2.938
+            ],
+            "new_sec": [
+              2.917,
+              2.938
+            ],
+            "delta_ms": [
+              19.0,
+              0.0
+            ],
+            "available_sec": 2.98,
+            "played_sec": 2.88,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.005781387993082432,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.00047088262095523487,
+                "active_rms": 0.0024052929221141167
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 46080,
+              "read_end": 47488
+            }
+          },
+          {
+            "old_sec": [
+              2.938,
+              2.978
+            ],
+            "new_sec": [
+              2.921,
+              2.978
+            ],
+            "delta_ms": [
+              -17.0,
+              0.0
+            ],
+            "available_sec": 3.0,
+            "played_sec": 2.9,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.005515505787027757,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0008617738005397104,
+                "active_rms": 0.004597082162584006
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 46528,
+              "read_end": 48000
+            }
+          }
+        ],
+        "id": "179",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.113.0",
+              "fraction": 1.0,
+              "covered_half": true
+            },
+            {
+              "id": "R1019_M1928_F_SPK1909.113.5",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.113.0",
+              "fraction": 1.0,
+              "covered_half": true
+            },
+            {
+              "id": "R1019_M1928_F_SPK1909.113.5",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 40,
+        "adjusted_commands": 5,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.20618544999999988,
+        "movements": [
+          {
+            "old_sec": [
+              1.658,
+              1.698
+            ],
+            "new_sec": [
+              1.665,
+              1.698
+            ],
+            "delta_ms": [
+              7.0,
+              0.0
+            ],
+            "available_sec": 1.74,
+            "played_sec": 1.64,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.015536474679770318,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0007526930351763333,
+                "active_rms": 0.006079716057723814
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26240,
+              "read_end": 27648
+            }
+          },
+          {
+            "old_sec": [
+              1.678,
+              1.718
+            ],
+            "new_sec": [
+              1.668,
+              1.718
+            ],
+            "delta_ms": [
+              -10.0,
+              0.0
+            ],
+            "available_sec": 1.74,
+            "played_sec": 1.64,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.02238013480383041,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0026683855090804173,
+                "active_rms": 0.00991403227509144
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26368,
+              "read_end": 27840
+            }
+          },
+          {
+            "old_sec": [
+              1.958,
+              1.998
+            ],
+            "new_sec": [
+              1.958,
+              2.004
+            ],
+            "delta_ms": [
+              0.0,
+              6.0
+            ],
+            "available_sec": 2.02,
+            "played_sec": 1.92,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.016851390492901956,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0023630305326685372,
+                "active_rms": 0.007421914056624995
+              },
+              "read_start": 30848,
+              "read_end": 32320
+            }
+          },
+          {
+            "old_sec": [
+              2.038,
+              2.078
+            ],
+            "new_sec": [
+              2.048,
+              2.078
+            ],
+            "delta_ms": [
+              10.0,
+              0.0
+            ],
+            "available_sec": 2.1,
+            "played_sec": 2.0,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.010390675916046917,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.000548107087626668,
+                "active_rms": 0.008997652619014935
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 32128,
+              "read_end": 33600
+            }
+          },
+          {
+            "old_sec": [
+              2.058,
+              2.098
+            ],
+            "new_sec": [
+              2.052,
+              2.098
+            ],
+            "delta_ms": [
+              -6.0,
+              0.0
+            ],
+            "available_sec": 2.12,
+            "played_sec": 2.02,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.021414259187871452,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0016087605509397186,
+                "active_rms": 0.010085155198357738
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 32448,
+              "read_end": 33920
+            }
+          }
+        ],
+        "id": "182",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.6.0",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.6.0",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 14,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.23014944999999998,
+        "movements": [],
+        "id": "187",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.49.3",
+              "fraction": 0.8176470588235294,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.49.3",
+              "fraction": 0.8176470588235294,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 14,
+        "adjusted_commands": 3,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.2220625,
+        "movements": [
+          {
+            "old_sec": [
+              1.538,
+              1.578
+            ],
+            "new_sec": [
+              1.518,
+              1.578
+            ],
+            "delta_ms": [
+              -20.0,
+              0.0
+            ],
+            "available_sec": 1.6,
+            "played_sec": 1.5,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.00716961576015001,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0008097659796029919,
+                "active_rms": 0.0025479299416992906
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 24128,
+              "read_end": 25600
+            }
+          },
+          {
+            "old_sec": [
+              1.578,
+              1.618
+            ],
+            "new_sec": [
+              1.578,
+              1.613
+            ],
+            "delta_ms": [
+              0.0,
+              -5.0
+            ],
+            "available_sec": 1.66,
+            "played_sec": 1.56,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.013751555096438797,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.002687873699299593,
+                "active_rms": 0.008567645647980082
+              },
+              "read_start": 24960,
+              "read_end": 26368
+            }
+          },
+          {
+            "old_sec": [
+              1.678,
+              1.718
+            ],
+            "new_sec": [
+              1.679,
+              1.718
+            ],
+            "delta_ms": [
+              1.0,
+              0.0
+            ],
+            "available_sec": 1.74,
+            "played_sec": 1.64,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.05248587594035124,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.008525780628455652,
+                "active_rms": 0.0257982474796811
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26368,
+              "read_end": 27840
+            }
+          }
+        ],
+        "id": "281",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R0014_M0091_M_SPK0187.240.0",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R0014_M0091_M_SPK0187.240.0",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 18,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.20482239999999993,
+        "movements": [],
+        "id": "282",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R0014_M0091_M_SPK0187.222.0",
+              "fraction": 0.08333333333333333,
+              "covered_half": false
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R0014_M0091_M_SPK0187.222.0",
+              "fraction": 0.08333333333333333,
+              "covered_half": false
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 10,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.22381029999999996,
+        "movements": [],
+        "id": "283",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R0014_M0091_M_SPK0187.129.0",
+              "fraction": 0.8971428571428571,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R0014_M0091_M_SPK0187.129.0",
+              "fraction": 0.8971428571428571,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 0,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": null,
+        "movements": [],
+        "id": "284",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R0014_M0091_M_SPK0187.215.0",
+              "fraction": 0.0,
+              "covered_half": false
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R0014_M0091_M_SPK0187.215.0",
+              "fraction": 0.0,
+              "covered_half": false
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 0,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": null,
+        "movements": [],
+        "id": "286",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 13,
+        "adjusted_commands": 4,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.23736659999999987,
+        "movements": [
+          {
+            "old_sec": [
+              1.48,
+              1.518
+            ],
+            "new_sec": [
+              1.49,
+              1.518
+            ],
+            "delta_ms": [
+              10.0,
+              0.0
+            ],
+            "available_sec": 1.58,
+            "played_sec": 1.48,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.009924619476723785,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.001362986581977189,
+                "active_rms": 0.0057072654564442995
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 23680,
+              "read_end": 24768
+            }
+          },
+          {
+            "old_sec": [
+              1.498,
+              1.538
+            ],
+            "new_sec": [
+              1.491,
+              1.538
+            ],
+            "delta_ms": [
+              -7.0,
+              0.0
+            ],
+            "available_sec": 1.58,
+            "played_sec": 1.48,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.012264746899308938,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0015705252723876115,
+                "active_rms": 0.00632876740244342
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 23680,
+              "read_end": 25088
+            }
+          },
+          {
+            "old_sec": [
+              5.0,
+              5.038
+            ],
+            "new_sec": [
+              5.0,
+              5.039
+            ],
+            "delta_ms": [
+              0.0,
+              1.0
+            ],
+            "available_sec": 5.1,
+            "played_sec": 5.0,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.017046772405479065,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.002897527128877183,
+                "active_rms": 0.01325746915861038
+              },
+              "read_start": 80000,
+              "read_end": 81088
+            }
+          },
+          {
+            "old_sec": [
+              5.018,
+              5.058
+            ],
+            "new_sec": [
+              5.018,
+              5.043
+            ],
+            "delta_ms": [
+              0.0,
+              -15.0
+            ],
+            "available_sec": 5.1,
+            "played_sec": 5.0,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.013556553793632626,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.002532525772368288,
+                "active_rms": 0.009114472070650656
+              },
+              "read_start": 80000,
+              "read_end": 81408
+            }
+          }
+        ],
+        "id": "288",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 21,
+        "adjusted_commands": 4,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 2.0,
+        "python_function_p95_ms": 0.249834,
+        "movements": [
+          {
+            "old_sec": [
+              3.8,
+              3.838
+            ],
+            "new_sec": [
+              3.82,
+              3.838
+            ],
+            "delta_ms": [
+              20.0,
+              0.0
+            ],
+            "available_sec": 3.9,
+            "played_sec": 3.8,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.0053732570423021585,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0005388481000566388,
+                "active_rms": 0.004919061812368721
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 60800,
+              "read_end": 61888
+            }
+          },
+          {
+            "old_sec": [
+              3.818,
+              3.858
+            ],
+            "new_sec": [
+              3.829,
+              3.858
+            ],
+            "delta_ms": [
+              11.0,
+              0.0
+            ],
+            "available_sec": 3.9,
+            "played_sec": 3.8,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.033659704759521285,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.003982799711820471,
+                "active_rms": 0.012521671344347132
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 60800,
+              "read_end": 62208
+            }
+          },
+          {
+            "old_sec": [
+              3.838,
+              3.878
+            ],
+            "new_sec": [
+              3.832,
+              3.878
+            ],
+            "delta_ms": [
+              -6.0,
+              0.0
+            ],
+            "available_sec": 3.9,
+            "played_sec": 3.8,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.037856317621829005,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.004044003014566235,
+                "active_rms": 0.021655404930188603
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 60928,
+              "read_end": 62400
+            }
+          },
+          {
+            "old_sec": [
+              3.978,
+              4.018
+            ],
+            "new_sec": [
+              3.978,
+              4.005
+            ],
+            "delta_ms": [
+              0.0,
+              -13.0
+            ],
+            "available_sec": 4.04,
+            "played_sec": 3.94,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.01528505519917911,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0020720247282360366,
+                "active_rms": 0.006963145718175192
+              },
+              "read_start": 63168,
+              "read_end": 64640
+            }
+          }
+        ],
+        "id": "174",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.1.0",
+              "fraction": 0.016666666666666666,
+              "covered_half": false
+            },
+            {
+              "id": "R1019_M1928_F_SPK1909.1.13",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.1.0",
+              "fraction": 0.016666666666666666,
+              "covered_half": false
+            },
+            {
+              "id": "R1019_M1928_F_SPK1909.1.13",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 31,
+        "adjusted_commands": 4,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.19995849999999998,
+        "movements": [
+          {
+            "old_sec": [
+              1.618,
+              1.658
+            ],
+            "new_sec": [
+              1.634,
+              1.658
+            ],
+            "delta_ms": [
+              16.0,
+              0.0
+            ],
+            "available_sec": 1.68,
+            "played_sec": 1.58,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.027771160007569365,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0022303488080332593,
+                "active_rms": 0.014224979403678652
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 25408,
+              "read_end": 26880
+            }
+          },
+          {
+            "old_sec": [
+              2.038,
+              2.078
+            ],
+            "new_sec": [
+              2.047,
+              2.078
+            ],
+            "delta_ms": [
+              9.0,
+              0.0
+            ],
+            "available_sec": 2.1,
+            "played_sec": 2.0,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.012512890107239171,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.002028113497428133,
+                "active_rms": 0.0063549806446100325
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 32128,
+              "read_end": 33600
+            }
+          },
+          {
+            "old_sec": [
+              2.058,
+              2.098
+            ],
+            "new_sec": [
+              2.051,
+              2.098
+            ],
+            "delta_ms": [
+              -7.0,
+              0.0
+            ],
+            "available_sec": 2.12,
+            "played_sec": 2.02,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.018170733679409027,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0034950488676187075,
+                "active_rms": 0.011499333630567288
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 32448,
+              "read_end": 33920
+            }
+          },
+          {
+            "old_sec": [
+              2.138,
+              2.178
+            ],
+            "new_sec": [
+              2.141,
+              2.178
+            ],
+            "delta_ms": [
+              3.0,
+              0.0
+            ],
+            "available_sec": 2.2,
+            "played_sec": 2.1,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.04385497228201572,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.007067832551366838,
+                "active_rms": 0.022546754296016713
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 33728,
+              "read_end": 35200
+            }
+          }
+        ],
+        "id": "176",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.71.0",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.71.0",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 26,
+        "adjusted_commands": 4,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.25716649999999996,
+        "movements": [
+          {
+            "old_sec": [
+              1.658,
+              1.698
+            ],
+            "new_sec": [
+              1.668,
+              1.698
+            ],
+            "delta_ms": [
+              10.0,
+              0.0
+            ],
+            "available_sec": 1.74,
+            "played_sec": 1.64,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.027475357651838523,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0024404702776631712,
+                "active_rms": 0.010898989976189976
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26240,
+              "read_end": 27648
+            }
+          },
+          {
+            "old_sec": [
+              1.678,
+              1.718
+            ],
+            "new_sec": [
+              1.67,
+              1.718
+            ],
+            "delta_ms": [
+              -8.0,
+              0.0
+            ],
+            "available_sec": 1.74,
+            "played_sec": 1.64,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.027475357651838523,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.004798177111369891,
+                "active_rms": 0.01646879944226138
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26368,
+              "read_end": 27840
+            }
+          },
+          {
+            "old_sec": [
+              4.48,
+              4.518
+            ],
+            "new_sec": [
+              4.49,
+              4.518
+            ],
+            "delta_ms": [
+              10.0,
+              0.0
+            ],
+            "available_sec": 4.58,
+            "played_sec": 4.48,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.010815656797543167,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0005807618196499206,
+                "active_rms": 0.005340308046422237
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 71680,
+              "read_end": 72768
+            }
+          },
+          {
+            "old_sec": [
+              4.498,
+              4.538
+            ],
+            "new_sec": [
+              4.493,
+              4.538
+            ],
+            "delta_ms": [
+              -5.0,
+              0.0
+            ],
+            "available_sec": 4.58,
+            "played_sec": 4.48,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.011332156250801896,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0015648072314655354,
+                "active_rms": 0.00765425864787094
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 71680,
+              "read_end": 73088
+            }
+          }
+        ],
+        "id": "177",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.394.0",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.394.0",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 31,
+        "adjusted_commands": 2,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.212125,
+        "movements": [
+          {
+            "old_sec": [
+              2.24,
+              2.278
+            ],
+            "new_sec": [
+              2.24,
+              2.294
+            ],
+            "delta_ms": [
+              0.0,
+              16.0
+            ],
+            "available_sec": 2.34,
+            "played_sec": 2.24,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.020957054654478974,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0027664746354001584,
+                "active_rms": 0.010492067519380328
+              },
+              "read_start": 35840,
+              "read_end": 36928
+            }
+          },
+          {
+            "old_sec": [
+              2.258,
+              2.298
+            ],
+            "new_sec": [
+              2.258,
+              2.297
+            ],
+            "delta_ms": [
+              0.0,
+              -1.0
+            ],
+            "available_sec": 2.34,
+            "played_sec": 2.24,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.015800520790985532,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0014323728531167143,
+                "active_rms": 0.008456940705517266
+              },
+              "read_start": 35840,
+              "read_end": 37248
+            }
+          }
+        ],
+        "id": "178",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.148.4",
+              "fraction": 0.8875,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.148.4",
+              "fraction": 0.8875,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 45,
+        "adjusted_commands": 7,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 12.0,
+        "python_function_p95_ms": 0.20060039999999998,
+        "movements": [
+          {
+            "old_sec": [
+              1.658,
+              1.698
+            ],
+            "new_sec": [
+              1.678,
+              1.698
+            ],
+            "delta_ms": [
+              20.0,
+              0.0
+            ],
+            "available_sec": 1.74,
+            "played_sec": 1.64,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.021902613272039045,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0019832684090654758,
+                "active_rms": 0.010444549716190115
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26240,
+              "read_end": 27648
+            }
+          },
+          {
+            "old_sec": [
+              1.698,
+              1.738
+            ],
+            "new_sec": [
+              1.682,
+              1.738
+            ],
+            "delta_ms": [
+              -16.0,
+              0.0
+            ],
+            "available_sec": 1.76,
+            "played_sec": 1.66,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.02975168904268395,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.005369791501573553,
+                "active_rms": 0.01790818868424945
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26688,
+              "read_end": 28160
+            }
+          },
+          {
+            "old_sec": [
+              3.758,
+              3.798
+            ],
+            "new_sec": [
+              3.758,
+              3.81
+            ],
+            "delta_ms": [
+              0.0,
+              12.0
+            ],
+            "available_sec": 3.82,
+            "played_sec": 3.72,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.01632896979379034,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.002270853108637488,
+                "active_rms": 0.007069888675221191
+              },
+              "read_start": 59648,
+              "read_end": 61120
+            }
+          },
+          {
+            "old_sec": [
+              3.778,
+              3.818
+            ],
+            "new_sec": [
+              3.778,
+              3.812
+            ],
+            "delta_ms": [
+              0.0,
+              -6.0
+            ],
+            "available_sec": 3.84,
+            "played_sec": 3.74,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.014063645676131808,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0021357331378223507,
+                "active_rms": 0.006787204741761634
+              },
+              "read_start": 59968,
+              "read_end": 61440
+            }
+          },
+          {
+            "old_sec": [
+              3.8,
+              3.838
+            ],
+            "new_sec": [
+              3.8,
+              3.818
+            ],
+            "delta_ms": [
+              0.0,
+              -20.0
+            ],
+            "available_sec": 3.9,
+            "played_sec": 3.8,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.007029158301295727,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0005398356000944787,
+                "active_rms": 0.0026791387745480396
+              },
+              "read_start": 60800,
+              "read_end": 61888
+            }
+          },
+          {
+            "old_sec": [
+              3.818,
+              3.858
+            ],
+            "new_sec": [
+              3.83,
+              3.858
+            ],
+            "delta_ms": [
+              12.0,
+              0.0
+            ],
+            "available_sec": 3.9,
+            "played_sec": 3.8,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.007707717681979892,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0003482214801170877,
+                "active_rms": 0.005805020749870179
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 60800,
+              "read_end": 62208
+            }
+          },
+          {
+            "old_sec": [
+              3.838,
+              3.878
+            ],
+            "new_sec": [
+              3.834,
+              3.878
+            ],
+            "delta_ms": [
+              -4.0,
+              0.0
+            ],
+            "available_sec": 3.9,
+            "played_sec": 3.8,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.010258706838004962,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.00041990097126939837,
+                "active_rms": 0.007937477752887157
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 60928,
+              "read_end": 62400
+            }
+          }
+        ],
+        "id": "180",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.126.0",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.126.0",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 26,
+        "adjusted_commands": 5,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.21193775,
+        "movements": [
+          {
+            "old_sec": [
+              1.678,
+              1.718
+            ],
+            "new_sec": [
+              1.662,
+              1.718
+            ],
+            "delta_ms": [
+              -16.0,
+              0.0
+            ],
+            "available_sec": 1.74,
+            "played_sec": 1.64,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.02725163662903794,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.004441354241523774,
+                "active_rms": 0.017947395219624525
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26368,
+              "read_end": 27840
+            }
+          },
+          {
+            "old_sec": [
+              1.88,
+              1.918
+            ],
+            "new_sec": [
+              1.88,
+              1.903
+            ],
+            "delta_ms": [
+              0.0,
+              -15.0
+            ],
+            "available_sec": 1.98,
+            "played_sec": 1.88,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.004484765268131593,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0005037018487057813,
+                "active_rms": 0.001670757274361123
+              },
+              "read_start": 30080,
+              "read_end": 31168
+            }
+          },
+          {
+            "old_sec": [
+              1.938,
+              1.978
+            ],
+            "new_sec": [
+              1.938,
+              1.976
+            ],
+            "delta_ms": [
+              0.0,
+              -2.0
+            ],
+            "available_sec": 2.0,
+            "played_sec": 1.9,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.0016854691741588538,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.00019561624749624831,
+                "active_rms": 0.0008314430010967104
+              },
+              "read_start": 30528,
+              "read_end": 32000
+            }
+          },
+          {
+            "old_sec": [
+              2.038,
+              2.078
+            ],
+            "new_sec": [
+              2.041,
+              2.078
+            ],
+            "delta_ms": [
+              3.0,
+              0.0
+            ],
+            "available_sec": 2.1,
+            "played_sec": 2.0,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.00167240594342177,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0001645014940925188,
+                "active_rms": 0.0006653426957434058
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 32128,
+              "read_end": 33600
+            }
+          },
+          {
+            "old_sec": [
+              2.058,
+              2.098
+            ],
+            "new_sec": [
+              2.069,
+              2.098
+            ],
+            "delta_ms": [
+              11.0,
+              0.0
+            ],
+            "available_sec": 2.12,
+            "played_sec": 2.02,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.07707386626155442,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0006556620163441021,
+                "active_rms": 0.034321650577648674
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 32448,
+              "read_end": 33920
+            }
+          }
+        ],
+        "id": "181",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.175.0",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.175.0",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 31,
+        "adjusted_commands": 9,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 24.0,
+        "python_function_p95_ms": 0.198833,
+        "movements": [
+          {
+            "old_sec": [
+              1.618,
+              1.658
+            ],
+            "new_sec": [
+              1.631,
+              1.658
+            ],
+            "delta_ms": [
+              13.0,
+              0.0
+            ],
+            "available_sec": 1.68,
+            "played_sec": 1.58,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.004874111599614788,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.00045096756697745325,
+                "active_rms": 0.0021682545971797498
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 25408,
+              "read_end": 26880
+            }
+          },
+          {
+            "old_sec": [
+              1.658,
+              1.698
+            ],
+            "new_sec": [
+              1.66,
+              1.698
+            ],
+            "delta_ms": [
+              2.0,
+              0.0
+            ],
+            "available_sec": 1.74,
+            "played_sec": 1.64,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.02288706127412965,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.003616877003890505,
+                "active_rms": 0.011247063897699009
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26240,
+              "read_end": 27648
+            }
+          },
+          {
+            "old_sec": [
+              1.678,
+              1.718
+            ],
+            "new_sec": [
+              1.676,
+              1.718
+            ],
+            "delta_ms": [
+              -2.0,
+              0.0
+            ],
+            "available_sec": 1.74,
+            "played_sec": 1.64,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.03101985534077263,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.003914805074166533,
+                "active_rms": 0.017376044112932684
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26368,
+              "read_end": 27840
+            }
+          },
+          {
+            "old_sec": [
+              3.918,
+              3.958
+            ],
+            "new_sec": [
+              3.93,
+              3.964
+            ],
+            "delta_ms": [
+              12.0,
+              6.0
+            ],
+            "available_sec": 3.98,
+            "played_sec": 3.88,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.006340129606152984,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0007374787598820494,
+                "active_rms": 0.00222168178348652
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0012616006106466278,
+                "active_rms": 0.005213307697366829
+              },
+              "read_start": 62208,
+              "read_end": 63680
+            }
+          },
+          {
+            "old_sec": [
+              3.938,
+              3.978
+            ],
+            "new_sec": [
+              3.932,
+              3.966
+            ],
+            "delta_ms": [
+              -6.0,
+              -12.0
+            ],
+            "available_sec": 4.0,
+            "played_sec": 3.9,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.006892322342333097,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0009674601735929784,
+                "active_rms": 0.003093935374524594
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0010051072187990482,
+                "active_rms": 0.003037282947965107
+              },
+              "read_start": 62528,
+              "read_end": 64000
+            }
+          },
+          {
+            "old_sec": [
+              4.0,
+              4.038
+            ],
+            "new_sec": [
+              4.012,
+              4.038
+            ],
+            "delta_ms": [
+              12.0,
+              0.0
+            ],
+            "available_sec": 4.1,
+            "played_sec": 4.0,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.008083838741252975,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.000906348308418729,
+                "active_rms": 0.00454899410020346
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 64000,
+              "read_end": 65088
+            }
+          },
+          {
+            "old_sec": [
+              4.018,
+              4.058
+            ],
+            "new_sec": [
+              4.016,
+              4.058
+            ],
+            "delta_ms": [
+              -2.0,
+              0.0
+            ],
+            "available_sec": 4.1,
+            "played_sec": 4.0,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.018786608240265994,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.001980607571993903,
+                "active_rms": 0.008403433655457109
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 64000,
+              "read_end": 65408
+            }
+          },
+          {
+            "old_sec": [
+              4.038,
+              4.078
+            ],
+            "new_sec": [
+              4.031,
+              4.078
+            ],
+            "delta_ms": [
+              -7.0,
+              0.0
+            ],
+            "available_sec": 4.1,
+            "played_sec": 4.0,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.0344591349515267,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0036849304256287027,
+                "active_rms": 0.01223865751348004
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 64128,
+              "read_end": 65600
+            }
+          },
+          {
+            "old_sec": [
+              4.24,
+              4.278
+            ],
+            "new_sec": [
+              4.24,
+              4.277
+            ],
+            "delta_ms": [
+              0.0,
+              -1.0
+            ],
+            "available_sec": 4.34,
+            "played_sec": 4.24,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.032529264351665484,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.004467206277962933,
+                "active_rms": 0.014310313183055754
+              },
+              "read_start": 67840,
+              "read_end": 68928
+            }
+          }
+        ],
+        "id": "183",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.47.0",
+              "fraction": 0.2761904761904762,
+              "covered_half": false
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.47.0",
+              "fraction": 0.2761904761904762,
+              "covered_half": false
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 27,
+        "adjusted_commands": 4,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.2405581,
+        "movements": [
+          {
+            "old_sec": [
+              1.818,
+              1.858
+            ],
+            "new_sec": [
+              1.818,
+              1.864
+            ],
+            "delta_ms": [
+              0.0,
+              6.0
+            ],
+            "available_sec": 1.9,
+            "played_sec": 1.8,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.005987183269124572,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0009516610830115576,
+                "active_rms": 0.004155837019680853
+              },
+              "read_start": 28800,
+              "read_end": 30208
+            }
+          },
+          {
+            "old_sec": [
+              2.0,
+              2.038
+            ],
+            "new_sec": [
+              2.011,
+              2.038
+            ],
+            "delta_ms": [
+              11.0,
+              0.0
+            ],
+            "available_sec": 2.1,
+            "played_sec": 2.0,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.0070435662551426685,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0011111447680818,
+                "active_rms": 0.003347202414927349
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 32000,
+              "read_end": 33088
+            }
+          },
+          {
+            "old_sec": [
+              2.018,
+              2.058
+            ],
+            "new_sec": [
+              2.014,
+              2.058
+            ],
+            "delta_ms": [
+              -4.0,
+              0.0
+            ],
+            "available_sec": 2.1,
+            "played_sec": 2.0,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.009451048000988841,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0013247186440205948,
+                "active_rms": 0.007065045083313654
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 32000,
+              "read_end": 33408
+            }
+          },
+          {
+            "old_sec": [
+              2.218,
+              2.258
+            ],
+            "new_sec": [
+              2.232,
+              2.258
+            ],
+            "delta_ms": [
+              14.0,
+              0.0
+            ],
+            "available_sec": 2.28,
+            "played_sec": 2.18,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.027070417971885582,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.002947983633128563,
+                "active_rms": 0.011978247575296927
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 35008,
+              "read_end": 36480
+            }
+          }
+        ],
+        "id": "184",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.367.0",
+              "fraction": 0.8416666666666667,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.367.0",
+              "fraction": 0.8416666666666667,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 21,
+        "adjusted_commands": 1,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.207458,
+        "movements": [
+          {
+            "old_sec": [
+              3.058,
+              3.098
+            ],
+            "new_sec": [
+              3.065,
+              3.098
+            ],
+            "delta_ms": [
+              7.0,
+              0.0
+            ],
+            "available_sec": 3.12,
+            "played_sec": 3.02,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.0356706720985851,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.001972571066631824,
+                "active_rms": 0.01432996539406527
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 48448,
+              "read_end": 49920
+            }
+          }
+        ],
+        "id": "185",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.91.8",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.91.8",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 37,
+        "adjusted_commands": 8,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.23509159999999998,
+        "movements": [
+          {
+            "old_sec": [
+              3.598,
+              3.638
+            ],
+            "new_sec": [
+              3.61,
+              3.638
+            ],
+            "delta_ms": [
+              12.0,
+              0.0
+            ],
+            "available_sec": 3.66,
+            "played_sec": 3.56,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.011335375104905048,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0022088737624525547,
+                "active_rms": 0.012717536126287798
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 57088,
+              "read_end": 58560
+            }
+          },
+          {
+            "old_sec": [
+              3.618,
+              3.658
+            ],
+            "new_sec": [
+              3.612,
+              3.658
+            ],
+            "delta_ms": [
+              -6.0,
+              0.0
+            ],
+            "available_sec": 3.68,
+            "played_sec": 3.58,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.010081091236229276,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0018495137875760542,
+                "active_rms": 0.015417610645122166
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 57408,
+              "read_end": 58880
+            }
+          },
+          {
+            "old_sec": [
+              3.88,
+              3.918
+            ],
+            "new_sec": [
+              3.88,
+              3.901
+            ],
+            "delta_ms": [
+              0.0,
+              -17.0
+            ],
+            "available_sec": 3.98,
+            "played_sec": 3.88,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.008046190928917805,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0013501592728969788,
+                "active_rms": 0.004279959773556036
+              },
+              "read_start": 62080,
+              "read_end": 63168
+            }
+          },
+          {
+            "old_sec": [
+              3.918,
+              3.958
+            ],
+            "new_sec": [
+              3.913,
+              3.958
+            ],
+            "delta_ms": [
+              -5.0,
+              0.0
+            ],
+            "available_sec": 3.98,
+            "played_sec": 3.88,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.01197475284635396,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0022836308502885987,
+                "active_rms": 0.008256768903680139
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 62208,
+              "read_end": 63680
+            }
+          },
+          {
+            "old_sec": [
+              3.938,
+              3.978
+            ],
+            "new_sec": [
+              3.946,
+              3.978
+            ],
+            "delta_ms": [
+              8.0,
+              0.0
+            ],
+            "available_sec": 4.0,
+            "played_sec": 3.9,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.03935091191211562,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.007745869561994277,
+                "active_rms": 0.02364944747403884
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 62528,
+              "read_end": 64000
+            }
+          },
+          {
+            "old_sec": [
+              3.958,
+              3.998
+            ],
+            "new_sec": [
+              3.947,
+              3.998
+            ],
+            "delta_ms": [
+              -11.0,
+              0.0
+            ],
+            "available_sec": 4.02,
+            "played_sec": 3.92,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.042174695001326666,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.008033396322647917,
+                "active_rms": 0.025465542965807286
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 62848,
+              "read_end": 64320
+            }
+          },
+          {
+            "old_sec": [
+              6.118,
+              6.158
+            ],
+            "new_sec": [
+              6.13,
+              6.158
+            ],
+            "delta_ms": [
+              12.0,
+              0.0
+            ],
+            "available_sec": 6.18,
+            "played_sec": 6.08,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.0055614517931073795,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0007361041330391895,
+                "active_rms": 0.002402680342439905
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 97408,
+              "read_end": 98880
+            }
+          },
+          {
+            "old_sec": [
+              6.138,
+              6.178
+            ],
+            "new_sec": [
+              6.134,
+              6.178
+            ],
+            "delta_ms": [
+              -4.0,
+              0.0
+            ],
+            "available_sec": 6.2,
+            "played_sec": 6.1,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.0055614517931073795,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0010339194907931276,
+                "active_rms": 0.004055698873185418
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 97728,
+              "read_end": 99200
+            }
+          }
+        ],
+        "id": "186",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.65.10",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.65.10",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 36,
+        "adjusted_commands": 10,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 11.0,
+        "python_function_p95_ms": 0.21866675000000002,
+        "movements": [
+          {
+            "old_sec": [
+              0.118,
+              0.158
+            ],
+            "new_sec": [
+              0.121,
+              0.158
+            ],
+            "delta_ms": [
+              3.0,
+              0.0
+            ],
+            "available_sec": 0.18,
+            "played_sec": 0.08,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.025041121774822973,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0012682385465508763,
+                "active_rms": 0.013272818876515576
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 1408,
+              "read_end": 2880
+            }
+          },
+          {
+            "old_sec": [
+              0.138,
+              0.178
+            ],
+            "new_sec": [
+              0.125,
+              0.178
+            ],
+            "delta_ms": [
+              -13.0,
+              0.0
+            ],
+            "available_sec": 0.2,
+            "played_sec": 0.1,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.03633298148979984,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.005566365676865865,
+                "active_rms": 0.02385956276216741
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 1728,
+              "read_end": 3200
+            }
+          },
+          {
+            "old_sec": [
+              2.298,
+              2.338
+            ],
+            "new_sec": [
+              2.298,
+              2.345
+            ],
+            "delta_ms": [
+              0.0,
+              7.0
+            ],
+            "available_sec": 2.36,
+            "played_sec": 2.26,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.04128578185019843,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.007245149984746984,
+                "active_rms": 0.02216668608395424
+              },
+              "read_start": 36288,
+              "read_end": 37760
+            }
+          },
+          {
+            "old_sec": [
+              2.32,
+              2.358
+            ],
+            "new_sec": [
+              2.32,
+              2.345
+            ],
+            "delta_ms": [
+              0.0,
+              -13.0
+            ],
+            "available_sec": 2.42,
+            "played_sec": 2.32,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.0399485886225825,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.007245149984746984,
+                "active_rms": 0.02216668608395424
+              },
+              "read_start": 37120,
+              "read_end": 38208
+            }
+          },
+          {
+            "old_sec": [
+              2.338,
+              2.378
+            ],
+            "new_sec": [
+              2.338,
+              2.365
+            ],
+            "delta_ms": [
+              0.0,
+              -13.0
+            ],
+            "available_sec": 2.42,
+            "played_sec": 2.32,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.008415029373537292,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0012511067222224263,
+                "active_rms": 0.003804489210374275
+              },
+              "read_start": 37120,
+              "read_end": 38528
+            }
+          },
+          {
+            "old_sec": [
+              2.418,
+              2.458
+            ],
+            "new_sec": [
+              2.435,
+              2.458
+            ],
+            "delta_ms": [
+              17.0,
+              0.0
+            ],
+            "available_sec": 2.5,
+            "played_sec": 2.4,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.004966268242705196,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0007775734281766964,
+                "active_rms": 0.007016004651136829
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 38400,
+              "read_end": 39808
+            }
+          },
+          {
+            "old_sec": [
+              2.458,
+              2.498
+            ],
+            "new_sec": [
+              2.439,
+              2.498
+            ],
+            "delta_ms": [
+              -19.0,
+              0.0
+            ],
+            "available_sec": 2.52,
+            "played_sec": 2.42,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.01624537404103249,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0008898176938797811,
+                "active_rms": 0.00735877468309107
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 38848,
+              "read_end": 40320
+            }
+          },
+          {
+            "old_sec": [
+              2.498,
+              2.538
+            ],
+            "new_sec": [
+              2.512,
+              2.538
+            ],
+            "delta_ms": [
+              14.0,
+              0.0
+            ],
+            "available_sec": 2.58,
+            "played_sec": 2.48,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.1178351702739078,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.019118954898825705,
+                "active_rms": 0.0671839759735552
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 39680,
+              "read_end": 41088
+            }
+          },
+          {
+            "old_sec": [
+              2.518,
+              2.558
+            ],
+            "new_sec": [
+              2.513,
+              2.567
+            ],
+            "delta_ms": [
+              -5.0,
+              9.0
+            ],
+            "available_sec": 2.58,
+            "played_sec": 2.48,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.12548942902026167,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.02491194502545632,
+                "active_rms": 0.08309264980700015
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.016438736675465956,
+                "active_rms": 0.054135755056553624
+              },
+              "read_start": 39808,
+              "read_end": 41280
+            }
+          },
+          {
+            "old_sec": [
+              2.538,
+              2.578
+            ],
+            "new_sec": [
+              2.538,
+              2.567
+            ],
+            "delta_ms": [
+              0.0,
+              -11.0
+            ],
+            "available_sec": 2.6,
+            "played_sec": 2.5,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.11435719670750755,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.016438736675465956,
+                "active_rms": 0.054135755056553624
+              },
+              "read_start": 40128,
+              "read_end": 41600
+            }
+          }
+        ],
+        "id": "188",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.145.2",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.145.2",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 32,
+        "adjusted_commands": 8,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.21242935,
+        "movements": [
+          {
+            "old_sec": [
+              1.658,
+              1.698
+            ],
+            "new_sec": [
+              1.676,
+              1.698
+            ],
+            "delta_ms": [
+              18.0,
+              0.0
+            ],
+            "available_sec": 1.74,
+            "played_sec": 1.64,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.016920359554907442,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0012821378539196872,
+                "active_rms": 0.006225462519600422
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26240,
+              "read_end": 27648
+            }
+          },
+          {
+            "old_sec": [
+              1.698,
+              1.738
+            ],
+            "new_sec": [
+              1.68,
+              1.738
+            ],
+            "delta_ms": [
+              -18.0,
+              0.0
+            ],
+            "available_sec": 1.76,
+            "played_sec": 1.66,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.020486034356107123,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0032473610625920364,
+                "active_rms": 0.012283552179549464
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26688,
+              "read_end": 28160
+            }
+          },
+          {
+            "old_sec": [
+              6.0,
+              6.038
+            ],
+            "new_sec": [
+              6.0,
+              6.058
+            ],
+            "delta_ms": [
+              0.0,
+              20.0
+            ],
+            "available_sec": 6.1,
+            "played_sec": 6.0,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.025748663267526714,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.004656830806438965,
+                "active_rms": 0.014042448941453407
+              },
+              "read_start": 96000,
+              "read_end": 97088
+            }
+          },
+          {
+            "old_sec": [
+              6.018,
+              6.058
+            ],
+            "new_sec": [
+              6.018,
+              6.078
+            ],
+            "delta_ms": [
+              0.0,
+              20.0
+            ],
+            "available_sec": 6.1,
+            "played_sec": 6.0,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.021143618500069718,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.003396019109377833,
+                "active_rms": 0.010910681325219206
+              },
+              "read_start": 96000,
+              "read_end": 97408
+            }
+          },
+          {
+            "old_sec": [
+              6.038,
+              6.078
+            ],
+            "new_sec": [
+              6.038,
+              6.081
+            ],
+            "delta_ms": [
+              0.0,
+              3.0
+            ],
+            "available_sec": 6.1,
+            "played_sec": 6.0,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.010984863028326224,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0019629173371883985,
+                "active_rms": 0.006520726167268717
+              },
+              "read_start": 96128,
+              "read_end": 97600
+            }
+          },
+          {
+            "old_sec": [
+              6.058,
+              6.098
+            ],
+            "new_sec": [
+              6.058,
+              6.085
+            ],
+            "delta_ms": [
+              0.0,
+              -13.0
+            ],
+            "available_sec": 6.12,
+            "played_sec": 6.02,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.005416005997456669,
+              "start": {
+                "status": "no_supported_transition"
+              },
+              "end": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0010572920534606125,
+                "active_rms": 0.003209266517271966
+              },
+              "read_start": 96448,
+              "read_end": 97920
+            }
+          },
+          {
+            "old_sec": [
+              6.198,
+              6.238
+            ],
+            "new_sec": [
+              6.214,
+              6.238
+            ],
+            "delta_ms": [
+              16.0,
+              0.0
+            ],
+            "available_sec": 6.26,
+            "played_sec": 6.16,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.00394200131826308,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0004262025896362641,
+                "active_rms": 0.007600429483553453
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 98688,
+              "read_end": 100160
+            }
+          },
+          {
+            "old_sec": [
+              6.298,
+              6.338
+            ],
+            "new_sec": [
+              6.316,
+              6.338
+            ],
+            "delta_ms": [
+              18.0,
+              0.0
+            ],
+            "available_sec": 6.36,
+            "played_sec": 6.26,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.015937118511234645,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.002332108863340942,
+                "active_rms": 0.0076233740894442745
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 100288,
+              "read_end": 101760
+            }
+          }
+        ],
+        "id": "189",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.28.0",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.28.0",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 40,
+        "adjusted_commands": 1,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.20711249999999995,
+        "movements": [
+          {
+            "old_sec": [
+              4.678,
+              4.718
+            ],
+            "new_sec": [
+              4.696,
+              4.718
+            ],
+            "delta_ms": [
+              18.0,
+              0.0
+            ],
+            "available_sec": 4.74,
+            "played_sec": 4.64,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.016920359554907442,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0012821378539196872,
+                "active_rms": 0.006225462519600422
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 74368,
+              "read_end": 75840
+            }
+          }
+        ],
+        "id": "190",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.27.0",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": [
+            {
+              "id": "R1019_M1928_F_SPK1909.27.0",
+              "fraction": 1.0,
+              "covered_half": true
+            }
+          ]
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 53,
+        "adjusted_commands": 5,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.19755,
+        "movements": [
+          {
+            "old_sec": [
+              1.678,
+              1.718
+            ],
+            "new_sec": [
+              1.688,
+              1.718
+            ],
+            "delta_ms": [
+              10.0,
+              0.0
+            ],
+            "available_sec": 1.74,
+            "played_sec": 1.64,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.015705563459498053,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0014282809351580724,
+                "active_rms": 0.009276697487657765
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26368,
+              "read_end": 27840
+            }
+          },
+          {
+            "old_sec": [
+              1.698,
+              1.738
+            ],
+            "new_sec": [
+              1.692,
+              1.738
+            ],
+            "delta_ms": [
+              -6.0,
+              0.0
+            ],
+            "available_sec": 1.76,
+            "played_sec": 1.66,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.024298674002796623,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0035313656213597252,
+                "active_rms": 0.012515556538408891
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 26688,
+              "read_end": 28160
+            }
+          },
+          {
+            "old_sec": [
+              3.48,
+              3.518
+            ],
+            "new_sec": [
+              3.49,
+              3.518
+            ],
+            "delta_ms": [
+              10.0,
+              0.0
+            ],
+            "available_sec": 3.58,
+            "played_sec": 3.48,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.01314824484458013,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0003052139258387684,
+                "active_rms": 0.0063426851100512665
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 55680,
+              "read_end": 56768
+            }
+          },
+          {
+            "old_sec": [
+              3.918,
+              3.958
+            ],
+            "new_sec": [
+              3.936,
+              3.958
+            ],
+            "delta_ms": [
+              18.0,
+              0.0
+            ],
+            "available_sec": 3.98,
+            "played_sec": 3.88,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.007522450634851701,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0008206157748142524,
+                "active_rms": 0.0031249184150774875
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 62208,
+              "read_end": 63680
+            }
+          },
+          {
+            "old_sec": [
+              3.938,
+              3.978
+            ],
+            "new_sec": [
+              3.94,
+              3.978
+            ],
+            "delta_ms": [
+              2.0,
+              0.0
+            ],
+            "available_sec": 4.0,
+            "played_sec": 3.9,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.01544190026480686,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0015685857037078441,
+                "active_rms": 0.005453067244330441
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 62528,
+              "read_end": 64000
+            }
+          }
+        ],
+        "id": "194",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 1,
+        "adjusted_commands": 0,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.278167,
+        "movements": [],
+        "id": "195",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      },
+      {
+        "commands": 9,
+        "adjusted_commands": 2,
+        "added_mask_ms": 0.0,
+        "removed_mask_ms": 0.0,
+        "python_function_p95_ms": 0.20013340000000002,
+        "movements": [
+          {
+            "old_sec": [
+              4.098,
+              4.138
+            ],
+            "new_sec": [
+              4.109,
+              4.138
+            ],
+            "delta_ms": [
+              11.0,
+              0.0
+            ],
+            "available_sec": 4.18,
+            "played_sec": 4.08,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.005561691181968338,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.00044755357526828456,
+                "active_rms": 0.002643393087080507
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 65280,
+              "read_end": 66688
+            }
+          },
+          {
+            "old_sec": [
+              4.118,
+              4.158
+            ],
+            "new_sec": [
+              4.113,
+              4.158
+            ],
+            "delta_ms": [
+              -5.0,
+              0.0
+            ],
+            "available_sec": 4.18,
+            "played_sec": 4.08,
+            "evidence": {
+              "status": "adjusted",
+              "reference_rms": 0.008914350212025154,
+              "start": {
+                "status": "supported_transition",
+                "quiet_rms": 0.0009779056610499028,
+                "active_rms": 0.0031669817955794683
+              },
+              "end": {
+                "status": "no_supported_transition"
+              },
+              "read_start": 65408,
+              "read_end": 66880
+            }
+          }
+        ],
+        "id": "196",
+        "before": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "after": {
+          "known_keep_samples": 0,
+          "targets": []
+        },
+        "additional_known_keep_samples": 0,
+        "lost_targets": []
+      }
+    ],
+    "scope": "Cached actual-prefix logits; ideal zero-compute arrival. Not live performance."
+  },
+  "new_meeting": {
+    "commands": 368,
+    "adjusted_commands": 28,
+    "added_mask_ms": 9.0,
+    "removed_mask_ms": 31.0,
+    "python_function_p95_ms": 0.30166424999999997,
+    "movements": [
+      {
+        "old_sec": [
+          15.498020833333333,
+          15.538020833333333
+        ],
+        "new_sec": [
+          15.515020833333333,
+          15.538020833333333
+        ],
+        "delta_ms": [
+          17.0,
+          0.0
+        ],
+        "available_sec": 15.56,
+        "played_sec": 15.46,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.09461348638865724,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.00504029729357437,
+            "active_rms": 0.03910259847591017
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 742465,
+          "read_end": 746880
+        }
+      },
+      {
+        "old_sec": [
+          15.92,
+          15.958020833333334
+        ],
+        "new_sec": [
+          15.935,
+          15.958020833333334
+        ],
+        "delta_ms": [
+          15.0,
+          0.0
+        ],
+        "available_sec": 16.02,
+        "played_sec": 15.92,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.1814787922037105,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.03188160405174177,
+            "active_rms": 0.09772305065793324
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 764160,
+          "read_end": 767425
+        }
+      },
+      {
+        "old_sec": [
+          15.938020833333333,
+          15.978020833333334
+        ],
+        "new_sec": [
+          15.938,
+          15.978020833333334
+        ],
+        "delta_ms": [
+          -0.020833333333333332,
+          0.0
+        ],
+        "available_sec": 16.02,
+        "played_sec": 15.92,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.20688698518685983,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.032554162086612506,
+            "active_rms": 0.1544879399163653
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 764160,
+          "read_end": 768385
+        }
+      },
+      {
+        "old_sec": [
+          15.958020833333334,
+          15.998020833333333
+        ],
+        "new_sec": [
+          15.938020833333333,
+          15.998020833333333
+        ],
+        "delta_ms": [
+          -20.0,
+          0.0
+        ],
+        "available_sec": 16.02,
+        "played_sec": 15.92,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.16496054035648222,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.032545046424073056,
+            "active_rms": 0.15483726357429206
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 764545,
+          "read_end": 768960
+        }
+      },
+      {
+        "old_sec": [
+          24.718020833333334,
+          24.758020833333333
+        ],
+        "new_sec": [
+          24.738020833333334,
+          24.758020833333333
+        ],
+        "delta_ms": [
+          20.0,
+          0.0
+        ],
+        "available_sec": 24.78,
+        "played_sec": 24.68,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.14238859346515448,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.017488465980232595,
+            "active_rms": 0.06185659095316253
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 1185025,
+          "read_end": 1189440
+        }
+      },
+      {
+        "old_sec": [
+          24.738020833333334,
+          24.778020833333333
+        ],
+        "new_sec": [
+          24.740020833333332,
+          24.778020833333333
+        ],
+        "delta_ms": [
+          2.0,
+          0.0
+        ],
+        "available_sec": 24.8,
+        "played_sec": 24.7,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.203453147195413,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.02362273948625477,
+            "active_rms": 0.10748870417511254
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 1185985,
+          "read_end": 1190400
+        }
+      },
+      {
+        "old_sec": [
+          37.55802083333333,
+          37.59802083333334
+        ],
+        "new_sec": [
+          37.55802083333333,
+          37.599020833333334
+        ],
+        "delta_ms": [
+          0.0,
+          1.0
+        ],
+        "available_sec": 37.62,
+        "played_sec": 37.52,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.004440841802774874,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0007524943914531215,
+            "active_rms": 0.0024367625611076494
+          },
+          "read_start": 1801345,
+          "read_end": 1805760
+        }
+      },
+      {
+        "old_sec": [
+          37.57802083333333,
+          37.61802083333333
+        ],
+        "new_sec": [
+          37.57802083333333,
+          37.620020833333335
+        ],
+        "delta_ms": [
+          0.0,
+          2.0
+        ],
+        "available_sec": 37.64,
+        "played_sec": 37.54,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.0032934420771834243,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0006489474466101651,
+            "active_rms": 0.002106109160644189
+          },
+          "read_start": 1802305,
+          "read_end": 1806720
+        }
+      },
+      {
+        "old_sec": [
+          37.6,
+          37.638020833333336
+        ],
+        "new_sec": [
+          37.6,
+          37.62502083333333
+        ],
+        "delta_ms": [
+          0.0,
+          -13.0
+        ],
+        "available_sec": 37.7,
+        "played_sec": 37.6,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.001578889069296752,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.00026437907734607434,
+            "active_rms": 0.0008688538128511644
+          },
+          "read_start": 1804800,
+          "read_end": 1808065
+        }
+      },
+      {
+        "old_sec": [
+          37.65802083333333,
+          37.69802083333333
+        ],
+        "new_sec": [
+          37.66802083333334,
+          37.69802083333333
+        ],
+        "delta_ms": [
+          10.0,
+          0.0
+        ],
+        "available_sec": 37.72,
+        "played_sec": 37.62,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.015152100022266888,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0011355187878943189,
+            "active_rms": 0.006585392985784859
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 1806145,
+          "read_end": 1810560
+        }
+      },
+      {
+        "old_sec": [
+          37.68,
+          37.718020833333334
+        ],
+        "new_sec": [
+          37.69,
+          37.718020833333334
+        ],
+        "delta_ms": [
+          10.0,
+          0.0
+        ],
+        "available_sec": 37.78,
+        "played_sec": 37.68,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.09736337098131606,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.005794246437876705,
+            "active_rms": 0.04536607626827906
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 1808640,
+          "read_end": 1811905
+        }
+      },
+      {
+        "old_sec": [
+          37.69802083333333,
+          37.73802083333333
+        ],
+        "new_sec": [
+          37.694,
+          37.73802083333333
+        ],
+        "delta_ms": [
+          -4.020833333333333,
+          0.0
+        ],
+        "available_sec": 37.78,
+        "played_sec": 37.68,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.1695646600528278,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.014446071946735946,
+            "active_rms": 0.061790304357195694
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 1808640,
+          "read_end": 1812865
+        }
+      },
+      {
+        "old_sec": [
+          38.55802083333333,
+          38.59802083333334
+        ],
+        "new_sec": [
+          38.55802083333333,
+          38.605020833333334
+        ],
+        "delta_ms": [
+          0.0,
+          7.0
+        ],
+        "available_sec": 38.62,
+        "played_sec": 38.52,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.011934829077898048,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0020466939812840428,
+            "active_rms": 0.006189697137748359
+          },
+          "read_start": 1849345,
+          "read_end": 1853760
+        }
+      },
+      {
+        "old_sec": [
+          53.818020833333335,
+          53.858020833333335
+        ],
+        "new_sec": [
+          53.837020833333334,
+          53.858020833333335
+        ],
+        "delta_ms": [
+          19.0,
+          0.0
+        ],
+        "available_sec": 53.88,
+        "played_sec": 53.78,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.031381571693655304,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0025921678355546917,
+            "active_rms": 0.012023902010644245
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 2581825,
+          "read_end": 2586240
+        }
+      },
+      {
+        "old_sec": [
+          56.638020833333336,
+          56.678020833333335
+        ],
+        "new_sec": [
+          56.638020833333336,
+          56.68002083333333
+        ],
+        "delta_ms": [
+          0.0,
+          2.0
+        ],
+        "available_sec": 56.7,
+        "played_sec": 56.6,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.07623393811790122,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.012889922757446964,
+            "active_rms": 0.04117815249602948
+          },
+          "read_start": 2717185,
+          "read_end": 2721600
+        }
+      },
+      {
+        "old_sec": [
+          63.33802083333333,
+          63.37802083333333
+        ],
+        "new_sec": [
+          63.347,
+          63.37802083333333
+        ],
+        "delta_ms": [
+          8.979166666666666,
+          0.0
+        ],
+        "available_sec": 63.42,
+        "played_sec": 63.32,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.03130731332799037,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.004005991947457974,
+            "active_rms": 0.013696628062231505
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 3039360,
+          "read_end": 3043585
+        }
+      },
+      {
+        "old_sec": [
+          63.358020833333335,
+          63.398020833333334
+        ],
+        "new_sec": [
+          63.352020833333334,
+          63.398020833333334
+        ],
+        "delta_ms": [
+          -6.0,
+          0.0
+        ],
+        "available_sec": 63.42,
+        "played_sec": 63.32,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.05602149925183024,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.01003317554938424,
+            "active_rms": 0.038421376504747994
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 3039745,
+          "read_end": 3044160
+        }
+      },
+      {
+        "old_sec": [
+          63.818020833333335,
+          63.858020833333335
+        ],
+        "new_sec": [
+          63.818020833333335,
+          63.85902083333333
+        ],
+        "delta_ms": [
+          0.0,
+          1.0
+        ],
+        "available_sec": 63.88,
+        "played_sec": 63.78,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.08049549335182817,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.012193631847350365,
+            "active_rms": 0.0641256949791097
+          },
+          "read_start": 3061825,
+          "read_end": 3066240
+        }
+      },
+      {
+        "old_sec": [
+          63.858020833333335,
+          63.898020833333334
+        ],
+        "new_sec": [
+          63.858020833333335,
+          63.89902083333333
+        ],
+        "delta_ms": [
+          0.0,
+          1.0
+        ],
+        "available_sec": 63.94,
+        "played_sec": 63.84,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.050938453033156965,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0072342472459792735,
+            "active_rms": 0.02186474339611064
+          },
+          "read_start": 3064320,
+          "read_end": 3068545
+        }
+      },
+      {
+        "old_sec": [
+          63.87802083333333,
+          63.91802083333334
+        ],
+        "new_sec": [
+          63.87802083333333,
+          63.900020833333336
+        ],
+        "delta_ms": [
+          0.0,
+          -18.0
+        ],
+        "available_sec": 63.94,
+        "played_sec": 63.84,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.04941504921197733,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.005532928587394813,
+            "active_rms": 0.01815879953847958
+          },
+          "read_start": 3064705,
+          "read_end": 3069120
+        }
+      },
+      {
+        "old_sec": [
+          64.47802083333333,
+          64.51802083333334
+        ],
+        "new_sec": [
+          64.48902083333333,
+          64.51802083333334
+        ],
+        "delta_ms": [
+          11.0,
+          0.0
+        ],
+        "available_sec": 64.54,
+        "played_sec": 64.44,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.1339509053790926,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.010563140762351854,
+            "active_rms": 0.047476582577853345
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 3093505,
+          "read_end": 3097920
+        }
+      },
+      {
+        "old_sec": [
+          64.49802083333333,
+          64.53802083333333
+        ],
+        "new_sec": [
+          64.49202083333333,
+          64.53802083333333
+        ],
+        "delta_ms": [
+          -6.0,
+          0.0
+        ],
+        "available_sec": 64.56,
+        "played_sec": 64.46,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.14437964073406573,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.02370303349304841,
+            "active_rms": 0.10803564677887607
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 3094465,
+          "read_end": 3098880
+        }
+      },
+      {
+        "old_sec": [
+          74.17802083333333,
+          74.21802083333333
+        ],
+        "new_sec": [
+          74.182,
+          74.21802083333333
+        ],
+        "delta_ms": [
+          3.9791666666666665,
+          0.0
+        ],
+        "available_sec": 74.26,
+        "played_sec": 74.16,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.03830039934880074,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0032694596697892134,
+            "active_rms": 0.021965523128328425
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 3559680,
+          "read_end": 3563905
+        }
+      },
+      {
+        "old_sec": [
+          74.19802083333333,
+          74.23802083333334
+        ],
+        "new_sec": [
+          74.20702083333333,
+          74.23802083333334
+        ],
+        "delta_ms": [
+          9.0,
+          0.0
+        ],
+        "available_sec": 74.26,
+        "played_sec": 74.16,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.1314063905096672,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.024571565550598477,
+            "active_rms": 0.1142689294737662
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 3560065,
+          "read_end": 3564480
+        }
+      },
+      {
+        "old_sec": [
+          74.21802083333333,
+          74.25802083333333
+        ],
+        "new_sec": [
+          74.21002083333333,
+          74.25802083333333
+        ],
+        "delta_ms": [
+          -8.0,
+          0.0
+        ],
+        "available_sec": 74.28,
+        "played_sec": 74.18,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.16527877574368965,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.030194148972323406,
+            "active_rms": 0.15238148759588274
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 3561025,
+          "read_end": 3565440
+        }
+      },
+      {
+        "old_sec": [
+          100.65802083333334,
+          100.69802083333333
+        ],
+        "new_sec": [
+          100.65802083333334,
+          100.70002083333334
+        ],
+        "delta_ms": [
+          0.0,
+          2.0
+        ],
+        "available_sec": 100.72,
+        "played_sec": 100.62,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.059131217523219946,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.009457588958087699,
+            "active_rms": 0.032610218433308656
+          },
+          "read_start": 4830145,
+          "read_end": 4834560
+        }
+      },
+      {
+        "old_sec": [
+          100.68,
+          100.71802083333333
+        ],
+        "new_sec": [
+          100.68,
+          100.70302083333333
+        ],
+        "delta_ms": [
+          0.0,
+          -15.0
+        ],
+        "available_sec": 100.78,
+        "played_sec": 100.68,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.04503341728171126,
+          "start": {
+            "status": "no_supported_transition"
+          },
+          "end": {
+            "status": "supported_transition",
+            "quiet_rms": 0.005526938308369759,
+            "active_rms": 0.0183724496277764
+          },
+          "read_start": 4832640,
+          "read_end": 4835905
+        }
+      },
+      {
+        "old_sec": [
+          100.77802083333333,
+          100.81802083333334
+        ],
+        "new_sec": [
+          100.796,
+          100.81802083333334
+        ],
+        "delta_ms": [
+          17.979166666666668,
+          0.0
+        ],
+        "available_sec": 100.86,
+        "played_sec": 100.76,
+        "evidence": {
+          "status": "adjusted",
+          "reference_rms": 0.033571044141280204,
+          "start": {
+            "status": "supported_transition",
+            "quiet_rms": 0.0038767221610647605,
+            "active_rms": 0.017242248630435813
+          },
+          "end": {
+            "status": "no_supported_transition"
+          },
+          "read_start": 4836480,
+          "read_end": 4840705
+        }
+      }
+    ],
+    "audio": "build/research/bounded-waveform-edges-v1/data/boundary-candidate.wav",
+    "audio_sha256": "9ebfc6673d2313562b891e028064219701db094c4005669bda255b3a594b7284",
+    "new_reference_labels": false,
+    "source_zip_sha256": "a040df5d13c57372c4926bd96f1c60dc2bb37215b73e06cc1bcd22ca9500906e",
+    "source_buffer_ms": 100,
+    "baseline_native_pcm_exact": true,
+    "zero_gain_sec": 7.966166666666667,
+    "original_zero_gain_sec": 7.988166666666666,
+    "processing_ms_added_to_previous_mask": 9.0
+  },
+  "product_modified": false,
+  "training": false,
+  "new_model_inference": false,
+  "source_sha256": {
+    "build/research/bounded-waveform-edges-v1/evaluate.py": "3a1862181b157a8e7a9365f57a5355023a4a7571ff9c446a1934d0a8ba2b3fa8",
+    "Tools/DetectorReplay/bounded_waveform.py": "3243ba6bb0f3ba2c0078376ce0f65b307a4a27760648d36832f7c614b6201e8c",
+    "build/research/bounded-waveform-edges-v1/protocol.json": "a8a5bd086c57852e838bb30ae0b5feeb88d273b7e5be408252163378ed696537"
+  }
+}

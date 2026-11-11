@@ -72,11 +72,17 @@ def supervision(package, state):
     """Source-sample labels only. No feature extraction, fitting or quality claim."""
     ranges = []
     guard = package['edge_uncertainty_samples']
+    covered_end = 0
     for segment in package['segments']:
         row = state.get(segment['id'], {})
         coverage = row.get('coverage', 'unreviewed')
         annotations = row.get('annotations', []) if coverage != 'unreviewed' else []
         a, b = segment['start'], segment['end']
+        if a < covered_end or b > package['source_frames'] or b <= a:
+            raise ValueError('Review segments must be ordered and non-overlapping.')
+        if a > covered_end:
+            ranges.append({'start': covered_end, 'end': a, 'label': 'unknown'})
+        covered_end = b
         edges = {a, b}
         for item in annotations:
             edges.update(max(a, min(b, p)) for p in (
@@ -95,6 +101,8 @@ def supervision(package, state):
                 ranges[-1]['end'] = hi
             else:
                 ranges.append({'start': lo, 'end': hi, 'label': label})
+    if covered_end < package['source_frames']:
+        ranges.append({'start': covered_end, 'end': package['source_frames'], 'label': 'unknown'})
     return {'schema': 'hearlo-source-supervision-v1', 'package_sha256': package['package_sha256'],
             'source_id': package['source_id'], 'source_rate': package['source_rate'],
             'source_frames': package['source_frames'], 'role': package['role'],

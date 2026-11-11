@@ -111,6 +111,10 @@ async function save(){
 async function init(){
   const response=await fetch('/api/meeting-state');const data=await response.json();if(!response.ok)throw Error(data.error);
   pack=data.package;key='hearlo-meeting-training-'+pack.package_sha256;
+  $('review-title').textContent=pack.review_title||`会议采样标注 · 原录音 ${(pack.source_frames/pack.source_rate).toFixed(2)} 秒`;
+  if(pack.review_intro)$('review-intro').textContent=pack.review_intro;
+  $('review-source').textContent=`本页 ${pack.segments.length} 段；已有 ${pack.initial_prior_content_count||0} 条人工内容确认，其余为待核对建议。先停止 Hearlo 接入。本页不录音、不上传，直接保存到本机。`;
+  if(pack.usage_intro)$('review-usage').textContent=pack.usage_intro;
   let restored={};try{restored=JSON.parse(localStorage.getItem(key)||'{}');}catch{}
   dirty=restored.dirty||{};revision=restored.revision||0;index=Math.max(0,Math.min(pack.segments.length-1,restored.index||0));
   states=pack.segments.map(s=>dirty[s.id]?.state||meetingInitial(s,data.saved[s.id]));states.forEach((s,i)=>meetingValidate(s,pack.segments[i]));

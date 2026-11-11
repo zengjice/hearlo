@@ -1,0 +1,33 @@
+{
+  "schema": "hearlo-bounded-waveform-edges-v1",
+  "baseline_commit": "8a39b273c6a181e257d9bc1c1ff29c5b9443618f",
+  "fixed_config": {
+    "max_shift_ms": 20,
+    "quiet_ms": 10,
+    "active_ms": 5,
+    "hop_ms": 1,
+    "quiet_ratio": 0.2,
+    "active_ratio": 0.35,
+    "contrast_ratio": 3.0
+  },
+  "method": "Nearest sustained quiet/active contrast around each issued command boundary; use only captured and unplayed source PCM, no added wait, no hole filling, no threshold changes.",
+  "source_buffer_ms": 100,
+  "fade_ms": 3,
+  "new_inference": false,
+  "training": false,
+  "gates": {
+    "old_meeting_additional_known_keep_samples_max": 0,
+    "old_meeting_lost_half_covered_targets_max": 0,
+    "fixed_dev_additional_known_keep_samples_max": 0,
+    "fixed_dev_lost_half_covered_targets_max": 0
+  },
+  "new_meeting_status": "Unlabeled; report movements and listening candidates, not accuracy.",
+  "stop": "One rule only. Stop automatic adoption on added known KEEP or lost half-covered targets; no parameter sweep. Cached Dev is an optimistic zero-compute replay, not physical deployment.",
+  "sources": {
+    "Tools/DetectorReplay/bounded_waveform.py": "3243ba6bb0f3ba2c0078376ce0f65b307a4a27760648d36832f7c614b6201e8c",
+    "Tools/DetectorReplay/test_bounded_waveform.py": "14c04028e0cfe71d0a590556f2a72bd652ed4c3b3aaedc0306754038c8ece87e",
+    "build/reports/meeting-07b63f3c-b20-v1/audit.json": "ddbc4720c7336323a5e3b93269fb0400d65e7563cc627248b5466c6ac83a1680",
+    "datasets/2026-11-10-v1/manifests/meeting-ec32e540.json": "d93bfb835d8f20b6d6ef365ca83d357c411cf1befc16fa855cac2f9df1616bd6",
+    "datasets/2026-11-10-v1/manifests/qwen-exposed-dev.json": "84de48d56b38027668087888d468827b5893447b5038dcf1e685e24c22f0c6df"
+  }
+}
