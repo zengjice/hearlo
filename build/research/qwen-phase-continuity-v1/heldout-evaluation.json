@@ -1,0 +1,37 @@
+{
+  "passed": false,
+  "rows": [
+    {
+      "phase": "p05",
+      "commands_before": 461,
+      "commands_after": 471,
+      "targets": [
+        {
+          "id": "proposal-01",
+          "before_core_prediction": 0.9384926040481418,
+          "after_core_prediction": 0.9538774659850318,
+          "new_outside_boundary_ms": 60.0,
+          "passed": false
+        },
+        {
+          "id": "proposal-02",
+          "before_core_prediction": 1.0,
+          "after_core_prediction": 1.0,
+          "new_outside_boundary_ms": 0.0,
+          "passed": true
+        },
+        {
+          "id": "proposal-03",
+          "before_core_prediction": 1.0,
+          "after_core_prediction": 1.0,
+          "new_outside_boundary_ms": 0.0,
+          "passed": true
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "model_sha256": "c094dc628e244f7033354c7b36776671da99fa46382699c836ce25df1c390b4e",
+  "independent_blind_evaluation": false,
+  "quality_accepted": false
+}

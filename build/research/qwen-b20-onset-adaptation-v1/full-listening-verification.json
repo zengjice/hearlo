@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "three_tracks_same_full_frames": 5561280,
+  "duration_sec": 115.86,
+  "source_times_native_gain_exact": true,
+  "http_range": true,
+  "feedback_binding_validation": true,
+  "test_feedback_isolated_and_removed": true,
+  "browser_three_metadata_lengths_valid": true,
+  "browser_seek_and_version_switch_preserve_time": true,
+  "browser_back_five_seconds": true,
+  "browser_seven_segments": true,
+  "browser_no_autoplay_or_errors": true,
+  "new_model_or_runtime_changes": false,
+  "product_tests_not_rerun": "Only audition presentation changed; no C++ or model mutation"
+}

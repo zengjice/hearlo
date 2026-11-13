@@ -1,0 +1,79 @@
+{
+  "schema": "hearlo-build22-native-audition-v1",
+  "build": 22,
+  "duration_sec": 115.86,
+  "audio": {
+    "original": {
+      "path": "build/reports/meeting-07b63f3c-b20-v1/data/audio/original.wav",
+      "sha256": "4b9a37323082e35c9fa2b32208994fffa2083f8af053830f3148c79f12f56b5f",
+      "frames": 5561280,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    "baseline": {
+      "path": "build/research/qwen-b20-onset-adaptation-v1/data/candidate.wav",
+      "sha256": "e9fc8f1561c754ef39693b8e1a3de71270674dd19125d3af91a6e0e6d2969029",
+      "frames": 5561280,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    "candidate": {
+      "path": "build/reports/onset-adapted-build22-v1/data/native-build22.wav",
+      "sha256": "e0b3e668280a5d1a1a0e2a4bb256b9385057f74f81d348a6d738124c88daaaf2",
+      "frames": 5561280,
+      "sample_rate": 48000,
+      "channels": 2
+    }
+  },
+  "segments": [
+    {
+      "index": 1,
+      "start_sec": 0.0,
+      "end_sec": 18.02
+    },
+    {
+      "index": 2,
+      "start_sec": 18.02,
+      "end_sec": 36.02
+    },
+    {
+      "index": 3,
+      "start_sec": 36.02,
+      "end_sec": 54.04
+    },
+    {
+      "index": 4,
+      "start_sec": 54.04,
+      "end_sec": 72.06
+    },
+    {
+      "index": 5,
+      "start_sec": 72.06,
+      "end_sec": 90.06
+    },
+    {
+      "index": 6,
+      "start_sec": 90.06,
+      "end_sec": 108.1
+    },
+    {
+      "index": 7,
+      "start_sec": 108.1,
+      "end_sec": 115.86
+    }
+  ],
+  "model_sha256": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "source_zip_sha256": "a040df5d13c57372c4926bd96f1c60dc2bb37215b73e06cc1bcd22ca9500906e",
+  "native_trace_sha256": "a54a25a2fea24f3acd8ee8d887158420087784d6d2eaf91b0feea66779afc826",
+  "native_gain_sha256": "c438950c102a099575f455df63c9944553fc555b96e30f5360c804ed3a4aedcb",
+  "delivery_sha256": "aa1a2138e3b23eed44ff02d1ba9e1168d6e02f417601197c637fc9312fe19093",
+  "source_pcm_times_native_gain_exact": true,
+  "normalization": false,
+  "duration_changed": false,
+  "new_training_or_encoder_run_this_step": false,
+  "source_buffer_ms": 100,
+  "scope": "A original; B previous listened candidate at recorded arrival/long-stream phase; C completed signed Build22 native GPU replay from source-zero cold state. B/C timing and phase differ, so differences are not solely the touching-envelope fix.",
+  "trained_on_this_source": true,
+  "independent_blind_evaluation": false,
+  "quality_accepted": false
+}

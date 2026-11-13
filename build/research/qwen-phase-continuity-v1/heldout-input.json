@@ -1,0 +1,9 @@
+{
+  "origin_seconds": 0.5,
+  "used_for_training": false,
+  "same_recording": true,
+  "independent_generalization": false,
+  "source_sha256": "6b5a47223e06f272f215df2e0d9662c78a7598b677424753b280c312e4352807",
+  "initial_model_sha256": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "final_model_sha256": "c094dc628e244f7033354c7b36776671da99fa46382699c836ce25df1c390b4e"
+}

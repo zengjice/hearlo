@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "http_range_all_three": true,
+  "javascript_syntax": true,
+  "browser_durations_sec": [
+    115.86,
+    115.86,
+    115.86
+  ],
+  "browser_seek_switch_sec": 93,
+  "default_version": "candidate",
+  "autoplay": false,
+  "errors": [],
+  "isolated_feedback_write_and_unheard_rejection": true,
+  "test_feedback_in_real_folder": false
+}

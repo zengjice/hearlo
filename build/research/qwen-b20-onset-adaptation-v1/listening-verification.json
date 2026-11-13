@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "audio_hashes_and_duration": true,
+  "http_range": true,
+  "origin_and_package_validation": true,
+  "partial_feedback_saved_in_isolated_temporary_directory_only": true,
+  "formal_feedback_fabricated": false,
+  "browser": {
+    "both_clip_metadata_loaded": true,
+    "durations_sec": [
+      4.339979,
+      3.830271
+    ],
+    "candidate_switch_checked": true,
+    "players_paused": true,
+    "answers_empty": true,
+    "hardware_playback_started": false
+  }
+}

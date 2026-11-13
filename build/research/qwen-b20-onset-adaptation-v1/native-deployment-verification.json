@@ -1,0 +1,19 @@
+{
+  "requests": 5793,
+  "completed": 5793,
+  "accepted_spans": 419,
+  "expired_spans": 0,
+  "rejected_spans": 0,
+  "backpressure_pauses": 0,
+  "silence_pauses": 0,
+  "fixed_output_delay_frames48": 5760,
+  "request_round_trip_p95_ms": 30.568799999999996,
+  "fixed_arrival_gain_exact": true,
+  "outside_accepted_interval_changes": 0,
+  "passed": true,
+  "source_buffer_ms": 100,
+  "physical_latency_measured": false,
+  "product_changed": false,
+  "model_sha256": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "original_training_gate_passed": false
+}

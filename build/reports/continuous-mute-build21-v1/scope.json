@@ -1,0 +1,19 @@
+{
+  "build": 21,
+  "source_feedback_sha256": "af5b86cb2deebe8fb74ac0c4d82998f7b0fac12751157355002d9c9b72bb9aee",
+  "reference_audio_sha256": "465467c84f45281ff4e18758594ad55e56b210749800d1a7e1d641a78e996794",
+  "qwen_head_unchanged": true,
+  "same_threshold": true,
+  "source_buffer_ms": 100,
+  "mute_edges_ms": 3,
+  "qwen_confirmation": "strict-entry-adjacent-pair-v1",
+  "training": false,
+  "quality_accepted": false,
+  "known_limits": [
+    "late onset remains",
+    "some internal gaps remain",
+    "bounded tail extension 40/20ms was present in the audition"
+  ],
+  "status": "signed and packaged; engineering checks passed; not installed automatically",
+  "delivery": "delivery.json"
+}

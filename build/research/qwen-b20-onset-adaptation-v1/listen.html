@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漏处理改善：两处正常词检查</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#18273b;background:#f3f5f8;color-scheme:light}body{max-width:860px;margin:32px auto;padding:0 20px 48px;line-height:1.6}h1{font-size:26px}section{background:white;border:1px solid #dce2eb;border-radius:14px;padding:22px;margin:20px 0}.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button,select,textarea{font:inherit;border:1px solid #bcc9d8;border-radius:8px;padding:8px 12px}button{background:white;cursor:pointer}button[aria-pressed=true],#save{background:#1769bf;color:white}button:disabled{opacity:.5;cursor:wait}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7eb6ee}audio,textarea{width:100%;box-sizing:border-box}label{display:block;margin:12px 0}.muted{font-size:14px;color:#53657b}.notice{background:#fff1c7;padding:12px 16px;border-radius:8px}#status{white-space:pre-line}a{color:#1769bf}
+</style>
+<h1>漏处理改善：只检查这两处</h1>
+<p>新候选处理了更多填充音，但也可能多压到旁边的词。每条约4秒：对照原声、Build21和新候选，判断填充音是否更少、正常词是否受影响。<strong>不用重新标位置。</strong></p>
+<p class="notice">先停止 Hearlo 接入，避免重复处理。页面不会自动播放；可以单独听目标前、目标和目标后。</p>
+<div id="cards"></div>
+<button id="save" disabled>保存已填写反馈到本机</button><p id="status" role="status">正在加载…</p>
+<p class="muted">选择会自动留在本页草稿中；点保存后才提交到本机，无需下载。这份录音参与了本轮训练，听感不代表新会议效果。候选尚未用于安装包。</p>
+<details><summary>完整115.86秒音频</summary><p><a href="/full/original.wav">原声</a> · <a href="/full/baseline.wav">Build21规则重放</a> · <a href="/full/candidate.wav">新候选完整重放</a></p></details>
+<script>
+const PACKAGE='9ae9e1ed28acb07d962994d79455928dcf4f44840761179165e7b3e6efec5bb6';
+const draftKey='hearlo-onset-boundary-'+PACKAGE;
+const cards=[];const allPlayers=[];const status=document.querySelector('#status');
+function answers(){return cards.map(c=>({id:c.info.id,listened:c.heard.checked,filler:c.filler.value,normal_content:c.normal.value,notes:c.notes.value}));}
+function draft(){localStorage.setItem(draftKey,JSON.stringify(answers()));status.textContent='草稿已保留；听完后请点保存。';}
+function selectControl(label,name,options){const wrap=document.createElement('label');wrap.append(document.createTextNode(label+' '));const select=document.createElement('select');select.name=name;select.required=true;select.add(new Option('请选择…',''));for(const [value,text] of options)select.add(new Option(text,value));wrap.append(select);return [wrap,select];}
+async function load(){
+ const response=await fetch('/manifest.json');if(!response.ok)throw new Error('无法读取试听清单');const manifest=await response.json();
+ let saved=[];try{saved=JSON.parse(localStorage.getItem(draftKey)||'[]')}catch{}
+ for(const info of manifest.clips){
+  const section=document.createElement('section');section.dataset.id=info.id;
+  const title=document.createElement('h2');title.textContent=`第${info.id}处 · 原录音${info.source_start_sec.toFixed(1)}秒附近`;section.append(title);
+  const row=document.createElement('div');row.className='row';section.append(row);
+  const player=document.createElement('audio');player.controls=true;player.preload='metadata';player.src=`/clips/${info.id}-original.wav`;allPlayers.push(player);
+  let limit=null;player.addEventListener('play',()=>allPlayers.filter(p=>p!==player).forEach(p=>p.pause()));
+  player.addEventListener('timeupdate',()=>{if(limit!==null&&player.currentTime>=limit){player.pause();limit=null;}});
+  player.addEventListener('error',()=>status.textContent='音频读取失败，请确认Inbox移动盘已连接。');
+  const buttons=[];
+  for(const [key,label] of [['original','A · 原声'],['baseline','B · Build21'],['candidate','C · 新候选']]){
+   const button=document.createElement('button');button.type='button';button.textContent=label;button.setAttribute('aria-pressed',key==='original');buttons.push(button);row.append(button);
+   button.onclick=()=>{const t=player.currentTime;const playing=!player.paused;player.pause();limit=null;buttons.forEach(b=>b.setAttribute('aria-pressed',b===button));player.addEventListener('loadedmetadata',()=>{player.currentTime=Math.min(t,player.duration);if(playing)player.play().catch(()=>status.textContent='请点击音频播放按钮继续。');},{once:true});player.src=`/clips/${info.id}-${key}.wav`;};
+  }
+  section.append(player);const parts=document.createElement('div');parts.className='row';section.append(parts);
+  for(const [label,a,b] of [['听整句',0,info.duration_sec],['听目标前',0,info.target_start_sec],['听目标',info.target_start_sec,info.target_end_sec],['听目标后',info.target_end_sec,info.duration_sec]]){
+   const button=document.createElement('button');button.type='button';button.textContent=label;button.onclick=()=>{limit=b;player.currentTime=a;player.play().catch(()=>status.textContent='请点击音频播放按钮继续。');};parts.append(button);
+  }
+  const [fw,filler]=selectControl('C相对B，填充音残留：','filler',[['less','更少'],['same','差不多'],['more','更多'],['uncertain','不确定']]);section.append(fw);
+  const [nw,normal]=selectControl('C里的正常词：','normal_content',[['no','未察觉影响'],['yes','有变小、缺字或听不清'],['uncertain','不确定']]);section.append(nw);
+  const heardLabel=document.createElement('label');const heard=document.createElement('input');heard.type='checkbox';heardLabel.append(heard,document.createTextNode(' 我已听过本条原声和新候选'));section.append(heardLabel);
+  const notesLabel=document.createElement('label');notesLabel.textContent='备注（可选）';const notes=document.createElement('textarea');notes.rows=2;notes.maxLength=2000;notesLabel.append(notes);section.append(notesLabel);
+  cards.push({info,player,filler,normal,heard,notes});document.querySelector('#cards').append(section);
+  const prior=saved.find(x=>x.id===info.id);if(prior){filler.value=prior.filler||'';normal.value=prior.normal_content||'';heard.checked=prior.listened===true;notes.value=prior.notes||'';}
+  for(const input of [filler,normal,heard,notes])input.addEventListener('input',draft);
+ }
+ document.querySelector('#save').disabled=false;status.textContent=saved.length?'已恢复本页草稿。':'可以先听一条并保存，另一条稍后补。';
+}
+document.querySelector('#save').onclick=async()=>{
+ const rows=answers().filter(x=>x.filler||x.normal_content||x.listened||x.notes);
+ if(!rows.length||rows.some(x=>!x.filler||!x.normal_content||!x.listened)){status.textContent='已开始填写的条目，请选完两个答案并勾选听过；未开始的可以留到稍后。';return;}
+ const button=document.querySelector('#save');button.disabled=true;status.textContent='正在保存…';
+ try{const r=await fetch('/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({package_sha256:PACKAGE,updates:rows})});if(!r.ok)throw new Error('保存失败');status.textContent=`已保存${rows.length}条到本机，无需下载。`;}catch{status.textContent='保存失败，草稿仍在，请不要清除浏览器数据。';}finally{button.disabled=false;}
+};
+load().catch(e=>status.textContent=e.message);
+</script></html>

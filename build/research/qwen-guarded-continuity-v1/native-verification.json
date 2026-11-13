@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "checks": {
+    "ordered_native_decisions_match": true,
+    "third_full_coverage": true,
+    "first_target_retained": true,
+    "second_target_within_one_percentage_point": true
+  },
+  "results": {
+    "baseline": {
+      "commands": 419,
+      "short_gaps": 21,
+      "five_ms_gaps": 10,
+      "short_gap_duration_ms": 523.0,
+      "target_rows": [
+        {
+          "id": "proposal-01",
+          "full_6db_coverage": 0.8899547567592779,
+          "core_6db_coverage": 0.901953556948028,
+          "longest_core_recovery_ms": 83.0
+        },
+        {
+          "id": "proposal-02",
+          "full_6db_coverage": 0.9681077961508544,
+          "core_6db_coverage": 0.9918013339308781,
+          "longest_core_recovery_ms": 5.0
+        },
+        {
+          "id": "proposal-03",
+          "full_6db_coverage": 0.6893442120115331,
+          "core_6db_coverage": 0.6939121693786517,
+          "longest_core_recovery_ms": 305.0
+        }
+      ],
+      "p95_ms": 27.147999999999996,
+      "render_margin_min_ms": 6.240167,
+      "gain_exact": true,
+      "max_gain_step": 0.010416030883789062
+    },
+    "candidate": {
+      "commands": 457,
+      "short_gaps": 10,
+      "five_ms_gaps": 3,
+      "short_gap_duration_ms": 316.0,
+      "target_rows": [
+        {
+          "id": "proposal-01",
+          "full_6db_coverage": 0.9690604642485113,
+          "core_6db_coverage": 0.983493325213545,
+          "longest_core_recovery_ms": 21.458333333333332
+        },
+        {
+          "id": "proposal-02",
+          "full_6db_coverage": 0.9741299274835019,
+          "core_6db_coverage": 0.9981282788073709,
+          "longest_core_recovery_ms": 1.4791666666666667
+        },
+        {
+          "id": "proposal-03",
+          "full_6db_coverage": 0.9737930188332005,
+          "core_6db_coverage": 0.9852233461079349,
+          "longest_core_recovery_ms": 19.5
+        }
+      ],
+      "p95_ms": 25.384199999999996,
+      "render_margin_min_ms": 9.725708,
+      "gain_exact": true,
+      "max_gain_step": 0.010416030883789062
+    }
+  },
+  "source_buffer_ms": 100,
+  "digital_fixed_output_delay_ms": 120,
+  "independent_evaluation": false,
+  "quality_accepted": false,
+  "hardware_worker_integrated": false
+}

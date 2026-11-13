@@ -1,0 +1,23 @@
+{
+  "schema": "hearlo-post-listening-regression-decision-v1",
+  "recorded_at": "2026-11-11T16:34:46.316065+00:00",
+  "feedback_sha256": "765e9491f77285af313481e76aa60b09053474825e4f34bd7c352b60ec618be8",
+  "model_sha256": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "original_training_protocol_sha256": "c34b6dec2e25583681fa4ff71ce6d1ea5a125a9a0ea15585c03f4f5db42b6299",
+  "original_train_evaluation_sha256": "cec4eb4416916c4b7ac9b0e4729f2ab7783bc4c8616c170d5f555f436fa19156",
+  "original_gate_passed": false,
+  "reason": "User reports fewer residuals, no noticed normal-word damage and natural overall transitions; still misses and occasional artifacts. Existing MVP authorization allows a fixed rejection screen, not automatic release.",
+  "posthoc_continuation": true,
+  "scope": "One evaluation of the frozen head on the existing exposed 50 Dev contexts; no fitting, model selection or threshold search.",
+  "stop_conditions": [
+    "Any lost baseline half-covered target",
+    "Any added known KEEP or protected-normal contact",
+    "Any synthetic-zero hit"
+  ],
+  "pass_action": "Eligible for isolated export/parity and deployment timing checks only; original gate remains failed and listening issues remain open.",
+  "fail_action": "Stop promotion; keep current Build21 and analyze the concrete regression without automatic retraining.",
+  "full_recording_listened_assumed": false,
+  "independent_blind_evaluation": false,
+  "quality_accepted": false,
+  "product_changed": false
+}

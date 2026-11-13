@@ -1,0 +1,1710 @@
+{
+  "passed": true,
+  "frames": 5561280,
+  "source_buffer_ms": 100,
+  "changed_from_audition_ranges_sec": [
+    [
+      24.975020833333332,
+      24.981020833333332
+    ]
+  ],
+  "changed_samples": 288,
+  "outside_accepted_intervals_changed_samples": 0,
+  "existing_331_contexts_known_normal_gain_changed_samples": 0,
+  "context_regression": [
+    {
+      "id": "0",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "1",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "2",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "3",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "4",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "5",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "6",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "7",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "8",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "9",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "10",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "11",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "12",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "13",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "14",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "15",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "16",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "17",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "18",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "19",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "20",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "21",
+      "changed_samples": 288,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "22",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "23",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "24",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "25",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "26",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "27",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "28",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "29",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "30",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "31",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "32",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "33",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "34",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "35",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "36",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "37",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "38",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "39",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "40",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "41",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "42",
+      "changed_samples": 288,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "43",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "44",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "45",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "46",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "47",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "48",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "49",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "50",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "51",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "52",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "53",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "54",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "55",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "56",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "57",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "58",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "59",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "60",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "61",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "62",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "63",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "64",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "65",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "66",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "67",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "68",
+      "changed_samples": 288,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "69",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "70",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "71",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "72",
+      "changed_samples": 288,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "73",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "74",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "75",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "76",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "77",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "78",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "79",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "80",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "81",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "82",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "83",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "84",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "85",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "86",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "87",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "88",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "89",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "90",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "91",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "92",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "93",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "94",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "95",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "96",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "97",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "98",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "99",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "100",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "101",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "102",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "103",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "104",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "105",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "106",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "107",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "108",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "109",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "110",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "111",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "112",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "113",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "114",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "115",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "116",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "117",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "118",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "119",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "120",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "121",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "122",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "123",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "124",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "125",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "126",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "127",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "128",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "129",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "130",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "131",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "132",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "133",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "134",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "135",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "136",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "137",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "138",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "139",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "140",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "141",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "142",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "143",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "144",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "145",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "146",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "147",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "148",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "149",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "150",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "151",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "152",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "153",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "154",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "155",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "156",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "157",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "158",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "159",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "160",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "161",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "162",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "163",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "164",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "165",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "166",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "167",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "168",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "169",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "170",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "171",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "172",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "173",
+      "changed_samples": 288,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "210",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "211",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "212",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "213",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "214",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "215",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "216",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "217",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "218",
+      "changed_samples": 288,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "219",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "220",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "221",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "222",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "223",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "224",
+      "changed_samples": 288,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "225",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "226",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "227",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "228",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "229",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "230",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "231",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "232",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "233",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "234",
+      "changed_samples": 288,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "235",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "236",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "237",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "238",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "239",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "240",
+      "changed_samples": 288,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "241",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "242",
+      "changed_samples": 864,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "243",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "244",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "245",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "246",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "247",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "248",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "249",
+      "changed_samples": 288,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "250",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "251",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "252",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "253",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "254",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "255",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "256",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "257",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "258",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "259",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "260",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "261",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "262",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "263",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "264",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "265",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "266",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "267",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "268",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "269",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "270",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "271",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "272",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "273",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "274",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "275",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "276",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "277",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "278",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "279",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "280",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "293",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "295",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "296",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "297",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "298",
+      "changed_samples": 288,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "299",
+      "changed_samples": 288,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "300",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "301",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "302",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "303",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "304",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "305",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "306",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "topup-002",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "topup-003",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "topup-004",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "topup-005",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "topup-006",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "topup-008",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "topup-009",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "topup-010",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "BAC009S0003W0121",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "BAC009S0003W0123",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "BAC009S0006W0121",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "BAC009S0006W0122",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "BAC009S0006W0123",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "BAC009S0007W0124",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "history-2",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "history-210",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "history-145",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "history-280",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "new-primary-001",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "new-primary-005",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "new-primary-006",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "new-primary-014",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "new-primary-017",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "zero6",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "292",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "175",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "191",
+      "changed_samples": 288,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "192",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "193",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "197",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "198",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "199",
+      "changed_samples": 288,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "200",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "201",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "202",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "203",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "204",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "205",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "206",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "207",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "208",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "209",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "285",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "287",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "289",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "290",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "291",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "294",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "179",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "182",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "187",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "281",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "282",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "283",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "284",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "286",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "288",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "174",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "176",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "177",
+      "changed_samples": 288,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "178",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "180",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "181",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "183",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "184",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "185",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "186",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "188",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "189",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "190",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "194",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "195",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    },
+    {
+      "id": "196",
+      "changed_samples": 0,
+      "known_normal_gain_changed_samples": 0
+    }
+  ],
+  "late_joins_unchanged": true,
+  "non_mute_envelopes": [
+    {
+      "qwen": false,
+      "strength": "gentle",
+      "same_command_envelope_exact": true
+    },
+    {
+      "qwen": false,
+      "strength": "strong",
+      "same_command_envelope_exact": true
+    },
+    {
+      "qwen": true,
+      "strength": "gentle",
+      "same_command_envelope_exact": true
+    },
+    {
+      "qwen": true,
+      "strength": "strong",
+      "same_command_envelope_exact": true
+    }
+  ],
+  "audio_sha256": "f4f18199517d9f25af10f01ce6f2c93411dd4cd1c00c3414eea5b3ac1462600a",
+  "model_sha256": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "quality_accepted": false,
+  "old_meeting_known_normal_gain_changed_samples": 0,
+  "native_product": {
+    "fixed_arrival_gain_exact": true,
+    "request_round_trip_p95_ms": 25.697399999999995,
+    "outside_accepted_intervals_changed_samples": 0,
+    "physical_latency_measured": false,
+    "requests": 5793,
+    "completed": 5793,
+    "accepted_spans": 419,
+    "backpressure_pauses": 0,
+    "silence_pauses": 0,
+    "fixed_output_delay_frames48": 5760
+  }
+}

@@ -1,27 +1,33 @@
 # Native Qwen trial
 
-Build20 offers this adapted experimental candidate alongside the existing Chinese
+Build22 offers this adapted experimental candidate alongside the existing Chinese
 lightweight detector. It does not run transcription or a text decoder. Both modes
 use the existing 100 ms source buffer, source mapping, gain envelopes, and
 original-audio recovery. Build18 Qwen strong uses the auditioned decibel-domain
 smoothstep; Qwen gentle and the lightweight model retain amplitude-domain fading.
-The selected curve and release travel with each decision and are recorded in the
-diagnostic timeline. Build20 also offers an explicit instant mute preset: it
-keeps model configuration identical to strong, replaces only accepted playback
-gain with zero, and preserves source duration. Selecting a model does not enable processing.
+The selected curve, attack and release travel with each decision and are recorded
+in the diagnostic timeline. The mute preset keeps model gain configuration
+identical to strong and uses zero playback gain with 3 ms amplitude edges inside
+accepted intervals. It preserves source duration. Selecting a model does not enable processing.
 
 - Qwen3-ASR-0.6B audio tower + projector, 186,376,192 parameters, F32 GGML Metal.
 - A locally adapted causal action head from
-  `qwen-single-head-anchored-v1/model.npz`, SHA256
-  `703fb6a8c990a05b5fc54157b995efe5974a33d9244b0c674c57355c0ed0c7e1`.
+  `qwen-b20-onset-adaptation-v1/model.npz`, SHA256
+  `44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df`.
   A single 143,048-parameter action head runs in ONNX Runtime CPU. Old and new
   human labels supervise actual product prefixes. Original-head soft targets
   constrain only unlabeled Train positions during fitting; the original head
   is absent at runtime, allowing recovery of previously missed targets.
   The threshold is unchanged. Known Dev KEEP prediction is 0 ms with the old
   20/24 targets retained; these exposed-set results are not general accuracy.
-- Fixed acceptance point `0.005040474721221557`, three 20 ms cells confirmed;
-  only the first two are submitted for attenuation. AnalysisFeed applies its
+  This head adds three confirmed B20 targets to the earlier joint training.
+  Listening found fewer residuals without noticed normal-word harm, but the
+  original unknown-boundary growth gate failed and remains recorded. Remaining
+  misses and short recovery artifacts are disclosed for this MVP trial.
+- Fixed acceptance point `0.005040474721221557`. Entry requires three 20 ms cells;
+  an adjacent accepted sound may continue when its first two cells still pass.
+  A gap or stream reset requires strict entry again. Only the first two cells
+  are submitted for attenuation. AnalysisFeed applies its
   FIR source-offset correction once. Gentle/strong use the existing −9/−18 dB.
 - Prefixes are limited to the observed part of each two-second block. Up to two
   completed past blocks supply causal head history. No future audio is read.
@@ -40,9 +46,13 @@ gain with zero, and preserves source duration. Selecting a model does not enable
 head, retaining the existing encoder/frontend. The default `minimum` mode
 preserves the Build16 exporter. Builds 17 and 18 use
 `build/models/qwen-single-head-b17`; Build18 does not retrain the head.
+Build22 uses `build/models/qwen-onset-adapted-b22`, the separately verified
+single-head export. Timely touching mute intervals now merge without expanding
+their union; late joins and real gaps retain bounded separate fades.
 No meeting audio goes into the app.
-`Tools/QwenTrial/verify.py` compares the native frontend, fixed public PCM clock,
-reference-model decisions and resets. These are port regressions, not a fresh
+`Tools/QwenTrial/verify.py` preserves the Build9 frontend/clock/decision port
+regression. Build21's confirmation parity and signal validation are in
+`build/reports/continuous-mute-build21-v1/`; these are not a fresh independent
 quality evaluation. The live product consumes immutable causal AnalysisFeed
 PCM; the older offline upsampler's last-16-sample prefix replacement is not a
 product input transformation.

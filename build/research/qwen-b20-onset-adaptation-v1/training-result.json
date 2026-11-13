@@ -1,0 +1,13 @@
+{
+  "completed": true,
+  "steps": 2000,
+  "seconds": 130.26396845800627,
+  "model_sha256": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "initial_head_sha256": "703fb6a8c990a05b5fc54157b995efe5974a33d9244b0c674c57355c0ed0c7e1",
+  "peak_rss_bytes": 2270412800,
+  "deployed_action_heads": 1,
+  "pool_unchanged": true,
+  "Dev_used_for_training": false,
+  "unknowns_used_as_human_labels": false,
+  "product_changed": false
+}

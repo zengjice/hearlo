@@ -142,7 +142,7 @@ int main(int argc,char** argv){
                     [decisions addObject:@{@"epoch":@(e.epoch),@"revision":@(e.revision),
                         @"source_start":@(e.start),@"source_end":@(e.end),@"captured_cursor":@(e.captured),
                         @"played_cursor":@(e.played),@"requested_gain":@(e.gain),
-                        @"status":@(statuses[static_cast<unsigned>(e.status)]),@"release_frames48":@(e.releaseFrames),
+                        @"status":@(statuses[static_cast<unsigned>(e.status)]),@"release_frames48":@(e.releaseFrames),@"attack_frames48":@(e.attackFrames),
                         @"gain_curve":e.instantMute ? @"instant" : e.decibelFade ? @"decibels" : @"amplitude"}];
                 }
                 const char* kinds[]={"request","reply","candidate"};

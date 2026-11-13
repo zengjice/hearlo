@@ -1,0 +1,20 @@
+{
+  "probe": "/Volumes/Inbox/Hearlo/experiments/qwen-render-deadline-v1/HearloDeferredReplay.app",
+  "change": "Analyze immediately; render halfway through the existing 20 ms output-queue period, retaining 10 ms scheduling margin.",
+  "callback_ms": 20,
+  "queue_prefill_ms": 20,
+  "source_buffer_ms": 100,
+  "fixed_digital_output_delay_ms": 120,
+  "render_defer_ms": 10,
+  "detector_and_weights_bitwise_unchanged": true,
+  "envelope_and_threshold_unchanged": true,
+  "hardware_used": false,
+  "cloud_used": false,
+  "product_modified": false,
+  "new_training": false,
+  "gate": "Identical full-meeting ordered commands; fewer short recovery gaps; no output deadline missed; native gain verified and known-normal regression.",
+  "scope": "20 ms callback scheduling prototype; device-worker integration and physical latency are not yet verified.",
+  "source_sha256": "abf58ade34b7d8d16230a83272d7929fcf955716a00bf8361b2a6640f54cd934",
+  "executable_sha256": "2200da38b0bc7748d2084791240f12f69f75c4b5b01fcf9cadfe522d68eb4eef",
+  "prior_attempt": "5 ms margin missed a render deadline; retained failure and enlarged scheduling reserve, not detector/quality tuning."
+}

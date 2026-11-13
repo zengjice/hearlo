@@ -1,0 +1,22 @@
+{
+  "schema": "hearlo-onset-full-feedback-v1",
+  "recorded_at": "2026-11-11T16:30:47.360263+00:00",
+  "package_sha256": "d45b54ac3f00303fec7702c1284e04222f761f267d30e5d2de173fe43cf057a4",
+  "model_sha256": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "audio_sha256": {
+    "original": "4b9a37323082e35c9fa2b32208994fffa2083f8af053830f3148c79f12f56b5f",
+    "baseline": "465467c84f45281ff4e18758594ad55e56b210749800d1a7e1d641a78e996794",
+    "candidate": "e9fc8f1561c754ef39693b8e1a3de71270674dd19125d3af91a6e0e6d2969029"
+  },
+  "source_zip_sha256": "a040df5d13c57372c4926bd96f1c60dc2bb37215b73e06cc1bcd22ca9500906e",
+  "filler": "less",
+  "normal_content": "no",
+  "transition": "natural",
+  "notes": "但是C还是有漏处理的，并且个别识别到的地方有一点点破音",
+  "listened": true,
+  "position_sec": 108.871866,
+  "independent_blind_evaluation": false,
+  "whole_recording_listened_assumed": false,
+  "quality_accepted": false,
+  "original_boundary_gate_failed": true
+}

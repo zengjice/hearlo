@@ -1,0 +1,71 @@
+{
+  "rows": [
+    {
+      "phase": "original",
+      "shift": -74975,
+      "commands": 465,
+      "targets": [
+        {
+          "id": "proposal-01",
+          "predicted_core_coverage": 1.0,
+          "below_threshold_positive_queries": 0
+        },
+        {
+          "id": "proposal-02",
+          "predicted_core_coverage": 1.0,
+          "below_threshold_positive_queries": 0
+        },
+        {
+          "id": "proposal-03",
+          "predicted_core_coverage": 1.0,
+          "below_threshold_positive_queries": 0
+        }
+      ]
+    },
+    {
+      "phase": "p0",
+      "shift": -96,
+      "commands": 419,
+      "targets": [
+        {
+          "id": "proposal-01",
+          "predicted_core_coverage": 0.9077228801743618,
+          "below_threshold_positive_queries": 5
+        },
+        {
+          "id": "proposal-02",
+          "predicted_core_coverage": 1.0,
+          "below_threshold_positive_queries": 0
+        },
+        {
+          "id": "proposal-03",
+          "predicted_core_coverage": 0.7117044669221587,
+          "below_threshold_positive_queries": 13
+        }
+      ]
+    },
+    {
+      "phase": "p1",
+      "shift": 47904,
+      "commands": 422,
+      "targets": [
+        {
+          "id": "proposal-01",
+          "predicted_core_coverage": 0.7384893988685716,
+          "below_threshold_positive_queries": 9
+        },
+        {
+          "id": "proposal-02",
+          "predicted_core_coverage": 1.0,
+          "below_threshold_positive_queries": 0
+        },
+        {
+          "id": "proposal-03",
+          "predicted_core_coverage": 0.9288308098259722,
+          "below_threshold_positive_queries": 3
+        }
+      ]
+    }
+  ],
+  "p0_matches_actual_419_intervals": true
+}

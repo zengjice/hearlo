@@ -1,0 +1,308 @@
+{
+  "schema": "hearlo-signal-artifact-inspection-v1",
+  "model_sha256": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "audio_sha256": "e9fc8f1561c754ef39693b8e1a3de71270674dd19125d3af91a6e0e6d2969029",
+  "exact_source_times_gain": true,
+  "finite_gain_within_zero_one": true,
+  "source_peak": 0.6278790235519409,
+  "output_peak": 0.6278790235519409,
+  "full_scale_clipped_output_samples": 0,
+  "gain_step_max": 0.010416030883789062,
+  "smoothstep_3ms_derivative_bound": 0.010416666666666666,
+  "gain_steps_exceeding_bound": 0,
+  "command_count": 465,
+  "start_clipped_by_play_cursor": 109,
+  "deep_intervals": 41,
+  "recoveries_at_most_100ms": [
+    {
+      "start_sec": 15.336520833333333,
+      "end_sec": 15.379520833333334,
+      "duration_ms": 43.0,
+      "max_gain": 1.0,
+      "source_peak": 0.00015858853294048458,
+      "output_peak": 0.00015186987002380192,
+      "modulation_step_peak": 1.523036073403615e-06,
+      "later_half": false
+    },
+    {
+      "start_sec": 15.436520833333333,
+      "end_sec": 15.4415,
+      "duration_ms": 4.979166666666667,
+      "max_gain": 1.0,
+      "source_peak": 0.00015981866454239935,
+      "output_peak": 0.00014635729894507676,
+      "modulation_step_peak": 1.320072704209807e-06,
+      "later_half": false
+    },
+    {
+      "start_sec": 22.256520833333333,
+      "end_sec": 22.2615,
+      "duration_ms": 4.979166666666667,
+      "max_gain": 1.0,
+      "source_peak": 0.1537632942199707,
+      "output_peak": 0.056515175849199295,
+      "modulation_step_peak": 0.00087162258707707,
+      "later_half": false
+    },
+    {
+      "start_sec": 24.336520833333335,
+      "end_sec": 24.359520833333335,
+      "duration_ms": 23.0,
+      "max_gain": 1.0,
+      "source_peak": 0.3894372880458832,
+      "output_peak": 0.3894372880458832,
+      "modulation_step_peak": 0.0035322057844417998,
+      "later_half": false
+    },
+    {
+      "start_sec": 24.536520833333334,
+      "end_sec": 24.559520833333334,
+      "duration_ms": 23.0,
+      "max_gain": 1.0,
+      "source_peak": 0.06561434268951416,
+      "output_peak": 0.06561434268951416,
+      "modulation_step_peak": 0.000221585651638323,
+      "later_half": false
+    },
+    {
+      "start_sec": 24.976520833333332,
+      "end_sec": 24.979520833333332,
+      "duration_ms": 3.0,
+      "max_gain": 1.0,
+      "source_peak": 0.07240700721740723,
+      "output_peak": 0.04308752343058586,
+      "modulation_step_peak": 0.0003757538542874528,
+      "later_half": false
+    },
+    {
+      "start_sec": 53.536520833333334,
+      "end_sec": 53.55952083333333,
+      "duration_ms": 23.0,
+      "max_gain": 1.0,
+      "source_peak": 0.00500088045373559,
+      "output_peak": 0.00500088045373559,
+      "modulation_step_peak": 3.134711442170923e-05,
+      "later_half": false
+    },
+    {
+      "start_sec": 56.396520833333334,
+      "end_sec": 56.4415,
+      "duration_ms": 44.979166666666664,
+      "max_gain": 1.0,
+      "source_peak": 0.40872493386268616,
+      "output_peak": 0.40872493386268616,
+      "modulation_step_peak": 0.0025441379142421283,
+      "later_half": false
+    },
+    {
+      "start_sec": 56.776520833333336,
+      "end_sec": 56.8415,
+      "duration_ms": 64.97916666666667,
+      "max_gain": 1.0,
+      "source_peak": 0.5638989806175232,
+      "output_peak": 0.5638989806175232,
+      "modulation_step_peak": 0.002548658916907698,
+      "later_half": false
+    },
+    {
+      "start_sec": 56.91652083333334,
+      "end_sec": 56.959520833333336,
+      "duration_ms": 43.0,
+      "max_gain": 1.0,
+      "source_peak": 0.18334488570690155,
+      "output_peak": 0.18334488570690155,
+      "modulation_step_peak": 0.000636575489966873,
+      "later_half": false
+    },
+    {
+      "start_sec": 73.95652083333333,
+      "end_sec": 74.03952083333333,
+      "duration_ms": 83.0,
+      "max_gain": 1.0,
+      "source_peak": 0.006459214258939028,
+      "output_peak": 0.006386674474924803,
+      "modulation_step_peak": 4.312965543565306e-05,
+      "later_half": true
+    },
+    {
+      "start_sec": 95.75652083333334,
+      "end_sec": 95.7615,
+      "duration_ms": 4.979166666666667,
+      "max_gain": 1.0,
+      "source_peak": 0.1356431096792221,
+      "output_peak": 0.09335917234420776,
+      "modulation_step_peak": 0.0010728228054635025,
+      "later_half": true
+    },
+    {
+      "start_sec": 95.79652083333333,
+      "end_sec": 95.87952083333333,
+      "duration_ms": 83.0,
+      "max_gain": 1.0,
+      "source_peak": 0.05546305701136589,
+      "output_peak": 0.05533440783619881,
+      "modulation_step_peak": 0.000473657693189411,
+      "later_half": true
+    },
+    {
+      "start_sec": 95.95652083333333,
+      "end_sec": 96.03952083333333,
+      "duration_ms": 83.0,
+      "max_gain": 1.0,
+      "source_peak": 0.016971439123153687,
+      "output_peak": 0.016971439123153687,
+      "modulation_step_peak": 9.141654369387853e-05,
+      "later_half": true
+    },
+    {
+      "start_sec": 96.11652083333334,
+      "end_sec": 96.1615,
+      "duration_ms": 44.979166666666664,
+      "max_gain": 1.0,
+      "source_peak": 0.005646700505167246,
+      "output_peak": 0.0053041791543364525,
+      "modulation_step_peak": 5.453359445428685e-05,
+      "later_half": true
+    },
+    {
+      "start_sec": 96.25652083333334,
+      "end_sec": 96.27952083333334,
+      "duration_ms": 23.0,
+      "max_gain": 1.0,
+      "source_peak": 0.5526374578475952,
+      "output_peak": 0.5526374578475952,
+      "modulation_step_peak": 0.001528082057465241,
+      "later_half": true
+    },
+    {
+      "start_sec": 96.43652083333333,
+      "end_sec": 96.4415,
+      "duration_ms": 4.979166666666667,
+      "max_gain": 1.0,
+      "source_peak": 0.36115995049476624,
+      "output_peak": 0.3403574824333191,
+      "modulation_step_peak": 0.0020411481306439327,
+      "later_half": true
+    },
+    {
+      "start_sec": 96.69652083333334,
+      "end_sec": 96.71952083333333,
+      "duration_ms": 23.0,
+      "max_gain": 1.0,
+      "source_peak": 0.10461432486772537,
+      "output_peak": 0.07814572006464005,
+      "modulation_step_peak": 0.0008346839846495868,
+      "later_half": true
+    }
+  ],
+  "later_half_edges_ranked": [
+    {
+      "start_sec": 96.44002083333334,
+      "end_sec": 96.44302083333334,
+      "peak_sec": 96.44066666666667,
+      "gain_step_peak": 0.010416030883789062,
+      "modulation_step_peak": 0.0020411481306439327,
+      "output_step_peak": 0.028979942202568054,
+      "later_half": true
+    },
+    {
+      "start_sec": 96.27804166666667,
+      "end_sec": 96.28104166666667,
+      "peak_sec": 96.27947916666666,
+      "gain_step_peak": 0.010416030883789062,
+      "modulation_step_peak": 0.001528082057465241,
+      "output_step_peak": 0.011901252903044224,
+      "later_half": true
+    },
+    {
+      "start_sec": 96.75502083333333,
+      "end_sec": 96.75802083333333,
+      "peak_sec": 96.75579166666667,
+      "gain_step_peak": 0.010416030883789062,
+      "modulation_step_peak": 0.00123916215547748,
+      "output_step_peak": 0.005771556869149208,
+      "later_half": true
+    },
+    {
+      "start_sec": 80.55804166666667,
+      "end_sec": 80.56104166666667,
+      "peak_sec": 80.559125,
+      "gain_step_peak": 0.010416030883789062,
+      "modulation_step_peak": 0.0011427525410461215,
+      "output_step_peak": 0.006722778081893921,
+      "later_half": true
+    },
+    {
+      "start_sec": 96.43502083333334,
+      "end_sec": 96.43802083333334,
+      "peak_sec": 96.436625,
+      "gain_step_peak": 0.010416030883789062,
+      "modulation_step_peak": 0.0011064916165062222,
+      "output_step_peak": 0.008889541029930115,
+      "later_half": true
+    },
+    {
+      "start_sec": 95.75502083333333,
+      "end_sec": 95.75802083333333,
+      "peak_sec": 95.75579166666667,
+      "gain_step_peak": 0.010416030883789062,
+      "modulation_step_peak": 0.0010728228054635025,
+      "output_step_peak": 0.011209818534553051,
+      "later_half": true
+    },
+    {
+      "start_sec": 74.55502083333333,
+      "end_sec": 74.55802083333333,
+      "peak_sec": 74.55691666666667,
+      "gain_step_peak": 0.010416030883789062,
+      "modulation_step_peak": 0.0009912358593950898,
+      "output_step_peak": 0.05500788241624832,
+      "later_half": true
+    },
+    {
+      "start_sec": 99.92002083333334,
+      "end_sec": 99.92302083333334,
+      "peak_sec": 99.92102083333333,
+      "gain_step_peak": 0.010416030883789062,
+      "modulation_step_peak": 0.0009901611055838089,
+      "output_step_peak": 0.007079768925905228,
+      "later_half": true
+    },
+    {
+      "start_sec": 96.69502083333333,
+      "end_sec": 96.69802083333333,
+      "peak_sec": 96.69602083333334,
+      "gain_step_peak": 0.010416030883789062,
+      "modulation_step_peak": 0.0008346839846495868,
+      "output_step_peak": 0.003588961437344551,
+      "later_half": true
+    },
+    {
+      "start_sec": 95.76002083333333,
+      "end_sec": 95.76302083333333,
+      "peak_sec": 95.76208333333334,
+      "gain_step_peak": 0.010416030883789062,
+      "modulation_step_peak": 0.0007339917733006907,
+      "output_step_peak": 0.004298795480281115,
+      "later_half": true
+    }
+  ],
+  "later_half_touching_commands_arriving_after_joint": [
+    {
+      "joint_sec": 95.75802083333333,
+      "arrival_after_joint_ms": 1.9791666666666667,
+      "previous_end_sec": 95.75802083333333,
+      "next_played_cursor_sec": 95.76
+    },
+    {
+      "joint_sec": 96.43802083333334,
+      "arrival_after_joint_ms": 1.9791666666666667,
+      "previous_end_sec": 96.43802083333334,
+      "next_played_cursor_sec": 96.44
+    }
+  ],
+  "scope": "Signal candidates only. Short gaps may contain normal content; amplitude metrics cannot confirm the reported audible artifact.",
+  "user_location": "Later portion, no exact timestamp",
+  "audio_changed": false,
+  "new_training": false
+}

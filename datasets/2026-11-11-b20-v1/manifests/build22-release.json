@@ -1,0 +1,13 @@
+{
+  "schema": "hearlo-trial-model-release-v1",
+  "build": 22,
+  "model_sha256": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "feedback_sha256": "765e9491f77285af313481e76aa60b09053474825e4f34bd7c352b60ec618be8",
+  "report": "build/reports/onset-adapted-build22-v1/RESULTS.md",
+  "delivery_sha256": "aa1a2138e3b23eed44ff02d1ba9e1168d6e02f417601197c637fc9312fe19093",
+  "original_training_gate_passed": false,
+  "quality_accepted": false,
+  "new_training": false,
+  "installed_automatically": false,
+  "source_buffer_ms": 100
+}

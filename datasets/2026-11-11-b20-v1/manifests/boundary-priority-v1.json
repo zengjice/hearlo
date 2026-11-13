@@ -1,0 +1,143 @@
+{
+  "schema": "hearlo-primary-boundary-reference-v1",
+  "package_sha256": "783c440805c8ea83e77e53c82e5294c6292592f83a4276b5d5eb840c1d329a9f",
+  "source_audio_sha256": "4b9a37323082e35c9fa2b32208994fffa2083f8af053830f3148c79f12f56b5f",
+  "source_rate": 48000,
+  "source_frames": 5561280,
+  "role": "diagnostic_boundary_reference_only",
+  "feedback_files": [
+    {
+      "file": "evidence/boundary-priority-v1/meeting-ec3c36aae8190c6aa3c31b86979c5c9d159a0d7d01daaa402668ba94183a7d40.json",
+      "sha256": "ec3c36aae8190c6aa3c31b86979c5c9d159a0d7d01daaa402668ba94183a7d40"
+    }
+  ],
+  "saved": {
+    "boundary-01": {
+      "id": "boundary-01",
+      "coverage": "partial",
+      "listened": true,
+      "annotations": [
+        {
+          "id": "proposal-01",
+          "start": 1788386,
+          "end": 1852705,
+          "label": "weaken",
+          "origin": "model_proposal",
+          "prior_content_confirmed": false,
+          "note": "由 2 个相邻静音片段合并成可编辑建议；空隙不是已确认填充音。请核起止和内容。"
+        }
+      ],
+      "note": "",
+      "feedback_file": "meeting-ec3c36aae8190c6aa3c31b86979c5c9d159a0d7d01daaa402668ba94183a7d40.json",
+      "saved_at": "2026-11-11T14:25:57.575Z"
+    },
+    "boundary-02": {
+      "id": "boundary-02",
+      "coverage": "partial",
+      "listened": true,
+      "annotations": [
+        {
+          "id": "proposal-02",
+          "start": 2575585,
+          "end": 2615438,
+          "label": "weaken",
+          "origin": "model_proposal",
+          "prior_content_confirmed": false,
+          "note": "由 3 个相邻静音片段合并成可编辑建议；空隙不是已确认填充音。请核起止和内容。"
+        }
+      ],
+      "note": "",
+      "feedback_file": "meeting-ec3c36aae8190c6aa3c31b86979c5c9d159a0d7d01daaa402668ba94183a7d40.json",
+      "saved_at": "2026-11-11T14:25:57.575Z"
+    },
+    "boundary-03": {
+      "id": "boundary-03",
+      "coverage": "partial",
+      "listened": true,
+      "annotations": [
+        {
+          "id": "proposal-03",
+          "start": 3039360,
+          "end": 3120865,
+          "label": "weaken",
+          "origin": "model_proposal",
+          "prior_content_confirmed": false,
+          "note": "由 7 个相邻静音片段合并成可编辑建议；空隙不是已确认填充音。请核起止和内容。"
+        }
+      ],
+      "note": "",
+      "feedback_file": "meeting-ec3c36aae8190c6aa3c31b86979c5c9d159a0d7d01daaa402668ba94183a7d40.json",
+      "saved_at": "2026-11-11T14:25:57.575Z"
+    }
+  },
+  "supervision": {
+    "schema": "hearlo-source-supervision-v1",
+    "package_sha256": "783c440805c8ea83e77e53c82e5294c6292592f83a4276b5d5eb840c1d329a9f",
+    "source_id": "07B63F3C",
+    "source_rate": 48000,
+    "source_frames": 5561280,
+    "role": "diagnostic_boundary_reference_only",
+    "all_segments_checked": false,
+    "known_seconds": {
+      "weaken": 3.748270833333333,
+      "keep": 0.0,
+      "unknown": 112.11172916666666
+    },
+    "ranges": [
+      {
+        "start": 0,
+        "end": 1789346,
+        "label": "unknown"
+      },
+      {
+        "start": 1789346,
+        "end": 1851745,
+        "label": "weaken"
+      },
+      {
+        "start": 1851745,
+        "end": 1900705,
+        "label": "unknown"
+      },
+      {
+        "start": 1900705,
+        "end": 2576545,
+        "label": "unknown"
+      },
+      {
+        "start": 2576545,
+        "end": 2614478,
+        "label": "weaken"
+      },
+      {
+        "start": 2614478,
+        "end": 2668705,
+        "label": "unknown"
+      },
+      {
+        "start": 2668705,
+        "end": 3040320,
+        "label": "unknown"
+      },
+      {
+        "start": 3040320,
+        "end": 3119905,
+        "label": "weaken"
+      },
+      {
+        "start": 3119905,
+        "end": 3168865,
+        "label": "unknown"
+      },
+      {
+        "start": 3168865,
+        "end": 5561280,
+        "label": "unknown"
+      }
+    ],
+    "training_gate": false,
+    "training_started": false
+  },
+  "training_started": false,
+  "independent_blind_test": false
+}

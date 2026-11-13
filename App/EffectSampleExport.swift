@@ -80,7 +80,7 @@ enum EffectSampleExport {
         original.wav / processed.wav：逐采样对齐的原声与实际弱化后声音，48kHz立体声。
         device-output.wav：重采样、声道混合后送往设备的数字音频，独立时间轴；不是麦克风回录。
         gain.f32：与前两份音频对齐的逐帧实际线性增益（小端Float32），不是目标档位。
-        timeline.json：模型请求/返回/候选、播放端接受/过期/拒绝、文件与源时间轴对应；gain_curve=instant且requested_gain=0表示直接静音。
+        timeline.json：模型请求/返回/候选、播放端接受/过期/拒绝、文件与源时间轴对应；Build21起记录attack_frames48和release_frames48。静音为amplitude曲线和零目标增益，两端各3ms；旧包instant表示无渐变的直接静音。
         控制位编码以manifest的control_encoding和control_encoding_version为准：Build20起revision右移4位，新增mute位，旧包仍按原编码解析。
         manifest.json：模型标识、采样格式、时钟、首尾状态、切换记录、完整性与音频SHA256。
         diagnostics.json：导出时的普通运行诊断；采样时状态请以manifest为准。

@@ -160,7 +160,7 @@ private struct ProcessingModePicker: View {
         }
         .pickerStyle(.segmented)
         .disabled(!model.canChangeProcessingMode)
-        Text("轻柔、强力会降低音量；静音将命中区间直接变成无声，保留时长，不拼接后面的语音。")
+        Text("轻柔、强力会降低音量；静音在命中区间两端短暂过渡后变成无声，保留时长，不拼接后面的语音。")
             .font(.caption).foregroundStyle(.secondary)
             .fixedSize(horizontal: false, vertical: true)
     }

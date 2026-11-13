@@ -1,5 +1,6 @@
 #pragma once
 #include "../AcousticDecisionPolicy.hpp"
+#include "QwenConfirmation.hpp"
 #include <array>
 #include <cstdint>
 #include <map>
@@ -26,7 +27,7 @@ private:
 // Analysis service only: one frozen audio encoder on Metal, one CPU action head.
 class QwenDetector {
 public:
-    static constexpr double acceptancePoint = 0.005040474721221557;
+    static constexpr double acceptancePoint = QwenConfirmation::acceptancePoint;
     QwenDetector(const std::string& directory, float gain);
     void configure(float gain);
     void reset(uint64_t firstSample);
@@ -43,6 +44,7 @@ private:
     std::unique_ptr<void, void(*)(void*)> encoder_;
     std::vector<float> pcm_;
     std::map<int64_t, std::vector<float>> history_;
+    QwenConfirmation confirmation_;
     uint64_t origin_ = 0, samples_ = 0;
     float gain_ = 1;
 };

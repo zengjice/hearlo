@@ -1,0 +1,26 @@
+{
+  "rows": [
+    {
+      "id": "proposal-01",
+      "previous_listened_frozen_arrival_coverage_6db": 0.9839705219297564,
+      "build22_actual_native_coverage_6db": 0.8414465399026726,
+      "same_native_predictions_zero_cost_coverage_6db": 0.8899547567592779
+    },
+    {
+      "id": "proposal-02",
+      "previous_listened_frozen_arrival_coverage_6db": 1.0,
+      "build22_actual_native_coverage_6db": 0.9440192708202645,
+      "same_native_predictions_zero_cost_coverage_6db": 0.9741299274835019
+    },
+    {
+      "id": "proposal-03",
+      "previous_listened_frozen_arrival_coverage_6db": 0.9991166186123551,
+      "build22_actual_native_coverage_6db": 0.6531133059321514,
+      "same_native_predictions_zero_cost_coverage_6db": 0.6981780258879823
+    }
+  ],
+  "scope": "Same three Train intervals, distinct stream phase between previous audition and actual Build22. Actual versus zero-cost uses identical native predictions. Zero-cost is diagnostic, not deployment performance.",
+  "source_buffer_ms": 100,
+  "training": false,
+  "quality_accepted": false
+}

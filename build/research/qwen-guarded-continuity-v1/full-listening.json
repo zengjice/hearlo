@@ -1,0 +1,88 @@
+{
+  "schema": "hearlo-guarded-continuity-audition-v1",
+  "duration_sec": 115.86,
+  "audio": {
+    "original": {
+      "path": "build/reports/meeting-07b63f3c-b20-v1/data/audio/original.wav",
+      "sha256": "4b9a37323082e35c9fa2b32208994fffa2083f8af053830f3148c79f12f56b5f",
+      "frames": 5561280,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    "baseline": {
+      "path": "build/research/qwen-render-deadline-v1/data/optimized-full.wav",
+      "sha256": "5d021db2c3544790832096c270029ce249478df4f542a1601e36fe3f4d616cd4",
+      "frames": 5561280,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    "candidate": {
+      "path": "build/research/qwen-guarded-continuity-v1/data/optimized-full.wav",
+      "sha256": "287f6403974f8dfb32374d2ed36a129062a47b7f3bf958bb21aed4639bd7ce4b",
+      "frames": 5561280,
+      "sample_rate": 48000,
+      "channels": 2
+    }
+  },
+  "segments": [
+    {
+      "index": 1,
+      "start_sec": 0.0,
+      "end_sec": 18.02
+    },
+    {
+      "index": 2,
+      "start_sec": 18.02,
+      "end_sec": 36.02
+    },
+    {
+      "index": 3,
+      "start_sec": 36.02,
+      "end_sec": 54.04
+    },
+    {
+      "index": 4,
+      "start_sec": 54.04,
+      "end_sec": 72.06
+    },
+    {
+      "index": 5,
+      "start_sec": 72.06,
+      "end_sec": 90.06
+    },
+    {
+      "index": 6,
+      "start_sec": 90.06,
+      "end_sec": 108.1
+    },
+    {
+      "index": 7,
+      "start_sec": 108.1,
+      "end_sec": 115.86
+    }
+  ],
+  "model_sha256": "55cd44aa75a358c002bfe4c4fb437dd77c878014c638a1bf82c723900e4df348",
+  "model_hash_artifact": "two-head ONNX",
+  "entry_head_npz_sha256": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "continuation_head_npz_sha256": "c094dc628e244f7033354c7b36776671da99fa46382699c836ce25df1c390b4e",
+  "source_zip_sha256": "a040df5d13c57372c4926bd96f1c60dc2bb37215b73e06cc1bcd22ca9500906e",
+  "native_trace_sha256": "6d1319802b06880494f6bf32cb9e368cde193bf8d93fae1fb13cb5056a661994",
+  "native_gain_sha256": "edbeafc7f7681398569ee81a2f46b3f1d32416adb7146ef09cd99f6e2246eebf",
+  "deployed_action_heads": 2,
+  "shared_gpu_encoders": 1,
+  "source_buffer_ms": 100,
+  "fixed_digital_output_delay_ms": 120,
+  "render_defer_ms": 10,
+  "trained_on_this_source": true,
+  "new_training": true,
+  "quality_accepted": false,
+  "independent_blind_evaluation": false,
+  "limited_audition_gate_passed": true,
+  "single_head_dev_gate_passed": false,
+  "unseen_phase_boundary_gate_passed": false,
+  "heldout_origin_tail_growth_ms": 60,
+  "source_times_native_gain_exact": true,
+  "normalization": false,
+  "duration_changed": false,
+  "scope": "A original; B last listened scheduling prototype; C original strict-entry head with adapted adjacent-continuation head. One shared F32 Metal encoder, unchanged render prototype and 3ms in-span edges. Not an installer or hardware-worker integration."
+}

@@ -4,6 +4,7 @@ let pack,states=[],index=0,selected=null,view=[0,1],buffer,context,playing,playT
 let key,dirty={},revision=0,adding=false,drag=null;
 const segment=()=>pack.segments[index], state=()=>states[index];
 const active=()=>state().annotations.find(a=>a.id===selected);
+const boundaryReview=()=>pack?.role==='diagnostic_boundary_reference_only';
 function message(text,error=false){$('status').textContent=text;$('status').className=error?'error':'';}
 function stop(){++playToken;if(playing){playing.stop();playing=null;}}
 function persist(){
@@ -20,7 +21,7 @@ function stats(){
   $('stats').textContent=`共 ${states.length} 段 · 检查完整 ${complete} · 只确认范围 ${partial} · 待检查 ${states.length-complete-partial}`;
   const nav=$('segments');nav.replaceChildren();
   states.forEach((s,i)=>{const b=document.createElement('button');b.textContent=`${i+1}${s.coverage==='complete'?' ✓':s.coverage==='partial'?' ◐':''}`;b.className=i===index?'current':'';b.onclick=()=>navigate(i);nav.append(b);});
-  if(pack){$('coverage').textContent={unreviewed:'本段待确认：机器建议和未确认修改暂不进入训练标签。',partial:'已确认所标范围；其余声音保持不确定。',complete:'已检查完整；未圈出内容为保留，明确不确定范围仍跳过。'}[state().coverage];}
+  if(pack){$('coverage').textContent=(boundaryReview()?{unreviewed:'这一处还没确认。彩色框可拖动修改。',partial:'已确认这些范围；请保存到本机。',complete:'这一段已确认。'}:{unreviewed:'本段待确认：机器建议和未确认修改暂不进入训练标签。',partial:'已确认所标范围；其余声音保持不确定。',complete:'已检查完整；未圈出内容为保留，明确不确定范围仍跳过。'})[state().coverage];}
 }
 function navigate(i){stop();index=Math.max(0,Math.min(states.length-1,i));selected=null;adding=false;render();persist();}
 function render(){
@@ -40,7 +41,7 @@ function renderRanges(){
     const note=document.createElement('span');note.className='muted';note.textContent=a.prior_content_confirmed?'已有人工内容确认':a.origin==='cloud_coarse_proposal'?'粗略位置建议':a.origin==='user'?'手动标记':'模型位置建议';
     const choose=()=>{stop();selected=a.id;renderRanges();draw();};
     const controls=document.createElement('div');controls.className='row';
-    const listen=document.createElement('button');listen.className='primary range-play';listen.textContent='▶ 只听这段';listen.disabled=!buffer;
+    const listen=document.createElement('button');listen.className='primary range-play';listen.textContent=boundaryReview()?'② 只听彩色框内':'▶ 只听这段';listen.disabled=!buffer;
     listen.onclick=()=>{choose();play(a.start,a.end);};
     const nearby=document.createElement('button');nearby.className='range-context';nearby.textContent='听前后文';nearby.disabled=!buffer;
     nearby.onclick=()=>{choose();play(Math.max(0,a.start-pack.source_rate),Math.min(pack.source_frames,a.end+pack.source_rate));};
@@ -51,6 +52,10 @@ function renderRanges(){
 }
 function updateEditor(){
   const a=active();$('editor').hidden=!a;$('mode').textContent=adding?'正在新增：在波形上拖动选择，完成后可改标签。':'';
+  $('play-before').disabled=!buffer||!a||a.start===0;
+  $('play-target').disabled=!buffer||!a;
+  $('play-after').disabled=!buffer||!a||a.end===pack.source_frames;
+  $('partition-times').textContent=a?`前文 ${(Math.max(0,a.start-pack.source_rate)/pack.source_rate).toFixed(3)}–${(a.start/pack.source_rate).toFixed(3)}s ｜ 选中 ${(a.start/pack.source_rate).toFixed(3)}–${(a.end/pack.source_rate).toFixed(3)}s ｜ 后文 ${(a.end/pack.source_rate).toFixed(3)}–${(Math.min(pack.source_frames,a.end+pack.source_rate)/pack.source_rate).toFixed(3)}s`:'先选择波形中的一个范围。';
   if(!a)return;
   $('label').value=a.label;$('start').value=(a.start/pack.source_rate).toFixed(3);$('end').value=(a.end/pack.source_rate).toFixed(3);$('range-note').value=a.note||'';
   $('origin').textContent=a.prior_content_confirmed?'此处已有你的内容确认。范围有问题可微调；修改后需重新确认本段。':'这只是建议范围。请听音决定标签与边界，不确定可以保留为跳过。';
@@ -115,6 +120,19 @@ async function init(){
   if(pack.review_intro)$('review-intro').textContent=pack.review_intro;
   $('review-source').textContent=`本页 ${pack.segments.length} 段；已有 ${pack.initial_prior_content_count||0} 条人工内容确认，其余为待核对建议。先停止 Hearlo 接入。本页不录音、不上传，直接保存到本机。`;
   if(pack.usage_intro)$('review-usage').textContent=pack.usage_intro;
+  if(boundaryReview()){
+    $('review-intro').textContent='这页请你指出填充音的准确范围，帮助判断哪里留了残音、哪里夹了正常字。共3处，可以先做第1处。';
+    $('boundary-help').hidden=false;
+    $('play-core').textContent='① 听整句原声';
+    $('range-help').textContent='先听原声，再用波形下方的“只听前文 / 只听选中范围 / 只听后文”分别检查两端。“听前后文”用于连起来听。';
+    $('label').options[0].textContent='这是要处理的呃／额';
+    $('label').options[1].textContent='这是正常内容，应保留';
+    $('label').options[2].textContent='我不确定';
+    $('complete').hidden=true;
+    $('partial').textContent='确认以上范围';$('partial').classList.add('primary');
+    $('save').textContent='保存到本机';
+    $('confirmation-hint').textContent='微调后点“确认以上范围”，最后点“保存到本机”。可以只做一处就保存；其他声音不会自动被标为正常。';
+  }
   let restored={};try{restored=JSON.parse(localStorage.getItem(key)||'{}');}catch{}
   dirty=restored.dirty||{};revision=restored.revision||0;index=Math.max(0,Math.min(pack.segments.length-1,restored.index||0));
   states=pack.segments.map(s=>dirty[s.id]?.state||meetingInitial(s,data.saved[s.id]));states.forEach((s,i)=>meetingValidate(s,pack.segments[i]));
@@ -132,7 +150,9 @@ $('play-after').onclick=()=>{const a=active();if(a)play(a.end,Math.min(pack.sour
 $('label').onchange=()=>changeSelected({label:$('label').value});
 $('range-note').oninput=()=>{const a=active();if(a){a.note=$('range-note').value;touch();}};
 $('segment-note').oninput=()=>{state().note=$('segment-note').value;touch();};
-$('apply-range').onclick=()=>changeSelected({start:Math.round(Number($('start').value)*pack.source_rate),end:Math.round(Number($('end').value)*pack.source_rate)});
+function applyRangeInputs(){changeSelected({start:Math.round(Number($('start').value)*pack.source_rate),end:Math.round(Number($('end').value)*pack.source_rate)});}
+$('apply-range').onclick=applyRangeInputs;
+$('start').onchange=applyRangeInputs;$('end').onchange=applyRangeInputs;
 document.querySelectorAll('[data-edge]').forEach(b=>b.onclick=()=>{const a=active();if(a)changeSelected({[b.dataset.edge]:a[b.dataset.edge]+Number(b.dataset.delta)*Math.round(.02*pack.source_rate)});});
 $('delete').onclick=()=>{if(!active())return;stop();edit(state().annotations.filter(a=>a.id!==selected));selected=null;renderRanges();draw();};
 $('add').onclick=()=>{stop();adding=!adding;updateEditor();};

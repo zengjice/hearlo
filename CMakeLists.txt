@@ -3,7 +3,7 @@ if(NOT CMAKE_OSX_DEPLOYMENT_TARGET)
     set(CMAKE_OSX_DEPLOYMENT_TARGET "14.0" CACHE STRING "Minimum macOS version" FORCE)
 endif()
 project(Hearlo VERSION 0.2.0 LANGUAGES C CXX OBJCXX)
-set(HEARLO_BUILD_NUMBER 20)
+set(HEARLO_BUILD_NUMBER 22)
 
 if(NOT APPLE)
     message(FATAL_ERROR "Hearlo requires macOS and the Core Audio SDK")
@@ -91,6 +91,11 @@ add_executable(acoustic-decision-policy-tests Tests/AcousticDecisionPolicyTests.
 target_include_directories(acoustic-decision-policy-tests PRIVATE Detector)
 target_compile_options(acoustic-decision-policy-tests PRIVATE -Wall -Wextra -Werror)
 add_test(NAME acoustic-decision-policy COMMAND acoustic-decision-policy-tests)
+
+add_executable(qwen-confirmation-tests Tests/QwenConfirmationTests.cpp)
+target_include_directories(qwen-confirmation-tests PRIVATE Detector)
+target_compile_options(qwen-confirmation-tests PRIVATE -Wall -Wextra -Werror)
+add_test(NAME qwen-confirmation COMMAND qwen-confirmation-tests)
 
 add_executable(detector-packet-buffer-tests Tests/DetectorPacketBufferTests.cpp)
 target_include_directories(detector-packet-buffer-tests PRIVATE Detector)

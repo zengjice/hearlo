@@ -1,0 +1,60 @@
+{
+  "passed_native_gain_roundtrip": true,
+  "by_target": [
+    {
+      "id": "proposal-01",
+      "before": {
+        "new_deep_ms": 0.0,
+        "new_deep_ranges_sec": []
+      },
+      "after": {
+        "new_deep_ms": 60.0,
+        "new_deep_ranges_sec": [
+          [
+            38.636520833333336,
+            38.69652083333333
+          ]
+        ]
+      }
+    },
+    {
+      "id": "proposal-02",
+      "before": {
+        "new_deep_ms": 98.5,
+        "new_deep_ranges_sec": [
+          [
+            53.55952083333333,
+            53.65802083333333
+          ]
+        ]
+      },
+      "after": {
+        "new_deep_ms": 20.0,
+        "new_deep_ranges_sec": [
+          [
+            54.59652083333334,
+            54.61652083333333
+          ]
+        ]
+      }
+    },
+    {
+      "id": "proposal-03",
+      "before": {
+        "new_deep_ms": 0.0,
+        "new_deep_ranges_sec": []
+      },
+      "after": {
+        "new_deep_ms": 0.0,
+        "new_deep_ranges_sec": []
+      }
+    }
+  ],
+  "new_deep_within_reviewed_targets_ms": 530.4791666666666,
+  "new_deep_outside_reviewed_targets_ms": 664.5208333333334,
+  "scope": "Outside reviewed targets is UNKNOWN, not proven normal speech; no threshold/checkpoint rerun",
+  "candidate_model_sha256": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "frozen_gate_failed": true,
+  "Dev_run": false,
+  "deployment_exported": false
+}

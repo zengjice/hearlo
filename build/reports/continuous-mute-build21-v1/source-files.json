@@ -1,0 +1,13 @@
+{
+  "Detector/Qwen/QwenConfirmation.hpp": "2825126d7af909318ce942bc83c3a96e18d2d3f44c127d338791282e4dd4a9c6",
+  "Detector/Qwen/QwenDetector.cpp": "c552592955f1ea3a8a7384b4566cd2950da996da99796bc29b1da39adff7339e",
+  "Detector/DetectorPipeline.cpp": "3813be5f05d59cd9ce51cd3835e29225f0b7448e6492e3006a2fbe803f863f1d",
+  "Shared/ProcessingStrength.hpp": "93c36660ea5a2eba238dc74337c17e0055e0b9956bfa3b07207a89202ea6fcfa",
+  "AudioCore/DelayLine.cpp": "09441cb9de1b144e1aea4a7732fd4eb4e6d7651176763fcd8be15f5947c51a95",
+  "AudioCore/ReplayCAPI.cpp": "212712ed68399046c04c672dcdefe0a3c1ed7beaff1795aac56f88ede749c7db",
+  "Tools/AudioProbe/EffectSampleWriter.hpp": "2c67df445cb02923406db2d9b1f3b945f5458519842469a75a7925c5a55d6074",
+  "Tools/AudioProbe/main.mm": "0b7aa6201fa7b4298e2b06dd07d4e3b7703d449c388d8f386493e4e32cf64052",
+  "App/HearloApp.swift": "458e9d838d43397a82fae43272a002097dad692e27a9005e0ddd9e6c72b7689d",
+  "App/EffectSampleExport.swift": "d49cdaefd637bc9d065b53deb3ee68b07c4e588cb05262889f7a2e6db58b0884",
+  "CMakeLists.txt": "6ac0832a848ac7326d1c2d79698bff19628be4fc7fbc4d3278f2cbe9db996a25"
+}

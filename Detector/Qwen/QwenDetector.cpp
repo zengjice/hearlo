@@ -114,7 +114,7 @@ QwenDetector::QwenDetector(const std::string& directory,float gain)
 void QwenDetector::configure(float gain) {
     require(std::isfinite(gain)&&gain>0&&gain<=1,"Invalid Qwen gain"); gain_=gain;
 }
-void QwenDetector::reset(uint64_t firstSample) { origin_=firstSample;samples_=0;pcm_.clear();history_.clear(); }
+void QwenDetector::reset(uint64_t firstSample) { origin_=firstSample;samples_=0;pcm_.clear();history_.clear();confirmation_.reset(); }
 const char* QwenDetector::backend() const { return hearlo_ggml_backend(encoder_.get()); }
 int64_t QwenDetector::ready(int64_t cell) {
     require(cell>=0,"Invalid Qwen cell");
@@ -163,13 +163,15 @@ QwenBatch QwenDetector::process(const float* input,uint32_t count) {
         const auto* logits=output[0].GetTensorData<float>();
         for(auto cell:cells) {
             require(result.count<result.frames.size(),"Qwen command limit exceeded");
-            auto& frame=result.frames[result.count++];frame.cell=cell;frame.probability=1;
+            auto& frame=result.frames[result.count++];frame.cell=cell;
+            std::array<double,3> probabilities{};
             for(auto k=cell-2;k<=cell;++k) {
                 const auto j=2*(index(k)-4*first);
                 const double difference=double(logits[j+1])-double(logits[j]);
                 require(std::isfinite(difference),"Non-finite Qwen output");
-                frame.probability=std::min(frame.probability,1/(1+std::exp(-difference)));
+                probabilities[k-(cell-2)]=1/(1+std::exp(-difference));
             }
+            frame.probability=confirmation_.observe(cell,probabilities);
             if(frame.probability>=acceptancePoint) frame.span=DetectorSpan{origin_+uint64_t((cell-2)*320),origin_+uint64_t(cell*320),gain_};
         }
         if(pcm_.size()==32000) history_[block]=std::move(current);

@@ -1,0 +1,7 @@
+{
+  "expected_failure": true,
+  "test": "touchingMuteEnvelopes",
+  "message": "Timely touching mute intervals must match one uninterrupted interval",
+  "baseline_library": "/Volumes/Inbox/Hearlo/build/gravtice-continuous-mute-b21/libHearloAudioCore.a",
+  "exit_code": 1
+}

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": [
+    "original range seeking",
+    "baseline range seeking",
+    "candidate range seeking",
+    "foreign origin rejected",
+    "wrong package rejected",
+    "unanswered transition rejected",
+    "unlistened rejected",
+    "bound feedback saved in isolated temporary directory"
+  ],
+  "formal_human_feedback_written": false
+}

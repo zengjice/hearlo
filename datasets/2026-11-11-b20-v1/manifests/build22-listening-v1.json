@@ -1,0 +1,22 @@
+{
+  "schema": "hearlo-build22-listening-resolution-v1",
+  "build": 22,
+  "feedback_sha256": "cf2c5a722cb4c1e900654770625ab30ed2d5f4587cb82e83eb4d07900769c80c",
+  "feedback_file": "build/reports/onset-adapted-build22-v1/full-feedback/cf2c5a722cb4c1e900654770625ab30ed2d5f4587cb82e83eb4d07900769c80c.json",
+  "source_zip_sha256": "a040df5d13c57372c4926bd96f1c60dc2bb37215b73e06cc1bcd22ca9500906e",
+  "audio_sha256": {
+    "original": "4b9a37323082e35c9fa2b32208994fffa2083f8af053830f3148c79f12f56b5f",
+    "baseline": "e9fc8f1561c754ef39693b8e1a3de71270674dd19125d3af91a6e0e6d2969029",
+    "candidate": "e0b3e668280a5d1a1a0e2a4bb256b9385057f74f81d348a6d738124c88daaaf2"
+  },
+  "filler": "less",
+  "normal_content": "no",
+  "transition": null,
+  "notes": "C还是有些地方有震音，“额”的震音",
+  "decision": "Keep Build22 trial benefit; audible filler tremor unresolved. Prioritize timing/continuity diagnosis before retraining or fade expansion.",
+  "timing_audit": "build/reports/onset-adapted-build22-v1/feedback-timing-audit.json",
+  "new_training_labels": false,
+  "whole_recording_listened_assumed": false,
+  "independent_blind_evaluation": false,
+  "quality_accepted": false
+}

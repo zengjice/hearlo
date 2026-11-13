@@ -1,0 +1,1702 @@
+{
+  "passed": true,
+  "results": {
+    "baseline": {
+      "p95_ms": 25.697399999999995,
+      "short_recovery_gaps": 83,
+      "five_ms_gaps": 71,
+      "recovery_duration_ms": 853.0,
+      "commands": 419,
+      "target_6db_coverage": [
+        0.8414465399026726,
+        0.9440192708202645,
+        0.6531133059321514
+      ],
+      "native_gain_exact": true,
+      "trace_sha256": "a54a25a2fea24f3acd8ee8d887158420087784d6d2eaf91b0feea66779afc826"
+    },
+    "deferred": {
+      "p95_ms": 27.147999999999996,
+      "short_recovery_gaps": 21,
+      "five_ms_gaps": 10,
+      "recovery_duration_ms": 523.0,
+      "commands": 419,
+      "target_6db_coverage": [
+        0.8899547567592779,
+        0.9681077961508544,
+        0.6893442120115331
+      ],
+      "native_gain_exact": true,
+      "trace_sha256": "da1f449359f55430dc32ee677cc17c5e9e8258b9a2818119bfcbcef8cc3f5654"
+    }
+  },
+  "full_meeting_ordered_intervals_exact": true,
+  "short_gap_reduction": 62,
+  "render_margin_min_ms": 6.240167,
+  "render_work_max_ms": 0.171875,
+  "known_keep_predicted_samples": 0,
+  "old_meeting_known_keep_predicted_samples": 0,
+  "existing_protected_predicted_samples": 30720,
+  "regression_contexts": 331,
+  "protection": [
+    {
+      "id": "0",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "1",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "2",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "3",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "4",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "5",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "6",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "7",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "8",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "9",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "10",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "11",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "12",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "13",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "14",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "15",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "16",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "17",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "18",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "19",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "20",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "21",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "22",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "23",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "24",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "25",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "26",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "27",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "28",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "29",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "30",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "31",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "32",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "33",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "34",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "35",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "36",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "37",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "38",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "39",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "40",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "41",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "42",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "43",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "44",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "45",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "46",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "47",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "48",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "49",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "50",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "51",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "52",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "53",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "54",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "55",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "56",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "57",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "58",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "59",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "60",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "61",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "62",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "63",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "64",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "65",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "66",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "67",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "68",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "69",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "70",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "71",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "72",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "73",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "74",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "75",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "76",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "77",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "78",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "79",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "80",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "81",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "82",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "83",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "84",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "85",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "86",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "87",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "88",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "89",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "90",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "91",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "92",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "93",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "94",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "95",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "96",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "97",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "98",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "99",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "100",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "101",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "102",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "103",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "104",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "105",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "106",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "107",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "108",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "109",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "110",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "111",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "112",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "113",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "114",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "115",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "116",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "117",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "118",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "119",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "120",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "121",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "122",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "123",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "124",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "125",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "126",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "127",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "128",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "129",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "130",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "131",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "132",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "133",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "134",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "135",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "136",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "137",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "138",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "139",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "140",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "141",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "142",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "143",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "144",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "145",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "146",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "147",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "148",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "149",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "150",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "151",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "152",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "153",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "154",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "155",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "156",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "157",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "158",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "159",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "160",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "161",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "162",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "163",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "164",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "165",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "166",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "167",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "168",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "169",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "170",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "171",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "172",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "173",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "210",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "211",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "212",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "213",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "214",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "215",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "216",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "217",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "218",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "219",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "220",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "221",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "222",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "223",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "224",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "225",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "226",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "227",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "228",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "229",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "230",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "231",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "232",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "233",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "234",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "235",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "236",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "237",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "238",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "239",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "240",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "241",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "242",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "243",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "244",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "245",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "246",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "247",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "248",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "249",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "250",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "251",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "252",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "253",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "254",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "255",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "256",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "257",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "258",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "259",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "260",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "261",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "262",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "263",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "264",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "265",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "266",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "267",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "268",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "269",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "270",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "271",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "272",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "273",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "274",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "275",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "276",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "277",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "278",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "279",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "280",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "293",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "295",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "296",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "297",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "298",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "299",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "300",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "301",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "302",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "303",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "304",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "305",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "306",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "topup-002",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "topup-003",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "topup-004",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "topup-005",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "topup-006",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "topup-008",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "topup-009",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "topup-010",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "BAC009S0003W0121",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "BAC009S0003W0123",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "BAC009S0006W0121",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "BAC009S0006W0122",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "BAC009S0006W0123",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "BAC009S0007W0124",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "history-2",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "history-210",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "history-145",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "history-280",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "new-primary-001",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "new-primary-005",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "new-primary-006",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "new-primary-014",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "new-primary-017",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "zero6",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "292",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "175",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "191",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "192",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "193",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "197",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "198",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "199",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "200",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "201",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "202",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "203",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "204",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "205",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "206",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "207",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "208",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "209",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "285",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "287",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "289",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "290",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "291",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "294",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "179",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "182",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "187",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "281",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "282",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "283",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "284",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "286",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "288",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "174",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "176",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "177",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "178",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "180",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "181",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "183",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "184",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "185",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "186",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "188",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "189",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "190",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "194",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 19200
+    },
+    {
+      "id": "195",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 0
+    },
+    {
+      "id": "196",
+      "known_keep_predicted_samples": 0,
+      "existing_protected_predicted_samples": 11520
+    }
+  ],
+  "quality_accepted": false,
+  "source_buffer_ms": 100,
+  "fixed_digital_output_delay_ms": 120,
+  "scope": "20 ms callback native scheduling prototype; physical device-worker integration unverified. Same detector and 419 commands; known KEEP disjoint from all possible attenuation. Existing optional protected filler scope is reported separately; unknown audio is not counted as safe."
+}

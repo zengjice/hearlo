@@ -1,0 +1,42 @@
+{
+  "schema": "hearlo-onset-boundary-audition-v1",
+  "clips": [
+    {
+      "id": "1",
+      "source_start_sec": 35.758041666666664,
+      "duration_sec": 4.339979166666667,
+      "target_start_sec": 1.5,
+      "target_end_sec": 2.8399791666666667,
+      "audio_sha256": {
+        "original": "7b7a71a52d4f44584bbac7d49d4064ae2a3275847d603b249da67ac9597761cb",
+        "baseline": "054fb40e2a2e381583b9644e67d1c7ea68565fa0b8ca4e3af90aaa1aa82c1053",
+        "candidate": "b79656bf4a37b5d30dc4916e55a4fd5219bfc3e04c9f951971c13ce08a386767"
+      },
+      "new_outside_ms": 60.0
+    },
+    {
+      "id": "2",
+      "source_start_sec": 52.15802083333333,
+      "duration_sec": 3.8302708333333335,
+      "target_start_sec": 1.5,
+      "target_end_sec": 2.3302708333333335,
+      "audio_sha256": {
+        "original": "9761b6ca567814d8a120b00ecd70eccf436c73020477882d2e54e118b8adae35",
+        "baseline": "2c9a5996948e9ee2ce310de90d50a77e5df4bf11877c29bd53cf4c5f5b936970",
+        "candidate": "4c732bfb4e35ef29dcd8b7f2d97d43ecc8be8048e51424b19495cf11c4d00935"
+      },
+      "new_outside_ms": 118.5
+    }
+  ],
+  "duration_sec": 115.86,
+  "source_sha256": "4b9a37323082e35c9fa2b32208994fffa2083f8af053830f3148c79f12f56b5f",
+  "source_zip_sha256": "a040df5d13c57372c4926bd96f1c60dc2bb37215b73e06cc1bcd22ca9500906e",
+  "model_sha256": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "candidate_audio_sha256": "e9fc8f1561c754ef39693b8e1a3de71270674dd19125d3af91a6e0e6d2969029",
+  "baseline_audio_sha256": "465467c84f45281ff4e18758594ad55e56b210749800d1a7e1d641a78e996794",
+  "purpose": "Diagnose whether the failed unknown-boundary growth affects normal words; not product acceptance",
+  "trained_on_this_source": true,
+  "independent_blind_evaluation": false,
+  "training_gate_passed": false,
+  "product_changed": false
+}

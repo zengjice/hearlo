@@ -1,0 +1,27 @@
+{
+  "steps": 2000,
+  "seed": 20261112,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0001,
+  "clip_norm": 1.0,
+  "initial_head_sha256": "703fb6a8c990a05b5fc54157b995efe5974a33d9244b0c674c57355c0ed0c7e1",
+  "threshold": 0.005040474721221557,
+  "source_buffer_ms": 100,
+  "deployed_action_heads": 1,
+  "trainable_parameters": 143048,
+  "confirmation": "strict-entry-adjacent-pair-v1",
+  "mute_edges_ms": 3,
+  "new_onset_improvement_ms_min": 100,
+  "new_first_6db_coverage_min": 0.9,
+  "new_boundary_extra_ms_max": 20,
+  "steps_selection": "Final only; stop on gate failure, no scan or automatic restart",
+  "sources": {
+    "build/research/qwen-b20-onset-adaptation-v1/PLAN.md": "685c7b4ddf527061c2e4e00ee07ee6369e43e0055560b99274a2fad862a63775",
+    "build/research/qwen-b20-onset-adaptation-v1/common.py": "5a7bfc5e00c3ef4a34003a18a0765566ce6356124e969eb044a52563ecc50cfa",
+    "build/research/qwen-b20-onset-adaptation-v1/prepare_fit.py": "bc31edb6bae34e1ec1f9e4942be4b0f3087dc87b1083cd11420c7d948af3344e",
+    "build/research/qwen-b20-onset-adaptation-v1/train.py": "3563b673522632e81e805a2a22c8bd005ed5ae2d6285aee2f58b159d56fe4532",
+    "build/research/qwen-b20-onset-adaptation-v1/evaluate.py": "ba478c4ce6159e5dcaabec9a32c5ea1fd2221c808e20d252a86e0a71df58b462",
+    "build/research/qwen-b20-onset-adaptation-v1/inputs.json": "84fd86bcb811a9f6da1929efc32927a48e2e8dc76083dbe4017bc223bce3110e"
+  },
+  "pre_fit_correction": "Count newly affected outside-boundary samples as set difference, not net duration; fixed before baseline or training."
+}

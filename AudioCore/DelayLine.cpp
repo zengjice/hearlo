@@ -65,12 +65,13 @@ void DelayLine::applyPending(uint64_t revision, EffectSampleData* sample) noexce
     DetectionSpan span{};
     // A fixed drain limit prevents a busy producer extending the callback indefinitely.
     for (size_t count = 0; count < 128 && spans_.pop(span); ++count) {
+        const auto attackFrames = span.attackFrames ? span.attackFrames : attackFrames_;
         const auto releaseFrames = span.releaseFrames ? span.releaseFrames : releaseFrames_;
         const auto curve = fadeCurve_ != FadeCurve::amplitude ? fadeCurve_ : span.fadeCurve;
         auto record = [&](EffectDecisionStatus status) {
             if (sample) sample->decision({span.streamEpoch, span.configRevision, span.startSample,
                 span.endSample, captured_, played, span.gain, status, releaseFrames,
-                curve == FadeCurve::decibels, curve == FadeCurve::instant});
+                curve == FadeCurve::decibels, curve == FadeCurve::instant, attackFrames});
         };
         const bool invalid = span.endSample <= span.startSample || span.endSample > captured_ ||
             !std::isfinite(span.gain) || span.gain < 0.0f || span.gain > 1.0f ||
@@ -96,18 +97,19 @@ void DelayLine::applyPending(uint64_t revision, EffectSampleData* sample) noexce
         // Continue the same envelope before its release reaches playback; late extensions
         // keep their own attack so already-audible recovery cannot jump back down.
         if (envelope_.streamEpoch == epoch_ && envelope_.configRevision == revision &&
-            span.gain == envelope_.gain && releaseFrames == envelope_.releaseFrames && curve == envelope_.fadeCurve && start >= envelope_.startSample &&
-            start < envelope_.endSample && end >= envelope_.endSample &&
+            span.gain == envelope_.gain && attackFrames == envelope_.attackFrames && releaseFrames == envelope_.releaseFrames && curve == envelope_.fadeCurve && start >= envelope_.startSample &&
+            (start < envelope_.endSample || (span.gain == 0 && start == envelope_.endSample)) &&
+            end >= envelope_.endSample &&
             envelope_.endSample > releaseFrames && played < envelope_.endSample - releaseFrames) {
             start = envelope_.startSample;
         }
-        envelope_ = {epoch_, revision, start, end, span.gain, releaseFrames, curve};
+        envelope_ = {epoch_, revision, start, end, span.gain, releaseFrames, curve, attackFrames};
         // Log gain eases perceived level without growing the accepted interval.
         // An exact mute has no logarithm and retains the amplitude curve.
         const bool decibels = curve == FadeCurve::decibels && span.gain > 0;
         const float logGain = decibels ? std::log(span.gain) : 0;
         for (uint64_t frame = std::max(start, played); frame < end; ++frame) {
-            const float attack = std::min(1.0f, static_cast<float>(frame - start) / attackFrames_);
+            const float attack = std::min(1.0f, static_cast<float>(frame - start) / attackFrames);
             const float release = std::min(1.0f, static_cast<float>(end - frame - 1) / releaseFrames);
             const float ramp = std::min(attack, release);
             const float smooth = std::min(1.0f, ramp * ramp * (3.0f - 2.0f * ramp));

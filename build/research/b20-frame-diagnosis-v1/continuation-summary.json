@@ -1,0 +1,137 @@
+{
+  "passed": true,
+  "dev": {
+    "contexts": 50,
+    "additional_known_keep_ms": 0.0,
+    "before_half": 20,
+    "after_half": 20,
+    "arrival": "Ideal zero-compute; regression rejection screen, not deployment latency."
+  },
+  "old_meeting": {
+    "additional_known_keep_samples": 0,
+    "additional_known_keep_ms": 0.0,
+    "new_ms": 278.0,
+    "before_half": 16,
+    "after_half": 16,
+    "targets": [
+      {
+        "id": "detector-02",
+        "before_fraction": 0.9523809523809523,
+        "after_fraction": 1.0
+      },
+      {
+        "id": "detector-05",
+        "before_fraction": 1.0,
+        "after_fraction": 1.0
+      },
+      {
+        "id": "detector-08",
+        "before_fraction": 0.9821428571428571,
+        "after_fraction": 1.0
+      },
+      {
+        "id": "detector-10",
+        "before_fraction": 1.0,
+        "after_fraction": 1.0
+      },
+      {
+        "id": "detector-14",
+        "before_fraction": 0.9696969696969697,
+        "after_fraction": 1.0
+      },
+      {
+        "id": "detector-17",
+        "before_fraction": 0.8894736842105263,
+        "after_fraction": 0.9421052631578948
+      },
+      {
+        "id": "detector-18",
+        "before_fraction": 0.967741935483871,
+        "after_fraction": 1.0
+      },
+      {
+        "id": "detector-23",
+        "before_fraction": 0.8333333333333334,
+        "after_fraction": 0.9166666666666666
+      },
+      {
+        "id": "detector-27",
+        "before_fraction": 1.0,
+        "after_fraction": 1.0
+      },
+      {
+        "id": "detector-28",
+        "before_fraction": 1.0,
+        "after_fraction": 1.0
+      },
+      {
+        "id": "detector-32",
+        "before_fraction": 1.0,
+        "after_fraction": 1.0
+      },
+      {
+        "id": "detector-36",
+        "before_fraction": 0.9,
+        "after_fraction": 1.0
+      },
+      {
+        "id": "detector-37",
+        "before_fraction": 1.0,
+        "after_fraction": 1.0
+      },
+      {
+        "id": "detector-38",
+        "before_fraction": 1.0,
+        "after_fraction": 1.0
+      },
+      {
+        "id": "detector-40",
+        "before_fraction": 0.8333333333333334,
+        "after_fraction": 1.0
+      },
+      {
+        "id": "detector-48",
+        "before_fraction": 1.0,
+        "after_fraction": 1.0
+      }
+    ],
+    "arrival": "Ideal zero-compute; not recorded native arrival."
+  },
+  "new_meeting": {
+    "additional_known_keep_samples": 0,
+    "additional_known_keep_ms": 0.0,
+    "new_ms": 436.0416666666667,
+    "before_half": 3,
+    "after_half": 3,
+    "targets": [
+      {
+        "id": "boundary-01",
+        "before_fraction": 0.8059826800789813,
+        "after_fraction": 0.8059826800789813
+      },
+      {
+        "id": "boundary-02",
+        "before_fraction": 0.9277344240082303,
+        "after_fraction": 0.9518229493388202
+      },
+      {
+        "id": "boundary-03",
+        "before_fraction": 0.8339365683086927,
+        "after_fraction": 0.8692718238144899
+      }
+    ],
+    "arrival": "Original reply consumption clocks; cursor reconstruction exact on all 368 recorded commands.",
+    "baseline_commands": 383,
+    "candidate_commands": 406,
+    "known_keep_seconds": 0,
+    "whole_recording_parity": false
+  },
+  "candidate": "strict entry / adjacent two-cell continuation",
+  "training": false,
+  "new_inference": false,
+  "code_sha256": {
+    "build/research/b20-frame-diagnosis-v1/evaluate_continuation.py": "e70bedec7b75397f17497c82597a574e9c5b23585e8e0c4571c2ef262993265d",
+    "Tools/DetectorReplay/confirmed_continuation.py": "a49153a3ce842c2258b509be5097328cd127169f0ce154e55bbf3d9f58bc9f17",
+    "build/research/b20-frame-diagnosis-v1/continuation-protocol.json": "f761d206daa1ae6716b8073e4f56c8aa548d286759be2a1185d21498f5f82dfd"
+  }
+}

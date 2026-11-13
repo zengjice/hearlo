@@ -1,0 +1,54 @@
+{
+  "command": [
+    "/Volumes/Inbox/Hearlo/experiments/qwen-b20-onset-adaptation-v1/capture",
+    "/Volumes/Inbox/Hearlo/build/gravtice-continuous-mute-b21/Hearlo.app/Contents/Helpers/HearloAudioProbe.app/Contents/XPCServices/HearloDetector.xpc/Contents/Resources",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen-b20-onset-adaptation-v1/capture.tsv",
+    "/Volumes/Inbox/Hearlo/experiments/qwen-b20-onset-adaptation-v1/native"
+  ],
+  "build_command": [
+    "/usr/bin/c++",
+    "-std=c++17",
+    "-O2",
+    "-arch",
+    "arm64",
+    "-mmacosx-version-min=14.0",
+    "-DACCELERATE_NEW_LAPACK",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/Users/zengjice/Projects/hearlo/Detector/Qwen",
+    "-I/Users/zengjice/Projects/hearlo/AudioCore/include",
+    "-I/Users/zengjice/Projects/hearlo/build/deps/onnxruntime-1.31.0/include",
+    "/Users/zengjice/Projects/hearlo/build/research/meeting-primary-adaptation-v1/capture.cpp",
+    "/Users/zengjice/Projects/hearlo/build/research/qwen-b20-onset-adaptation-v1/QwenDetectorCapture.cpp",
+    "/Volumes/Inbox/Hearlo/build/gravtice-continuous-mute-b21/Detector/Qwen/CMakeFiles/HearloQwenMetal.dir/MetalEncoder.cpp.o",
+    "/Volumes/Inbox/Hearlo/build/gravtice-continuous-mute-b21/libHearloAudioCore.a",
+    "/Users/zengjice/Projects/hearlo/build/deps/onnxruntime-1.31.0/lib/libonnxruntime.1.dylib",
+    "/Users/zengjice/Projects/hearlo/.cache/nemotron-native-v1/runtime/build/metal-asr/bin/libggml-metal.0.dylib",
+    "/Users/zengjice/Projects/hearlo/.cache/nemotron-native-v1/runtime/build/metal-asr/bin/libggml-base.0.dylib",
+    "-framework",
+    "Accelerate",
+    "-Wl,-rpath,/Users/zengjice/Projects/hearlo/build/deps/onnxruntime-1.31.0/lib",
+    "-Wl,-rpath,/Users/zengjice/Projects/hearlo/.cache/nemotron-native-v1/runtime/build/metal-asr/bin",
+    "-o",
+    "/Volumes/Inbox/Hearlo/experiments/qwen-b20-onset-adaptation-v1/capture"
+  ],
+  "input_sha256": "40142ed8adfb35486036910012208dd404bd17c56b4cd45f631a8fec47a1f748",
+  "source_sha256": {
+    "Detector/Qwen/QwenDetector.cpp": "c552592955f1ea3a8a7384b4566cd2950da996da99796bc29b1da39adff7339e",
+    "build/research/qwen-b20-onset-adaptation-v1/QwenDetectorCapture.cpp": "199477991bac0e7fe278e77e14fd6261d669d8e2dab7f39441e1857b9f2a2fe5",
+    "build/research/meeting-primary-adaptation-v1/capture.cpp": "e0f876f71ba6932f3089d8937385ed8243ac47314b83b2b19175832df653217f",
+    "build/research/qwen-b20-onset-adaptation-v1/PLAN.md": "685c7b4ddf527061c2e4e00ee07ee6369e43e0055560b99274a2fad862a63775",
+    "build/research/qwen-b20-onset-adaptation-v1/common.py": "5a7bfc5e00c3ef4a34003a18a0765566ce6356124e969eb044a52563ecc50cfa"
+  },
+  "model_sha256": {
+    "qwen-encoder.bin": "092c04efb75867607ae77588182b2efd8e1dd0ec3759423a1860d37eac140ca5",
+    "qwen-head.onnx": "68380223b4682f211a5d279763b800f48e8e598f5df121398c9933ec6b96c0c1",
+    "qwen-frontend.bin": "9aba82330f1ac62a070794c2833d61cca8ab38f7c7323727608bd9cdd99fc6bc"
+  },
+  "phase": 15595,
+  "source_clock_shift": -74975,
+  "new_encoder_runs": 1,
+  "cloud_used": false,
+  "hardware_audio_used": false
+}

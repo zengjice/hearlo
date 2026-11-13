@@ -69,7 +69,7 @@ inline void saveEffectSample(const EffectSampleData& data, NSURL* folder, NSDict
         const auto& e=data.decisions[i];
         [decisions addObject:@{@"epoch":@(e.epoch),@"revision":@(e.revision),@"source_start":@(e.start),@"source_end":@(e.end),
             @"captured_cursor":@(e.captured),@"played_cursor":@(e.played),@"requested_gain":std::isfinite(e.gain)?@(e.gain):NSNull.null,
-            @"status":@(statuses[static_cast<unsigned>(e.status)]),@"release_frames48":@(e.releaseFrames),
+            @"status":@(statuses[static_cast<unsigned>(e.status)]),@"release_frames48":@(e.releaseFrames),@"attack_frames48":@(e.attackFrames),
             @"gain_curve":e.instantMute ? @"instant" : e.decibelFade ? @"decibels" : @"amplitude"}];
     }
     const char* states[]={"disabled","configuring","ready","failed","warming","idle"};

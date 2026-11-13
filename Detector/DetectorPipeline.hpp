@@ -55,6 +55,8 @@ private:
     PlaybackFeed& playback_;
     DetectorStatistics& statistics_;
     const uint64_t revision_;
+    const float playbackGain_;
+    const uint32_t attackFrames_;
     const uint32_t releaseFrames_;
     const FadeCurve fadeCurve_;
     uint64_t droppedFramesSeen_;

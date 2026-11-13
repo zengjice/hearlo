@@ -1,0 +1,12 @@
+{
+  "old": {
+    "total_draws": 64000,
+    "distinct_calls_used": 8100,
+    "available_calls": 9641
+  },
+  "new": {
+    "total_draws": 48000,
+    "distinct_calls_used": 102,
+    "available_calls": 3051
+  }
+}

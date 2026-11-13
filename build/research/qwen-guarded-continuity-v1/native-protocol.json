@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/Volumes/Inbox/Hearlo/experiments/qwen-guarded-continuity-v1/HearloGuardedReplay.app/Contents/MacOS/HearloPlaybackReplay",
+    "/Users/zengjice/Projects/hearlo/build/research/b20-frame-diagnosis-v1/data/source-stereo.f32",
+    "/Volumes/Inbox/Hearlo/experiments/qwen-guarded-continuity-v1/native-replay/gain48.f32",
+    "/Volumes/Inbox/Hearlo/experiments/qwen-guarded-continuity-v1/native-replay/inference.json",
+    "mute",
+    "qwen-metal",
+    "--trace",
+    "960"
+  ],
+  "source_sha256": "10850530da45c6301f087a47bf7b8e7602df859ff21e630ea38bb1158fa56b1a",
+  "head_sha256": "55cd44aa75a358c002bfe4c4fb437dd77c878014c638a1bf82c723900e4df348",
+  "source_buffer_ms": 100,
+  "digital_fixed_delay_ms": 120,
+  "render_defer_ms": 10,
+  "hardware_used": false,
+  "cloud_used": false,
+  "scope": "Shared F32 Metal encoder, original entry head plus adapted continuation head; unchanged half-period render prototype.",
+  "gates": {
+    "third_full_6db_min": 0.85,
+    "first_full_6db_must_not_regress": true,
+    "second_full_6db_max_regression": 0.01,
+    "full_native_requests": 5793,
+    "output_deadline_misses": 0,
+    "ordered_decisions_exact": true,
+    "gain_exact": true
+  }
+}

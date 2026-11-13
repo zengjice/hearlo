@@ -1011,11 +1011,13 @@ SegmentResult runSegment(const std::string& mode, NSString* uid, double seconds,
                         @"selected_app_bundle_id":app.bundleIdentifier ?: @"",
                         @"initial_control":@(control.value()),@"light_threshold":threshold ? @(*threshold) : NSNull.null,
                         @"control_encoding_version":@2,@"control_encoding":@"revision=value>>4, enabled=value&1, strong=value&2, qwen=value&4, mute=value&8",
-                        @"attack_ms":@15,@"release_policy":@{@"id":@"qwen-strong-continuation-v1",
+                        @"attack_ms":@15,@"mute_attack_ms":@3,@"qwen_confirmation_policy":@"strict-entry-adjacent-pair-v1",
+                        @"release_policy":@{@"id":@"short-mute-and-qwen-strong-v2",
                             @"default_frames48":@(hearlo::processingReleaseFrames(false,hearlo::processingGain(hearlo::ProcessingStrength::gentle))),
                             @"qwen_strong_frames48":@(hearlo::processingReleaseFrames(true,hearlo::processingGain(hearlo::ProcessingStrength::strong))),
-                            @"scope":@"Effective release_frames48 is recorded with each playback decision"},
-                        @"gentle_db":@(-9),@"strong_db":@(-18),@"mute_gain":@0,@"mute_timing":@"instant within accepted interval; duration preserved",
+                            @"mute_frames48":@(hearlo::processingReleaseFrames(true,0)),
+                            @"scope":@"Effective attack_frames48 and release_frames48 are recorded with each playback decision"},
+                        @"gentle_db":@(-9),@"strong_db":@(-18),@"mute_gain":@0,@"mute_timing":@"3ms in-interval amplitude edges to zero; duration preserved",
                         @"beginning":sampleSnapshot()});
                     emitSample();return;
                 }

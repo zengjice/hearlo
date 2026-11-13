@@ -469,13 +469,15 @@ void presetReleasePolicy() {
         auto data=f.playback->effectSample.stop();
         require(data->decisionCount==1 && data->decisions[0].status==hearlo::EffectDecisionStatus::accepted,
                 "Production pipeline delivers a real accepted playback decision");
-        const uint32_t expected=mute ? 1 : qwen && strength==hearlo::ProcessingStrength::strong ? 384 : 1440;
+        const uint32_t expected=mute ? 144 : qwen && strength==hearlo::ProcessingStrength::strong ? 384 : 1440;
         require(data->decisions[0].releaseFrames==expected && data->decisions[0].revision==3,
                 "Only Qwen strong uses the reviewed release, carried with its configuration revision");
         require(data->decisions[0].decibelFade==(qwen && strength==hearlo::ProcessingStrength::strong),
                 "Only Qwen strong selects and records the new decibel curve");
-        require(data->decisions[0].instantMute==mute && data->decisions[0].gain==gain,
-                "Mute changes only the accepted playback gain and records its instant policy");
+        require(!data->decisions[0].instantMute && data->decisions[0].gain==gain,
+                "Mute retains zero gain with a bounded amplitude transition");
+        require(data->decisions[0].attackFrames==(mute ? 144u : 720u),
+                "Mute carries its 3ms attack; non-mute attacks retain their original policy");
     }
 }
 

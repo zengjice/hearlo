@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/Volumes/Inbox/Hearlo/build/gravtice-continuous-mute-b21/Detector/Qwen/qwen-native-probe",
+    "stream",
+    "/Volumes/Inbox/Hearlo/build/gravtice-continuous-mute-b21/Hearlo.app/Contents/Helpers/HearloAudioProbe.app/Contents/XPCServices/HearloDetector.xpc/Contents/Resources",
+    "/Users/zengjice/Projects/hearlo/build/reports/continuous-mute-build21-v1/data/analysis-aligned16.f32",
+    "/Users/zengjice/Projects/hearlo/build/reports/continuous-mute-build21-v1/data/native-confirmation.csv"
+  ],
+  "hardware_audio_used": false,
+  "cloud_used": false
+}

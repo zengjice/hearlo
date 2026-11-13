@@ -1,0 +1,7 @@
+{
+  "finite_gradients": true,
+  "trainable_parameters": 143048,
+  "gradient_norm": 13.65841007232666,
+  "anchor_max_residual": 5.7220458984375e-06,
+  "unknown_hard_labels": false
+}

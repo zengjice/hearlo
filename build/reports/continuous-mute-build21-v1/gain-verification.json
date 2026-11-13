@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "non_mute_same_command_envelopes_unchanged": [
+    {
+      "qwen": false,
+      "strength": "gentle",
+      "max_error": 0
+    },
+    {
+      "qwen": false,
+      "strength": "strong",
+      "max_error": 0
+    },
+    {
+      "qwen": true,
+      "strength": "gentle",
+      "max_error": 0
+    },
+    {
+      "qwen": true,
+      "strength": "strong",
+      "max_error": 0
+    }
+  ],
+  "full_audition_pcm_exact": true,
+  "audition_frames": 5561280,
+  "audition_sha256": "465467c84f45281ff4e18758594ad55e56b210749800d1a7e1d641a78e996794",
+  "outside_accepted_intervals_changed_frames": 0,
+  "source_buffer_ms": 100,
+  "mute_attack_ms": 3,
+  "mute_release_ms": 3,
+  "native_product": {
+    "frames": 5561280,
+    "duration_sec": 115.86,
+    "commands": 338,
+    "fixed_arrival_gain_exact": true,
+    "outside_interval_changes": 0,
+    "request_round_trip_p95_ms": 24.3856,
+    "requests": 5793,
+    "completed": 5793,
+    "backpressure_pauses": 0,
+    "silence_pauses": 0,
+    "fixed_output_delay_frames48": 5760,
+    "stereo_error_max": 1.4898990485789909e-08
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "build": 22,
+  "head_npz_sha256": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "head_onnx_sha256": "e80428ac6f07dad1abf3f05795c53a2604ceae2230d44424717e0725ff81b695",
+  "source_feedback_sha256": "765e9491f77285af313481e76aa60b09053474825e4f34bd7c352b60ec618be8",
+  "source_buffer_ms": 100,
+  "mute_attack_ms": 3,
+  "mute_release_ms": 3,
+  "source_interval_extension_ms": 0,
+  "new_training": false,
+  "original_training_gate_passed": false,
+  "quality_accepted": false,
+  "change": "Previously verified new single action head plus timely touching mute merge",
+  "stopped_alternative": "qwen-mute-tail-v1; new known-normal >=6dB contact 12ms, not adopted",
+  "remaining_issues": [
+    "Missed fillers",
+    "Late joins and temporary negative model scores can still produce short recoveries",
+    "Unknown boundary expansion from adaptation remains"
+  ],
+  "status": "signed, full replay verified, packaged and read-only mounted; not installed automatically",
+  "delivery": "delivery.json"
+}

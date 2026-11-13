@@ -11,9 +11,13 @@ inline float processingGain(ProcessingStrength strength) noexcept {
     return std::pow(10.f, (strength == ProcessingStrength::gentle ? -9.f : -18.f) / 20);
 }
 
-// Only the reviewed Qwen strong preset uses the shorter continuation release.
+// Zero keeps the delay-line default for existing non-mute presets.
+inline uint32_t processingAttackFrames(float gain) noexcept {
+    return gain == 0 ? 144u : 0u;
+}
+
 inline uint32_t processingReleaseFrames(bool qwen, float gain) noexcept {
-    if (gain == 0) return 1;
+    if (gain == 0) return 144;
     return qwen && gain == processingGain(ProcessingStrength::strong) ? 384u : 1440u;
 }
 

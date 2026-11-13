@@ -22,6 +22,7 @@ struct EffectDecision {
     uint32_t releaseFrames = 0;
     bool decibelFade = false;
     bool instantMute = false;
+    uint32_t attackFrames = 0;
 };
 struct EffectModelEvent {
     uint64_t epoch = 0, revision = 0, generation = 0, first = 0, next = 0;

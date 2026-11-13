@@ -41,8 +41,8 @@ extern "C" int hearlo_replay_submit(void* context, uint64_t start, uint64_t end,
 extern "C" int hearlo_replay_submit_for_model(void* context, uint64_t start, uint64_t end, float gain, int qwen) {
     return static_cast<hearlo::DelayLine*>(context)->submit({1, 1, start, end, gain,
         hearlo::processingReleaseFrames(qwen != 0, gain),
-        gain == 0 ? hearlo::FadeCurve::instant :
-        hearlo::processingUsesDecibelFade(qwen != 0, gain) ? hearlo::FadeCurve::decibels : hearlo::FadeCurve::amplitude});
+        hearlo::processingUsesDecibelFade(qwen != 0, gain) ? hearlo::FadeCurve::decibels : hearlo::FadeCurve::amplitude,
+        hearlo::processingAttackFrames(gain)});
 }
 
 extern "C" void hearlo_replay_process(void* context, const float* input, float* output, uint32_t frames) {

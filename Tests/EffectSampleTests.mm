@@ -75,7 +75,7 @@ static void saveAndFailure() {
         before.fill(.2);after.fill(.1);gains.fill(.5);
         {hearlo::EffectSample::Access use(trace);use.data->audio(before.data(),after.data(),gains.data(),480,10000,123,1,true);
          use.data->device(before.data(),160,700,122);
-         use.data->decision({1,1,10000,10480,14800,10000,.5f,hearlo::EffectDecisionStatus::accepted,384});}
+         use.data->decision({1,1,10000,10480,14800,10000,.5f,hearlo::EffectDecisionStatus::accepted,384,false,false,144});}
         session.finish(@"user_stopped");session.wait();
         require([session.snapshot()[@"state"] isEqual:@"ready"],"Explicit stop produces a finished sample");
         NSData* wav=[NSData dataWithContentsOfURL:[[folder URLByAppendingPathComponent:@"segment-000001"] URLByAppendingPathComponent:@"original.wav"]];
@@ -92,8 +92,9 @@ static void saveAndFailure() {
         require([manifest[@"sha256"][@"original.wav"] isEqual:hearlo::sampleSHA([[folder URLByAppendingPathComponent:@"segment-000001"] URLByAppendingPathComponent:@"original.wav"])],"Payload digest binds the actual recording");
         NSDictionary* timeline=[NSJSONSerialization JSONObjectWithData:[NSData dataWithContentsOfURL:
             [[folder URLByAppendingPathComponent:@"segment-000001"] URLByAppendingPathComponent:@"timeline.json"]] options:0 error:nil];
-        require([timeline[@"playback_decisions"][0][@"release_frames48"] unsignedIntValue]==384,
-                "Export binds the actual release policy to its playback decision");
+        require([timeline[@"playback_decisions"][0][@"release_frames48"] unsignedIntValue]==384 &&
+                [timeline[@"playback_decisions"][0][@"attack_frames48"] unsignedIntValue]==144,
+                "Export binds the actual attack and release to its playback decision");
         session.start(16000,1,@{});session.wait();session.finish(@"controller_disconnected");session.wait();
         require([session.snapshot()[@"state"] isEqual:@"ready"],"Only one cache is replaced on explicit new capture");
     }

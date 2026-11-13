@@ -1,0 +1,50 @@
+{
+  "source_zip_sha256": "a040df5d13c57372c4926bd96f1c60dc2bb37215b73e06cc1bcd22ca9500906e",
+  "source_start": 51460800,
+  "source_frames": 5561280,
+  "analysis_source_origin": 50571136,
+  "analysis_first": 296554,
+  "leading_zero_source_frames": 2,
+  "clock_hypotheses": [
+    {
+      "origin_mod32000": 15595,
+      "prefix_zeros16": 24959,
+      "stream_first_analysis_sample": 271595
+    },
+    {
+      "origin_mod32000": 31595,
+      "prefix_zeros16": 8959,
+      "stream_first_analysis_sample": 287595
+    }
+  ],
+  "command": [
+    "/Volumes/Inbox/Hearlo/experiments/b20-frame-diagnosis-v1/capture",
+    "/Volumes/Inbox/Hearlo/build/gravtice-instant-mute-b20/Hearlo.app/Contents/Helpers/HearloAudioProbe.app/Contents/XPCServices/HearloDetector.xpc/Contents/Resources",
+    "/Volumes/Inbox/Hearlo/experiments/b20-frame-diagnosis-v1/source-stereo.f32",
+    "2",
+    "/Users/zengjice/Projects/hearlo/build/research/b20-frame-diagnosis-v1/phases.tsv",
+    "/Volumes/Inbox/Hearlo/experiments/b20-frame-diagnosis-v1"
+  ],
+  "phase_inference": "All 368 candidate scheduling equations; two possible one-second-separated origins.",
+  "scope": "One frozen head; two clock reconstructions, not model or threshold search.",
+  "exclude_first_seconds": 6,
+  "threshold": 0.005040474721221557,
+  "source_buffer_ms": 100,
+  "stop": "Require unique exact candidate parity after excluded prefix before attributing original failures. No model fitting or runtime changes in this diagnostic.",
+  "limits": "Missing pre-recording PCM replaced with zero for initialization only. Exact filter ring history absent for first 193 frames; do not score first 6 seconds. Processing timings are local GPU calls, not original device or physical latency.",
+  "model_sha256": {
+    "qwen-head.onnx": "68380223b4682f211a5d279763b800f48e8e598f5df121398c9933ec6b96c0c1",
+    "qwen-frontend.bin": "9aba82330f1ac62a070794c2833d61cca8ab38f7c7323727608bd9cdd99fc6bc",
+    "qwen-encoder.bin": "092c04efb75867607ae77588182b2efd8e1dd0ec3759423a1860d37eac140ca5"
+  },
+  "source_sha256": {
+    "Detector/Qwen/QwenDetector.cpp": "7e4b45d2f3b9a95e014457f864f2bb5e8fb5559ba35fddc08bc267967969e029",
+    "Detector/Qwen/QwenDetector.hpp": "2e21833c7cc104fa7ea99e3d81e313aca9b98bfa95cc031f2a4bf3cb8e9e7eb0",
+    "build/research/b20-frame-diagnosis-v1/capture.cpp": "6c8578ef4da23fbc49ef98424c6d5aa81e444bb388e823f85b5352bac842c3d9",
+    "build/research/b20-frame-diagnosis-v1/QwenDetectorCapture.cpp": "d83993762a4765e9cb6cb7e890b6b648196a7b7ca75d8160e52dfd36c91a3f23",
+    "build/research/b20-frame-diagnosis-v1/prepare.py": "3c942d481da8f8f997a419c525864c369613e2fd679fd82ea26610928eb09073"
+  },
+  "binary_sha256": "5f0c29fa934e8720a7ec29d7a44c578e44154cfdaa8ff83dd0e6f5112f5e8b09",
+  "training": false,
+  "audio_uploaded": false
+}

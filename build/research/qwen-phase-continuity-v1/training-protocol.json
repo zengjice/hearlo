@@ -1,0 +1,43 @@
+{
+  "steps": 2000,
+  "seed": 20261113,
+  "learning_rate": 5e-05,
+  "weight_decay": 0.0001,
+  "clip_norm": 1.0,
+  "initial_head_sha256": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "threshold": 0.005040474721221557,
+  "deployed_action_heads": 1,
+  "trainable_parameters": 143048,
+  "new_phase_target_sampling": "2 uniform + 2 difficult per target per phase; three phases, three targets",
+  "unknown_boundary_constraint": "MSE to frozen current log-odds only on unlabeled +/-200ms boundary neighborhoods; no invented negative labels",
+  "source_buffer_ms": 100,
+  "render_defer_ms": 10,
+  "max_seconds": 600,
+  "max_rss_bytes": 3221225472,
+  "gates": {
+    "p0_core_coverage_min": [
+      0.95,
+      0.99,
+      0.9
+    ],
+    "no_phase_target_regression": true,
+    "new_outside_200ms_per_target_max_ms": 20,
+    "old_targets_retained": true,
+    "new_known_keep_or_protected_samples": 0,
+    "synthetic_zero_commands": 0,
+    "heldout_half_second_core_min": [
+      0.9,
+      0.95,
+      0.85
+    ],
+    "native_third_full_6db_min": 0.85
+  },
+  "selection": "One final checkpoint only; stop on gate failure, no hyperparameter/threshold scan or automatic restart",
+  "sources": {
+    "build/research/qwen-phase-continuity-v1/common.py": "b7309ec62923e4fb86b2c62a96a4954af05918d1a8467c3f85f12b66c48ccff9",
+    "build/research/qwen-phase-continuity-v1/prepare_fit.py": "a3b79de2d380575023add7e4abb1c08b077a6970d09f7f95e60eb879f12d57ad",
+    "build/research/qwen-phase-continuity-v1/train.py": "82a430980adefb17e3ab6a189a2cd1331bd2a66262507e1e7d219974bc402eaf",
+    "build/research/qwen-phase-continuity-v1/evaluate.py": "3ee8c5e0aadd818e22cfad89947f9d2acae1da80e54cc05c1141ed0034e94f70",
+    "build/research/qwen-phase-continuity-v1/inputs.json": "4c40111123b2a1d63bcfbcc01e4a0c02111cedb9b4c70fcfdc2163086b87d226"
+  }
+}

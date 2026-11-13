@@ -1,0 +1,19 @@
+{
+  "probe": "/Volumes/Inbox/Hearlo/experiments/qwen-render-deadline-v1/HearloDeferredReplay.app",
+  "change": "Analyze each captured block immediately; commit its DSP output 5 ms before the existing next-callback deadline.",
+  "callback_ms": 20,
+  "queue_prefill_ms": 20,
+  "source_buffer_ms": 100,
+  "fixed_digital_output_delay_ms": 120,
+  "render_defer_ms": 15,
+  "detector_and_weights_bitwise_unchanged": true,
+  "envelope_and_threshold_unchanged": true,
+  "hardware_used": false,
+  "cloud_used": false,
+  "product_modified": false,
+  "new_training": false,
+  "gate": "Identical full-meeting ordered commands; fewer short recovery gaps; no output deadline missed; native gain verified and known-normal regression.",
+  "scope": "20 ms callback scheduling prototype; device-worker integration and physical latency are not yet verified.",
+  "source_sha256": "043ee5447380eabf786ffbf1ec6088680d9d42a81208473d8b7e2bec07ef19eb",
+  "executable_sha256": "91351ef0db0169d32cef09dd2327d5e3dead73fd27ef2e15b5c6606352abf9d5"
+}

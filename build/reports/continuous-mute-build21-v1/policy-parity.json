@@ -1,0 +1,271 @@
+{
+  "passed": true,
+  "streams": 52,
+  "rows": 24955,
+  "counts": [
+    {
+      "stream": "dev-zero6",
+      "rows": 298,
+      "accepted": 0
+    },
+    {
+      "stream": "dev-292",
+      "rows": 228,
+      "accepted": 23
+    },
+    {
+      "stream": "dev-175",
+      "rows": 270,
+      "accepted": 32
+    },
+    {
+      "stream": "dev-191",
+      "rows": 200,
+      "accepted": 16
+    },
+    {
+      "stream": "dev-192",
+      "rows": 236,
+      "accepted": 0
+    },
+    {
+      "stream": "dev-193",
+      "rows": 207,
+      "accepted": 0
+    },
+    {
+      "stream": "dev-197",
+      "rows": 208,
+      "accepted": 10
+    },
+    {
+      "stream": "dev-198",
+      "rows": 327,
+      "accepted": 0
+    },
+    {
+      "stream": "dev-199",
+      "rows": 254,
+      "accepted": 10
+    },
+    {
+      "stream": "dev-200",
+      "rows": 290,
+      "accepted": 0
+    },
+    {
+      "stream": "dev-201",
+      "rows": 232,
+      "accepted": 5
+    },
+    {
+      "stream": "dev-202",
+      "rows": 304,
+      "accepted": 17
+    },
+    {
+      "stream": "dev-203",
+      "rows": 307,
+      "accepted": 5
+    },
+    {
+      "stream": "dev-204",
+      "rows": 350,
+      "accepted": 10
+    },
+    {
+      "stream": "dev-205",
+      "rows": 281,
+      "accepted": 16
+    },
+    {
+      "stream": "dev-206",
+      "rows": 231,
+      "accepted": 21
+    },
+    {
+      "stream": "dev-207",
+      "rows": 350,
+      "accepted": 8
+    },
+    {
+      "stream": "dev-208",
+      "rows": 236,
+      "accepted": 10
+    },
+    {
+      "stream": "dev-209",
+      "rows": 262,
+      "accepted": 5
+    },
+    {
+      "stream": "dev-285",
+      "rows": 157,
+      "accepted": 1
+    },
+    {
+      "stream": "dev-287",
+      "rows": 161,
+      "accepted": 0
+    },
+    {
+      "stream": "dev-289",
+      "rows": 286,
+      "accepted": 3
+    },
+    {
+      "stream": "dev-290",
+      "rows": 290,
+      "accepted": 7
+    },
+    {
+      "stream": "dev-291",
+      "rows": 308,
+      "accepted": 1
+    },
+    {
+      "stream": "dev-294",
+      "rows": 98,
+      "accepted": 0
+    },
+    {
+      "stream": "dev-179",
+      "rows": 394,
+      "accepted": 61
+    },
+    {
+      "stream": "dev-182",
+      "rows": 282,
+      "accepted": 41
+    },
+    {
+      "stream": "dev-187",
+      "rows": 386,
+      "accepted": 14
+    },
+    {
+      "stream": "dev-281",
+      "rows": 344,
+      "accepted": 15
+    },
+    {
+      "stream": "dev-282",
+      "rows": 204,
+      "accepted": 20
+    },
+    {
+      "stream": "dev-283",
+      "rows": 170,
+      "accepted": 12
+    },
+    {
+      "stream": "dev-284",
+      "rows": 190,
+      "accepted": 0
+    },
+    {
+      "stream": "dev-286",
+      "rows": 200,
+      "accepted": 0
+    },
+    {
+      "stream": "dev-288",
+      "rows": 254,
+      "accepted": 16
+    },
+    {
+      "stream": "dev-174",
+      "rows": 508,
+      "accepted": 22
+    },
+    {
+      "stream": "dev-176",
+      "rows": 324,
+      "accepted": 31
+    },
+    {
+      "stream": "dev-177",
+      "rows": 286,
+      "accepted": 28
+    },
+    {
+      "stream": "dev-178",
+      "rows": 339,
+      "accepted": 35
+    },
+    {
+      "stream": "dev-180",
+      "rows": 212,
+      "accepted": 48
+    },
+    {
+      "stream": "dev-181",
+      "rows": 578,
+      "accepted": 27
+    },
+    {
+      "stream": "dev-183",
+      "rows": 227,
+      "accepted": 34
+    },
+    {
+      "stream": "dev-184",
+      "rows": 199,
+      "accepted": 28
+    },
+    {
+      "stream": "dev-185",
+      "rows": 497,
+      "accepted": 21
+    },
+    {
+      "stream": "dev-186",
+      "rows": 327,
+      "accepted": 38
+    },
+    {
+      "stream": "dev-188",
+      "rows": 258,
+      "accepted": 38
+    },
+    {
+      "stream": "dev-189",
+      "rows": 320,
+      "accepted": 33
+    },
+    {
+      "stream": "dev-190",
+      "rows": 299,
+      "accepted": 42
+    },
+    {
+      "stream": "dev-194",
+      "rows": 362,
+      "accepted": 57
+    },
+    {
+      "stream": "dev-195",
+      "rows": 299,
+      "accepted": 2
+    },
+    {
+      "stream": "dev-196",
+      "rows": 394,
+      "accepted": 9
+    },
+    {
+      "stream": "old-meeting",
+      "rows": 4862,
+      "accepted": 377
+    },
+    {
+      "stream": "b20",
+      "rows": 5869,
+      "accepted": 406
+    }
+  ],
+  "stdout": "PASS cached_score_parity rows=24955\nPASS strict_entry_continuation_gap_and_reset\n",
+  "fixture_sha256": "599d7b0ebec146390f0cdb8555b244205cace1ed6400a41a348aa31cf6bc21a5",
+  "policy_sha256": "2825126d7af909318ce942bc83c3a96e18d2d3f44c127d338791282e4dd4a9c6",
+  "encoder_input_sha256": "40142ed8adfb35486036910012208dd404bd17c56b4cd45f631a8fec47a1f748"
+}

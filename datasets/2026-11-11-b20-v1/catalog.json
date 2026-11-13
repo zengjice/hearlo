@@ -4,11 +4,21 @@
   "recording": "recording.zip",
   "sha256": "a040df5d13c57372c4926bd96f1c60dc2bb37215b73e06cc1bcd22ca9500906e",
   "duration_sec": 115.86,
-  "role": "diagnostic_and_future_regression_candidate",
-  "labels": "not yet annotated",
-  "training_started": false,
+  "role": "diagnostic_and_partial_adaptation_train",
+  "labels": "3 confirmed partial filler intervals; unmarked audio remains unknown",
+  "label_manifest": "manifests/boundary-priority-v1.json",
+  "listening_feedback_manifest": "manifests/continuation-listening-v1.json",
+  "known_seconds_with_20ms_edge_guard": {
+    "weaken": 3.748270833333333,
+    "keep": 0.0,
+    "unknown": 112.11172916666666
+  },
+  "training_started": true,
+  "adaptation_view": "manifests/onset-adaptation-v1.json",
   "independent_blind_test": false,
   "cloud_upload_authorized_for_this_source": false,
   "local_storage": "hard link to original ZIP; no second data-block allocation; independent pathname survives original unlink",
-  "audit_report": "../../build/reports/meeting-07b63f3c-b20-v1/audit.json"
+  "audit_report": "../../build/reports/meeting-07b63f3c-b20-v1/audit.json",
+  "render_deadline_listening_manifest": "manifests/render-deadline-listening-v1.json",
+  "guarded_continuity_listening_manifest": "manifests/guarded-continuity-listening-v1.json"
 }

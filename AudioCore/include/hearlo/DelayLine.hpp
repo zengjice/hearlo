@@ -19,6 +19,7 @@ struct DetectionSpan {
     float gain;
     uint32_t releaseFrames = 0; // Zero uses the delay line default; carried with the revision.
     FadeCurve fadeCurve = FadeCurve::amplitude;
+    uint32_t attackFrames = 0; // Zero uses the delay line default.
 };
 
 struct DelayStatistics {

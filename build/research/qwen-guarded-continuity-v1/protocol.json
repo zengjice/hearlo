@@ -1,0 +1,14 @@
+{
+  "initial_head_sha256": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "continuation_head_sha256": "c094dc628e244f7033354c7b36776671da99fa46382699c836ce25df1c390b4e",
+  "rule": "Old strict three-cell entry; on an adjacent accepted interval, either old pair or adapted pair may continue. A real gap requires old strict entry again.",
+  "deployed_heads": 2,
+  "shared_encoder": 1,
+  "new_training": false,
+  "threshold": 0.005040474721221557,
+  "posthoc_architecture_after_single_head_failure": true,
+  "Dev_is_independent": false,
+  "audition_gate": "Retain all baseline half-covered targets, no added known KEEP/protected contact in 281 Train/old meeting/fixed Dev, no synthetic zero; p0 core minima 95/99/90%, p0 extra boundary at most20ms. Full original gate and other-origin boundary failures stay reported; this is a limited local audition, not product acceptance.",
+  "single_candidate_no_threshold_scan": true,
+  "product_modified": false
+}

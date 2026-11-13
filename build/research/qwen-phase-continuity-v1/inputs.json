@@ -1,0 +1,51 @@
+{
+  "old_features": "/Volumes/Inbox/Hearlo/experiments/qwen-single-head-joint-prefix-v1/supervised/features.npy",
+  "old_anchor_features": "/Volumes/Inbox/Hearlo/experiments/qwen-single-head-anchored-v1/anchor-features.npy",
+  "zero_features": "/Volumes/Inbox/Hearlo/experiments/qwen-single-head-anchored-v1/zero-features.npy",
+  "zero_labels": "/Volumes/Inbox/Hearlo/experiments/qwen-single-head-anchored-v1/zero-labels.npy",
+  "old_labels_pools": "/Volumes/Inbox/Hearlo/experiments/qwen-phase-continuity-v1/old-labels.npz",
+  "old_anchor_targets": "/Volumes/Inbox/Hearlo/experiments/qwen-phase-continuity-v1/old-anchor-targets.npy",
+  "phases": [
+    {
+      "name": "original",
+      "cache": "/Volumes/Inbox/Hearlo/experiments/qwen-b20-onset-adaptation-v1/native/b20",
+      "shift": -74975,
+      "labels": "/Volumes/Inbox/Hearlo/experiments/qwen-phase-continuity-v1/original-labels.npz",
+      "positive_cells": 185,
+      "query_sha256": "0619a47e977cdd78e04bd0e7bb9ddd38d8804b77cb2462e63df070e88e4eab90",
+      "features_sha256": "b451869940b1a50f575b7def870d67a48c35abab8f8ca0e07df1e71185854cbd",
+      "labels_sha256": "211707e211c16aef421cf8707baa826ed624a6fbfd396244b3a5652062f8a9bb"
+    },
+    {
+      "name": "p0",
+      "cache": "/Volumes/Inbox/Hearlo/experiments/qwen-phase-continuity-v1/native/p0",
+      "shift": -96,
+      "labels": "/Volumes/Inbox/Hearlo/experiments/qwen-phase-continuity-v1/p0-labels.npz",
+      "positive_cells": 184,
+      "query_sha256": "f1b55c155789bfb22ada6463ef2e7459c618601724bc50a5fe63017887a049d4",
+      "features_sha256": "c27a854c09258a8dfe32fd2e7b9e0440f1487d7874d738d4bb0f35ba0073c7ae",
+      "labels_sha256": "05131e4ff599b6e056004cad19b9ca5fa796410598eb48a103ff06b6f7d1f910"
+    },
+    {
+      "name": "p1",
+      "cache": "/Volumes/Inbox/Hearlo/experiments/qwen-phase-continuity-v1/native/p1",
+      "shift": 47904,
+      "labels": "/Volumes/Inbox/Hearlo/experiments/qwen-phase-continuity-v1/p1-labels.npz",
+      "positive_cells": 184,
+      "query_sha256": "445779c155b1508ea870c60644189728d51e6f3103f5bebcd09575c954021441",
+      "features_sha256": "f7b3913927efbb565e4f2d0ae477443b0211ca7315e9c70dfecc3af05b354af8",
+      "labels_sha256": "578bcb7c6ad02337aa8817e461e15a7d6f63e75dc47e7d1357003ad7f9a08739"
+    }
+  ],
+  "initial_sha256": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "Dev_fitting": false,
+  "unknowns_are_labels": false,
+  "sha256": {
+    "/Volumes/Inbox/Hearlo/experiments/qwen-single-head-joint-prefix-v1/supervised/features.npy": "e307e04f83dceb4bab0ffdcc07cd690006f2660d232bf67723baa992e2f2684c",
+    "/Volumes/Inbox/Hearlo/experiments/qwen-single-head-anchored-v1/anchor-features.npy": "6b131866b7857e352bf41f55e41894723923916ccacba4b5e4cd263cece694a5",
+    "/Volumes/Inbox/Hearlo/experiments/qwen-phase-continuity-v1/old-labels.npz": "2069b3742064903fddb76084032f5ae5f7a64ba384f06a9038bbf5a7daee307f",
+    "/Volumes/Inbox/Hearlo/experiments/qwen-phase-continuity-v1/old-anchor-targets.npy": "fba3a8b085070f06345d26755521e9862ca46918bf214064b2c3df049738ece6",
+    "/Volumes/Inbox/Hearlo/experiments/qwen-single-head-anchored-v1/zero-features.npy": "c58bf6ce202b935db1b323f6ecc267876d7a95e244c1c34ea81f25eb1adfc30e",
+    "/Volumes/Inbox/Hearlo/experiments/qwen-single-head-anchored-v1/zero-labels.npy": "75406b6a741fbb257024c2a4a522aa705ef6b5632651fe038a93de7961341a54"
+  }
+}

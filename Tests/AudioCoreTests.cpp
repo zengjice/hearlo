@@ -363,6 +363,40 @@ void lateExtensionAndSeparateEnvelopes() {
         require(output[i] == 1, "Same gain must not merge across an unconfirmed gap");
 }
 
+void touchingMuteEnvelopes() {
+    constexpr uint32_t delay = 4800, edge = 144, join = 1440, end = 2400;
+    auto render = [&](uint32_t quantum, bool single, uint32_t gap, uint32_t arrival) {
+        hearlo::DelayLine line(48000, 1, delay, edge, edge);
+        line.setEnabled(true); line.reset(1, 1);
+        std::vector<float> input(delay, 1), scratch(delay), output(2880);
+        line.process(input.data(), scratch.data(), delay);
+        require(line.submit({1, 1, 480, single ? end : join, 0}), "Queue first mute interval");
+        uint32_t cursor = 0;
+        while (cursor < output.size()) {
+            if (!single && cursor == arrival)
+                require(line.submit({1, 1, join + gap, end, 0}), "Queue following mute interval");
+            const auto next = cursor < arrival ? arrival : static_cast<uint32_t>(output.size());
+            const auto count = std::min({quantum, next - cursor, static_cast<uint32_t>(output.size()) - cursor});
+            line.process(input.data(), output.data() + cursor, count);
+            cursor += count;
+        }
+        require(line.statistics().acceptedSpans == (single ? 1 : 2), "Touching mute retains decision accounting");
+        return output;
+    };
+    const auto expected = render(240, true, 0, 960);
+    for (const auto quantum : {240u, 127u, 1u}) {
+        const auto actual = render(quantum, false, 0, 960);
+        require(actual == expected, "Timely touching mute intervals must match one uninterrupted interval");
+        const auto separate = render(quantum, false, 1, 960);
+        require(separate[join] == 1, "Even a one-sample unconfirmed gap stays unchanged");
+        const auto late = render(quantum, false, 0, join - edge / 2);
+        require(late[join - edge / 2 - 1] > 0, "Late mute fixture has already begun recovering");
+        for (uint32_t i = 1; i < late.size(); ++i)
+            require(std::abs(late[i] - late[i-1]) <= 1.5f / edge + 1e-6f,
+                    "Late touching mute cannot erase audible recovery with a hard gain jump");
+    }
+}
+
 void queuePressure() {
     hearlo::SPSCQueue<uint64_t, 17> queue;
     constexpr uint64_t count = 200000;
@@ -424,6 +458,34 @@ void decibelFade() {
     for (uint32_t i = 1440 + release; i < delay; ++i)
         require(revoked[i * 2] == 1, "Decibel fading does not prolong revision recovery");
 }
+void shortMute() {
+    constexpr uint32_t delay = 4800, edge = 144;
+    auto render = [&](uint32_t quantum, bool perDecision) {
+        hearlo::DelayLine line(48000,2,delay,perDecision ? 720 : edge,perDecision ? 1440 : edge);
+        line.setEnabled(true); line.reset(1,1);
+        std::vector<float> input(delay*2,1), scratch(delay*2), output(delay*2);
+        line.process(input.data(),scratch.data(),delay);
+        for (auto interval : {std::pair<uint64_t,uint64_t>{480,2400}, {2000,4200}})
+            require(line.submit({1,1,interval.first,interval.second,0,perDecision ? edge : 0,
+                                 hearlo::FadeCurve::amplitude,perDecision ? edge : 0}),"Submit short mute");
+        for(uint32_t cursor=0;cursor<delay;) {
+            const auto frames=std::min(quantum,delay-cursor);
+            line.process(input.data(),output.data()+2*cursor,frames);cursor+=frames;
+        }
+        return output;
+    };
+    const auto output=render(960,true);
+    require(output==render(960,false),"Per-span 3ms edges exactly match the reviewed global-edge replay");
+    require(output==render(127,true)&&output==render(1,true),"Short mute is callback-partition independent");
+    for(uint32_t i=0;i<delay;++i) {
+        const float gain=output[2*i];
+        require(gain>=0 && gain<=1 && gain==output[2*i+1],"Short mute is bounded and shared by channels");
+        if(i<=480 || i>=4199)require(gain==1,"Short mute leaves boundaries and outside audio unchanged");
+        if(i>=480+edge && i<4200-edge-1)require(gain==0,"Short mute reaches zero between its edges");
+        if(i)require(std::abs(gain-output[2*i-2])<=1.5f/edge+1e-6f,"Short mute avoids a hard gain jump");
+    }
+}
+
 void instantMute() {
     constexpr uint32_t delay=4800;
     auto render=[&](uint32_t quantum) {
@@ -467,8 +529,10 @@ int main() {
     continuousWordEnvelope();
     perDecisionRelease();
     lateExtensionAndSeparateEnvelopes();
+    touchingMuteEnvelopes();
     decibelFade();
     instantMute();
+    shortMute();
     queuePressure();
     std::cout << "PASS: sample identity, fixed delay, envelopes, stale/late results, bypass, concurrent queue\n";
 }

@@ -36,8 +36,9 @@ DetectorBacklogSnapshot DetectorStatistics::backlogSnapshot() const {
 DetectorPipeline::DetectorPipeline(AnalysisFeed& analysis, PlaybackFeed& playback, DetectorStatistics& statistics,
                                    float threshold, uint64_t configRevision, float gain, std::shared_ptr<AnalysisWake> wake, bool qwen)
     : analysis_(analysis), playback_(playback), statistics_(statistics), revision_(configRevision),
+      playbackGain_(gain), attackFrames_(processingAttackFrames(gain)),
       releaseFrames_(processingReleaseFrames(qwen, gain)),
-      fadeCurve_(gain == 0 ? FadeCurve::instant : processingUsesDecibelFade(qwen, gain) ? FadeCurve::decibels : FadeCurve::amplitude),
+      fadeCurve_(processingUsesDecibelFade(qwen, gain) ? FadeCurve::decibels : FadeCurve::amplitude),
       droppedFramesSeen_(analysis.statistics().droppedFrames),
       client_(threshold, gain == 0 ? processingGain(ProcessingStrength::strong) : gain,
               configRevision, statistics.requestTiming, statistics.resources, std::move(wake), qwen) {
@@ -156,8 +157,8 @@ void DetectorPipeline::poll(uint64_t previousWaitUs, bool waitedForDetector) {
                 statistics_.unmappedSpans.fetch_add(1);
                 continue;
             }
-            const float appliedGain=fadeCurve_ == FadeCurve::instant ? 0 : span.gain;
-            if (!playback_.submitDetection({reply.streamEpoch, reply.configRevision, source.start, source.end, appliedGain, releaseFrames_, fadeCurve_})) {
+            const float appliedGain=playbackGain_ == 0 ? 0 : span.gain;
+            if (!playback_.submitDetection({reply.streamEpoch, reply.configRevision, source.start, source.end, appliedGain, releaseFrames_, fadeCurve_, attackFrames_})) {
                 fail("Playback decision queue is full");
                 return;
             }

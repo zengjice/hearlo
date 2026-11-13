@@ -1,0 +1,10 @@
+{
+  "finite_gradients": true,
+  "trainable_tensors": 30,
+  "trainable_parameters": 143048,
+  "gradient_norm_before_clip": 26.460947036743164,
+  "old_anchor_residual": 0.0,
+  "new_anchor_residual": 9.5367431640625e-06,
+  "known_new_positive_cells_in_batch": 97,
+  "new_unknowns_supervised": false
+}

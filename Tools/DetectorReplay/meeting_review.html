@@ -7,30 +7,47 @@
 <h1 id="review-title">会议采样标注</h1>
 <p id="review-intro">听原声，核对范围：弱化仅指犹豫“呃／额”；保留用于正常词、嗯、的等；听不准就选不确定。不需要逐字转录。</p>
 <p class="muted" id="review-source">先停止 Hearlo 接入，避免原声被再次处理。本页不录音、不上传；保存直接写入本机，不下载文件。</p>
+<section id="boundary-help" hidden aria-label="边界核对操作说明">
+ <strong>只需要圈准“呃／额”的起点和终点</strong>
+ <ol>
+  <li>点<strong>① 听整句原声</strong>，找到这句里的“呃／额”。</li>
+  <li>分别点波形下方的<strong>只听前文 → 只听选中范围 → 只听后文</strong>。检查前文末尾、后文开头是否还留着“呃／额”。</li>
+  <li>前文有残留，就把左侧金线往左拉；后文有残留，就把右侧金线往右拉。选中范围里夹了正常字，则把对应边线往里收，再分别听一次。</li>
+  <li>选择<strong>“这是要处理的呃／额”</strong>，勾选“我已听音”，点<strong>确认以上范围</strong>，再点<strong>保存到本机</strong>。</li>
+ </ol>
+ <p class="muted">彩色框只是机器给的草稿；全部按钮播放的都是原声，不是静音后的版本。若这里不是填充音，选“这是正常内容”；拿不准就保留“我不确定”，不用硬猜。</p>
+</section>
 <div id="load-error" role="alert"></div><p id="stats">正在加载…</p><nav id="segments" aria-label="段落"></nav>
 <section id="card" hidden>
  <h2 id="heading"></h2><p id="coverage"></p>
  <div class="row"><button id="play-core">播放完整本段（检查漏标）</button><button id="play-context">整段连同前后文播放</button><button id="stop">停止播放</button></div>
  <h3>逐条听建议区间</h3>
- <p class="muted">直接点每条的蓝色“只听这段”；“听前后文”会多播放前后各 1 秒。需要改标签或边界，再点“调整范围／标签”。</p>
+ <p class="muted" id="range-help">直接点每条的蓝色“只听这段”；“听前后文”会多播放前后各 1 秒。需要改标签或边界，再点“调整范围／标签”。</p>
  <div id="ranges"></div><p id="empty" hidden>本段没有建议范围。仍需听完整段，检查是否有漏掉的犹豫音。</p>
  <h3>调整选中范围或补漏标</h3>
  <div class="row"><button id="zoom">放大选中范围</button><button id="reset-view">显示本段</button></div>
  <p class="muted">波形横轴是完整录音时间。点选色块；拖动金色边缘可微调。补漏标时点“新增范围”，再在空白波形上拖出范围。</p>
  <canvas id="wave" width="1000" height="190" aria-label="原声波形和标注范围"></canvas><div id="time-axis" class="row muted"></div>
+ <div class="row" id="partition-playback" aria-label="分开试听前文、选中范围和后文">
+  <button id="play-before" disabled>◀ 只听前文</button>
+  <button id="play-target" class="primary" disabled>▶ 只听选中范围</button>
+  <button id="play-after" disabled>▶ 只听后文</button>
+ </div>
+ <p class="muted" id="partition-times" aria-live="polite"></p>
+ <p class="muted">前文在当前左边界处结束，后文从当前右边界开始，各最多1秒，均不包含选中范围。移动边线后，三个按钮立即使用新范围。</p>
  <div class="row"><button id="add">新增范围（拖动波形）</button><span id="mode" class="muted"></span></div>
  <section id="editor" hidden>
   <p id="origin" class="muted"></p>
   <label>标签 <select id="label"><option value="weaken">弱化：犹豫呃／额</option><option value="keep">保留：正常词／其他声音</option><option value="unknown">不确定：跳过训练</option></select></label>
   <div class="row"><label>起点（秒）<input id="start" type="number" step="0.02"></label><label>终点（秒）<input id="end" type="number" step="0.02"></label><button id="apply-range">应用时间</button></div>
   <div class="row"><button data-edge="start" data-delta="-1">起点 −20ms</button><button data-edge="start" data-delta="1">起点 +20ms</button><button data-edge="end" data-delta="-1">终点 −20ms</button><button data-edge="end" data-delta="1">终点 +20ms</button></div>
-  <div class="row"><button id="play-target">播放选中范围</button><button id="play-before">播放范围前</button><button id="play-after">播放范围后</button><button id="delete">删除选中范围</button></div>
+  <div class="row"><button id="delete">删除选中范围</button></div>
   <label for="range-note">范围备注（可选）</label><textarea id="range-note" maxlength="1000"></textarea>
  </section>
  <label for="segment-note">本段备注（可选）</label><textarea id="segment-note" maxlength="2000"></textarea>
  <p><label><input id="listened" type="checkbox"> 我已听音并核对以上范围和标签</label></p>
  <div class="row"><button id="complete" class="primary">本段检查完整，其余声音保留</button><button id="partial">只确认所标范围，其余不确定</button></div>
- <p class="muted">两种确认都会保留你标出的“不确定”范围。修改标签或范围后，需再次确认本段。未检查的段落不会自动标为正常。已确认内容不会自动开始训练。</p>
+ <p class="muted" id="confirmation-hint">两种确认都会保留你标出的“不确定”范围。修改标签或范围后，需再次确认本段。未检查的段落不会自动标为正常。已确认内容不会自动开始训练。</p>
  <div class="row"><button id="previous">上一段</button><button id="next">下一段</button></div>
 </section>
 <div class="sticky"><button id="save" class="primary" disabled>保存草稿和确认到本机</button><span id="draft-status" class="muted"></span><div id="status" role="status" aria-live="polite"></div></div>

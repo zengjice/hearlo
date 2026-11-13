@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "rows": 5869,
+  "accepted": 406,
+  "maximum_probability_error": 1.1102230246251565e-16,
+  "ordered_cells_and_commands_exact": true,
+  "source_buffer_ms": 100,
+  "model_head_sha256": "68380223b4682f211a5d279763b800f48e8e598f5df121398c9933ec6b96c0c1",
+  "output_sha256": "83d5cc3284703a71d601667b01933b55f332676d53bdd4390b38a66988fc3350",
+  "scope": "Direct GPU detector on frozen phase-aligned input; no hardware or human quality inference"
+}

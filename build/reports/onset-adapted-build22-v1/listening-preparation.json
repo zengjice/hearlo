@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "package_sha256": "65fa13869bcb8346e59175d139a6f1b1b5da389f0efb1d6ec1a217b0142a8582",
+  "frames": 5561280,
+  "duration_sec": 115.86,
+  "native_gain_applied_exactly": true,
+  "new_model_run": false,
+  "candidate_audio_sha256": "e0b3e668280a5d1a1a0e2a4bb256b9385057f74f81d348a6d738124c88daaaf2"
+}

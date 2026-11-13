@@ -1,0 +1,24 @@
+{
+  "schema": "hearlo-render-deadline-listening-resolution-v1",
+  "feedback_sha256": "c3835f141b36ae7f6ea23fe4d728e880ba893cd6714f956efd83ddc52eb430bb",
+  "feedback_file": "build/research/qwen-render-deadline-v1/full-feedback/c3835f141b36ae7f6ea23fe4d728e880ba893cd6714f956efd83ddc52eb430bb.json",
+  "source_zip_sha256": "a040df5d13c57372c4926bd96f1c60dc2bb37215b73e06cc1bcd22ca9500906e",
+  "package_sha256": "b598e692b173c278c1070d400d5e4223a7ee502b25ef35f5f586a09301a095b6",
+  "audio_sha256": {
+    "original": "4b9a37323082e35c9fa2b32208994fffa2083f8af053830f3148c79f12f56b5f",
+    "baseline": "e0b3e668280a5d1a1a0e2a4bb256b9385057f74f81d348a6d738124c88daaaf2",
+    "candidate": "5d021db2c3544790832096c270029ce249478df4f542a1601e36fe3f4d616cd4"
+  },
+  "filler": "same",
+  "normal_content": "no",
+  "transition": "abrupt",
+  "notes": "震音比B有所改善",
+  "position_sec": 112.342759,
+  "decision": "Partial perceived tremor improvement; residual filler unchanged and abruptness remains. Retain scheduling candidate, keep quality issue open; diagnose remaining late execution separately from prediction holes.",
+  "residual_audit": "build/research/qwen-render-deadline-v1/feedback-residual-audit.json",
+  "new_training_labels": false,
+  "whole_recording_listened_assumed": false,
+  "independent_blind_evaluation": false,
+  "quality_accepted": false,
+  "original_boundary_gate_failed": true
+}

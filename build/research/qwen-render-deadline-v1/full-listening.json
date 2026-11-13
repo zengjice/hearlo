@@ -1,0 +1,79 @@
+{
+  "schema": "hearlo-render-deadline-audition-v1",
+  "duration_sec": 115.86,
+  "audio": {
+    "original": {
+      "path": "build/reports/meeting-07b63f3c-b20-v1/data/audio/original.wav",
+      "sha256": "4b9a37323082e35c9fa2b32208994fffa2083f8af053830f3148c79f12f56b5f",
+      "frames": 5561280,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    "baseline": {
+      "path": "build/reports/onset-adapted-build22-v1/data/native-build22.wav",
+      "sha256": "e0b3e668280a5d1a1a0e2a4bb256b9385057f74f81d348a6d738124c88daaaf2",
+      "frames": 5561280,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    "candidate": {
+      "path": "build/research/qwen-render-deadline-v1/data/optimized-full.wav",
+      "sha256": "5d021db2c3544790832096c270029ce249478df4f542a1601e36fe3f4d616cd4",
+      "frames": 5561280,
+      "sample_rate": 48000,
+      "channels": 2
+    }
+  },
+  "segments": [
+    {
+      "index": 1,
+      "start_sec": 0.0,
+      "end_sec": 18.02
+    },
+    {
+      "index": 2,
+      "start_sec": 18.02,
+      "end_sec": 36.02
+    },
+    {
+      "index": 3,
+      "start_sec": 36.02,
+      "end_sec": 54.04
+    },
+    {
+      "index": 4,
+      "start_sec": 54.04,
+      "end_sec": 72.06
+    },
+    {
+      "index": 5,
+      "start_sec": 72.06,
+      "end_sec": 90.06
+    },
+    {
+      "index": 6,
+      "start_sec": 90.06,
+      "end_sec": 108.1
+    },
+    {
+      "index": 7,
+      "start_sec": 108.1,
+      "end_sec": 115.86
+    }
+  ],
+  "model_sha256": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "source_zip_sha256": "a040df5d13c57372c4926bd96f1c60dc2bb37215b73e06cc1bcd22ca9500906e",
+  "native_trace_sha256": "da1f449359f55430dc32ee677cc17c5e9e8258b9a2818119bfcbcef8cc3f5654",
+  "native_gain_sha256": "c9bc6fb6ea04aa2e0b8d8bcd6092380ae540a6cad579e8cadd24087366c77f50",
+  "source_buffer_ms": 100,
+  "fixed_digital_output_delay_ms": 120,
+  "render_defer_ms": 10,
+  "trained_on_this_source": true,
+  "new_training": false,
+  "quality_accepted": false,
+  "independent_blind_evaluation": false,
+  "source_times_native_gain_exact": true,
+  "normalization": false,
+  "duration_changed": false,
+  "scope": "A original; B prior Build22 real-time source-zero replay; C unchanged detector and DSP, with half-period deferred render in existing output queue. 20 ms callback prototype; not integrated into hardware worker or installer."
+}

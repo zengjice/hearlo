@@ -1,0 +1,13 @@
+{
+  "schema": "hearlo-confirmed-continuation-experiment-v1",
+  "method": "Enter only when three cells exceed the unchanged threshold. Continue an adjacent/overlapping accepted interval when its first two cells pass; the third guard may fail. No new isolated entry, no blind hangover, no threshold scan.",
+  "threshold": 0.005040474721221557,
+  "output_cells": 2,
+  "source_buffer_ms": 100,
+  "fade_ms": 3,
+  "training": false,
+  "new_encoder_inference": false,
+  "new_meeting_scope": "Replay phase 15595 matches all 162 candidates across three review windows. Whole recording differs by two additional candidates outside those windows; not an exact original score reconstruction.",
+  "checks": ["Fixed 50 Dev: no newly touched known KEEP samples; retain original half-covered targets.", "Old 97.3-second labeled meeting: no newly touched known KEEP samples; retain original half-covered targets.", "Three B20 references: report actual-timing coverage and inside gaps, no whole-meeting accuracy claim."],
+  "stop": "Any new known KEEP contact or lost half-covered target rejects this candidate; no parameter sweep or shipping. Compare fixed cached logits first, and create listening audio only if protection passes."
+}

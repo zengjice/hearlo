@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新模型完整音频对照</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#172435;background:#f3f5f8;color-scheme:light}body{max-width:860px;margin:32px auto;padding:0 20px 48px;line-height:1.65}h1{font-size:27px}.card{background:white;border:1px solid #dce2eb;border-radius:14px;padding:22px;margin:20px 0}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}button,select,textarea{font:inherit;border:1px solid #bdc9d7;border-radius:8px;padding:9px 13px}button{background:white;cursor:pointer}button[aria-pressed=true],button[type=submit]{background:#1769bf;color:white}button:disabled{opacity:.5;cursor:wait}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #80b9ed}audio,textarea{width:100%;box-sizing:border-box}label{display:block;margin:14px 0}.muted{color:#53657a;font-size:14px}.notice{background:#fff1c7;border-radius:8px;padding:12px 16px}[hidden]{display:none!important}a{color:#1769bf}#error{color:#ab2525}
+</style>
+<h1>新模型完整音频对照</h1>
+<p>同一份样本，完整 <strong>1分55.86秒</strong>。新版采用<strong>新动作头＋连续确认＋3毫秒静音过渡</strong>，保持原时间轴。</p>
+<p class="notice">试听前先停止 Hearlo 接入，避免重复处理。页面不会自动播放。</p>
+<section class="card">
+ <div class="row" id="versions">
+  <button id="original" type="button" aria-pressed="true" disabled>A · 原声</button>
+  <button id="baseline" type="button" aria-pressed="false" disabled>B · Build21对照</button>
+  <button id="candidate" type="button" aria-pressed="false" disabled>C · 新模型＋优化</button>
+ </div>
+ <audio id="originalAudio" controls preload="metadata" src="/audio/original.wav"></audio>
+ <audio id="baselineAudio" controls preload="metadata" src="/audio/baseline.wav" hidden></audio>
+ <audio id="candidateAudio" controls preload="metadata" src="/audio/candidate.wav" hidden></audio>
+ <div class="row"><button id="back" type="button" disabled>后退5秒</button><button id="start" type="button" disabled>从头开始</button><span id="position" class="muted">正在加载…</span></div>
+ <p class="muted">切换版本保持同一播放位置；播放中切换会继续播放。可先听C，遇到问题后退5秒，再切A或B比较。</p>
+ <p id="error" role="alert"></p>
+</section>
+<section class="card">
+ <strong>快速定位（只跳转，不自动播放）</strong>
+ <div class="row" id="targets"><button type="button" data-time="35.7" disabled>第一处 · 0:35.7</button><button type="button" data-time="52.1" disabled>第二处 · 0:52.1</button><button type="button" data-time="61.8" disabled>第三处 · 1:01.8</button></div>
+ <div id="segments" class="row"></div>
+ <p class="muted">七个采样片段已连续拼接，可以从头听到尾，不限于之前的三处标注。</p>
+</section>
+<section class="card">
+ <strong>整段或所听部分的反馈</strong>
+ <form id="feedback">
+  <label>C相对B，填充音残留： <select name="filler" required><option value="">请选择…</option><option value="less">更少</option><option value="same">差不多</option><option value="more">更多</option><option value="uncertain">不确定</option></select></label>
+  <label>C是否影响正常词： <select name="normal_content" required><option value="">请选择…</option><option value="no">未察觉影响</option><option value="yes">有变小、缺字或听不清</option><option value="uncertain">不确定</option></select></label>
+  <label>C的停顿／过渡听感（可选）： <select name="transition"><option value="">暂不评价</option><option value="natural">自然，可以接受</option><option value="abrupt">仍有突兀或破音</option><option value="uncertain">不确定</option></select></label>
+  <label>备注或问题位置（可选）<textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+  <button type="button" id="mark">把当前时间填入备注</button>
+  <label><input name="listened" type="checkbox" required> 我已对照试听所反馈的部分</label>
+  <button type="submit" id="save">保存反馈到本机</button><p id="saveStatus" role="status"></p>
+ </form>
+ <p class="muted">选择会自动保留为本页草稿，点击保存后提交到本机，无需下载。只听了部分也可以反馈。</p>
+</section>
+<details class="muted"><summary>试听版本说明与完整音频链接</summary>
+ <p>B、C均为本地规则回放，音量未归一化、时长未缩短；C是在全部可用流式特征上应用新动作头，不是只修剪三处标注。两版沿用原消费到达时序与100毫秒缓冲。前6秒缺少录制前上下文，不用于判断与现场原版本的一致性。</p>
+ <p>这份录音参与了新模型训练。C仍有标注范围外处理的风险，尚未进入安装包，也不代表新会议准确率或新的实时耗时测量。</p>
+ <p><a href="/audio/original.wav">完整原声</a> · <a href="/audio/baseline.wav">完整Build21对照</a> · <a href="/audio/candidate.wav">完整新模型处理后</a> · <a href="http://127.0.0.1:57161/">两处短段检查页</a></p>
+</details>
+<script>
+const PACKAGE='d45b54ac3f00303fec7702c1284e04222f761f267d30e5d2de173fe43cf057a4',draftKey='hearlo-onset-full-'+PACKAGE;
+const players=['original','baseline','candidate'].map(id=>document.querySelector('#'+id+'Audio'));
+const versions=['original','baseline','candidate'].map(id=>document.querySelector('#'+id));
+const error=document.querySelector('#error'),form=document.querySelector('#feedback'),saveStatus=document.querySelector('#saveStatus');
+let active=players[0];
+const stamp=t=>`${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5,'0')}`;
+function position(){document.querySelector('#position').textContent=`${stamp(active.currentTime)} / ${stamp(active.duration||115.86)}`;}
+function seek(t){active.currentTime=Math.max(0,Math.min(t,active.duration||115.86));position();}
+function switchVersion(next){
+ if(next===active)return;
+ const time=active.currentTime,playing=!active.paused&&!active.ended,volume=active.volume,muted=active.muted,speed=active.playbackRate;
+ active.pause();active.hidden=true;active=next;active.hidden=false;active.volume=volume;active.muted=muted;active.playbackRate=speed;seek(time);
+ versions.forEach((b,i)=>b.setAttribute('aria-pressed',players[i]===active));
+ if(playing)active.play().catch(()=>error.textContent='请点击播放按钮继续。');
+}
+for(const player of players){player.addEventListener('timeupdate',()=>{if(player===active)position();});player.addEventListener('error',()=>error.textContent='音频读取失败，请确认Inbox移动盘仍已连接。');}
+function ready(player){if(player.error)return Promise.reject(new Error('读取失败'));if(player.readyState>=1)return Promise.resolve();return new Promise((resolve,reject)=>{player.addEventListener('loadedmetadata',resolve,{once:true});player.addEventListener('error',reject,{once:true});});}
+versions.forEach((b,i)=>b.onclick=()=>switchVersion(players[i]));
+document.querySelector('#back').onclick=()=>seek(active.currentTime-5);document.querySelector('#start').onclick=()=>seek(0);
+document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>seek(Number(b.dataset.time)));
+Promise.all([...players.map(ready),fetch('/manifest.json').then(r=>{if(!r.ok)throw new Error('清单加载失败');return r.json();})]).then(values=>{
+ const info=values[3];if(players.some(p=>Math.abs(p.duration-info.duration_sec)>.001))throw new Error('版本时长不一致');
+ for(const b of document.querySelectorAll('#versions button,#back,#start,#targets button'))b.disabled=false;
+ for(const s of info.segments){const b=document.createElement('button');b.type='button';b.textContent=`第${s.index}段 · ${stamp(s.start_sec)}`;b.onclick=()=>seek(s.start_sec);document.querySelector('#segments').append(b);}
+ position();
+}).catch(()=>error.textContent='试听未能完整载入，请确认本地服务和Inbox移动盘可用后刷新。');
+function answers(){const d=Object.fromEntries(new FormData(form));d.listened=form.elements.listened.checked;return d;}
+form.addEventListener('input',()=>{localStorage.setItem(draftKey,JSON.stringify(answers()));saveStatus.textContent='草稿已保留，听完后点保存。';});
+try{const saved=JSON.parse(localStorage.getItem(draftKey)||'null');if(saved){for(const name of ['filler','normal_content','transition','notes'])form.elements[name].value=saved[name]||'';form.elements.listened.checked=saved.listened===true;saveStatus.textContent='已恢复本页草稿。';}}catch{}
+document.querySelector('#mark').onclick=()=>{const notes=form.elements.notes;notes.value=(notes.value?notes.value+'\n':'')+stamp(active.currentTime)+' ';notes.dispatchEvent(new Event('input',{bubbles:true}));notes.focus();};
+form.onsubmit=async e=>{e.preventDefault();const button=document.querySelector('#save'),data=answers();data.package_sha256=PACKAGE;data.position_sec=active.currentTime;button.disabled=true;saveStatus.textContent='正在保存…';try{const r=await fetch('/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw new Error('save failed');saveStatus.textContent='已保存到本机，无需下载。';}catch{saveStatus.textContent='保存失败，草稿仍在，请勿清除浏览器数据。';}finally{button.disabled=false;}};
+</script></html>

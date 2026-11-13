@@ -1,0 +1,84 @@
+{
+  "schema": "hearlo-onset-full-audition-v1",
+  "duration_sec": 115.86,
+  "audio": {
+    "original": {
+      "path": "build/reports/meeting-07b63f3c-b20-v1/data/audio/original.wav",
+      "sha256": "4b9a37323082e35c9fa2b32208994fffa2083f8af053830f3148c79f12f56b5f",
+      "frames": 5561280,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    "baseline": {
+      "path": "build/research/b20-frame-diagnosis-v1/data/candidate.wav",
+      "sha256": "465467c84f45281ff4e18758594ad55e56b210749800d1a7e1d641a78e996794",
+      "frames": 5561280,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    "candidate": {
+      "path": "build/research/qwen-b20-onset-adaptation-v1/data/candidate.wav",
+      "sha256": "e9fc8f1561c754ef39693b8e1a3de71270674dd19125d3af91a6e0e6d2969029",
+      "frames": 5561280,
+      "sample_rate": 48000,
+      "channels": 2
+    }
+  },
+  "segments": [
+    {
+      "index": 1,
+      "start_sec": 0.0,
+      "end_sec": 18.02
+    },
+    {
+      "index": 2,
+      "start_sec": 18.02,
+      "end_sec": 36.02
+    },
+    {
+      "index": 3,
+      "start_sec": 36.02,
+      "end_sec": 54.04
+    },
+    {
+      "index": 4,
+      "start_sec": 54.04,
+      "end_sec": 72.06
+    },
+    {
+      "index": 5,
+      "start_sec": 72.06,
+      "end_sec": 90.06
+    },
+    {
+      "index": 6,
+      "start_sec": 90.06,
+      "end_sec": 108.1
+    },
+    {
+      "index": 7,
+      "start_sec": 108.1,
+      "end_sec": 115.86
+    }
+  ],
+  "model_sha256": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "source_zip_sha256": "a040df5d13c57372c4926bd96f1c60dc2bb37215b73e06cc1bcd22ca9500906e",
+  "candidate_policy": {
+    "model": "Qwen audio encoder plus newly adapted single action head",
+    "confirmation": "strict-entry-adjacent-pair-v1",
+    "processing": "mute",
+    "attack_ms": 3,
+    "release_ms": 3,
+    "source_buffer_ms": 100
+  },
+  "source_pcm_times_native_gain_exact": true,
+  "audio_reused_without_changes": true,
+  "new_training_or_encoder_run": false,
+  "normalization": false,
+  "duration_changed": false,
+  "trained_on_this_source": true,
+  "independent_blind_evaluation": false,
+  "training_gate_passed": false,
+  "product_changed": false,
+  "scope": "Full locally reconstructed source stream, frozen original reply-consumption times. First six seconds lack preceding recording context; not a new live-product timing measurement."
+}

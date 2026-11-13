@@ -1,0 +1,3091 @@
+{
+  "limited_audition_gate_passed": true,
+  "new_keep_samples": 0,
+  "new_protected_samples": 0,
+  "meeting_new_keep_samples": 0,
+  "lost_targets": [],
+  "zero_commands": 0,
+  "phases": [
+    {
+      "phase": "original",
+      "commands": 475,
+      "targets": [
+        {
+          "id": "proposal-01",
+          "before_core": 1.0,
+          "after_core": 1.0,
+          "extra_boundary_ms": 0.0
+        },
+        {
+          "id": "proposal-02",
+          "before_core": 1.0,
+          "after_core": 1.0,
+          "extra_boundary_ms": 0.0
+        },
+        {
+          "id": "proposal-03",
+          "before_core": 1.0,
+          "after_core": 1.0,
+          "extra_boundary_ms": 0.0
+        }
+      ]
+    },
+    {
+      "phase": "p0",
+      "commands": 457,
+      "targets": [
+        {
+          "id": "proposal-01",
+          "before_core": 0.9077228801743618,
+          "after_core": 0.9846471898588118,
+          "extra_boundary_ms": 0.0
+        },
+        {
+          "id": "proposal-02",
+          "before_core": 1.0,
+          "after_core": 1.0,
+          "extra_boundary_ms": 0.0
+        },
+        {
+          "id": "proposal-03",
+          "before_core": 0.7117044669221587,
+          "after_core": 0.9891436828548094,
+          "extra_boundary_ms": 0.0
+        }
+      ]
+    },
+    {
+      "phase": "p1",
+      "commands": 424,
+      "targets": [
+        {
+          "id": "proposal-01",
+          "before_core": 0.7384893988685716,
+          "after_core": 0.7384893988685716,
+          "extra_boundary_ms": 0.0
+        },
+        {
+          "id": "proposal-02",
+          "before_core": 1.0,
+          "after_core": 1.0,
+          "extra_boundary_ms": 0.0
+        },
+        {
+          "id": "proposal-03",
+          "before_core": 0.9288308098259722,
+          "after_core": 0.9288308098259722,
+          "extra_boundary_ms": 0.0
+        }
+      ]
+    },
+    {
+      "phase": "p05",
+      "commands": 474,
+      "targets": [
+        {
+          "id": "proposal-01",
+          "before_core": 0.9384926040481418,
+          "after_core": 0.9538774659850318,
+          "extra_boundary_ms": 60.0
+        },
+        {
+          "id": "proposal-02",
+          "before_core": 1.0,
+          "after_core": 1.0,
+          "extra_boundary_ms": 0.0
+        },
+        {
+          "id": "proposal-03",
+          "before_core": 1.0,
+          "after_core": 1.0,
+          "extra_boundary_ms": 0.0
+        }
+      ]
+    }
+  ],
+  "contexts": [
+    {
+      "stage": "train",
+      "id": "0",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 2,
+      "after_half": 2,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "1",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "2",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "3",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 2,
+      "after_half": 2,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "4",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "5",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 4,
+      "after_half": 4,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "6",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "7",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "8",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "9",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 2,
+      "after_half": 2,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "10",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "11",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "12",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "13",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "14",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "15",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 3,
+      "after_half": 3,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "16",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "17",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "18",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "19",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "20",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "21",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "22",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "23",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "24",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 2,
+      "after_half": 2,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "25",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "26",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 3,
+      "after_half": 3,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "27",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "28",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "29",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "30",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "31",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "32",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "33",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "34",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "35",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 2,
+      "after_half": 2,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "36",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "37",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "38",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "39",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "40",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "41",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "42",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "43",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "44",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "45",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "46",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "47",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "48",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "49",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "50",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "51",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "52",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "53",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "54",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 2,
+      "after_half": 2,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "55",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "56",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "57",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "58",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "59",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "60",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "61",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "62",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "63",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "64",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "65",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "66",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "67",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "68",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "69",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "70",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "71",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "72",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "73",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "74",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "75",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "76",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "77",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "78",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "79",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "80",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "81",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "82",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "83",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "84",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "85",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "86",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "87",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "88",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "89",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "90",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "91",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "92",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "93",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "94",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "95",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "96",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "97",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "98",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "99",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "100",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "101",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "102",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "103",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "104",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "105",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "106",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "107",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "108",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "109",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "110",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "111",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "112",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "113",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "114",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "115",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "116",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "117",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "118",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "119",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "120",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "121",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "122",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "123",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "124",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "125",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "126",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "127",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "128",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "129",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "130",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "131",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "132",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "133",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "134",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "135",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "136",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "137",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "138",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "139",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "140",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "141",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "142",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "143",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "144",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "145",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "146",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "147",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "148",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "149",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "150",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "151",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "152",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "153",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "154",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "155",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "156",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "157",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "158",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "159",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "160",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "161",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "162",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "163",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "164",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "165",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "166",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "167",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "168",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "169",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "170",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "171",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "172",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "173",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "210",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "211",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "212",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "213",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "214",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "215",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "216",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "217",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "218",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "219",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "220",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "221",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "222",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "223",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "224",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 2,
+      "after_half": 2,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "225",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "226",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "227",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "228",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "229",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "230",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "231",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "232",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "233",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "234",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "235",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "236",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "237",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "238",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "239",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "240",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "241",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "242",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "243",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "244",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "245",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "246",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "247",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "248",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "249",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "250",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "251",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "252",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "253",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "254",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "255",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "256",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "257",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "258",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "259",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "260",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "261",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "262",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "263",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "264",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "265",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "266",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "267",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "268",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "269",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "270",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "271",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "272",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "273",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "274",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "275",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "276",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "277",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "278",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "279",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "280",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "293",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "295",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "296",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "297",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "298",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "299",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "300",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "301",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "302",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "303",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "304",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "305",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "306",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "topup-002",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "topup-003",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "topup-004",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "topup-005",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "topup-006",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "topup-008",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "topup-009",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "topup-010",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "BAC009S0003W0121",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "BAC009S0003W0123",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "BAC009S0006W0121",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "BAC009S0006W0122",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "BAC009S0006W0123",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "BAC009S0007W0124",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "history-2",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "history-210",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "history-145",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "history-280",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "new-primary-001",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "new-primary-005",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "new-primary-006",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "new-primary-014",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "train",
+      "id": "new-primary-017",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "zero6",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "292",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "175",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "191",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "192",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "193",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "197",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "198",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "199",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "200",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "201",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "202",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "203",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "204",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "205",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "206",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "207",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "208",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "209",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "285",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "287",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "289",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "290",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "291",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "294",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "179",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 2,
+      "after_half": 2,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "182",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "187",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "281",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "282",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "283",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "284",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "286",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "288",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "174",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "176",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "177",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "178",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "180",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "181",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "183",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "184",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "185",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "186",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "188",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "189",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "190",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 1,
+      "after_half": 1,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "194",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "195",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    },
+    {
+      "stage": "dev",
+      "id": "196",
+      "new_keep_samples": 0,
+      "new_protected_samples": 0,
+      "before_half": 0,
+      "after_half": 0,
+      "zero_commands": 0
+    }
+  ],
+  "quality_accepted": false,
+  "full_single_head_gates_passed": false,
+  "posthoc_architecture": true,
+  "unseen_phase_boundary_gate_passed": false
+}
