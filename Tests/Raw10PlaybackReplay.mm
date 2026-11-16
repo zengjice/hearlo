@@ -1,4 +1,5 @@
 #include "DetectorPipeline.hpp"
+#include "../Tools/AudioProbe/PlaybackWorker.hpp"
 #include "../Shared/ProcessingStrength.hpp"
 #import <Foundation/Foundation.h>
 #include <algorithm>
@@ -13,6 +14,7 @@
 #include <string>
 #include <thread>
 #include <vector>
+#include <mach/mach_time.h>
 
 namespace {
 using Clock=std::chrono::steady_clock;
@@ -46,6 +48,7 @@ int main(int argc,char** argv){
             auto playback=std::make_unique<hearlo::PlaybackFeed>(48000,quantum,delay,&analysis,1);
             // Keep only bounded event telemetry; full source audio is already in input.
             if(trace)playback->effectSample.start(std::make_unique<hearlo::EffectSampleData>(48000,2,1));
+            hearlo::PlaybackWorker worker(*playback,48000,quantum,0,true);
             hearlo::DetectorStatistics stats;
 #if defined(HEARLO_MFA_LINEAR_MODEL)
             constexpr float threshold=.9872376885394987f;
@@ -66,6 +69,8 @@ int main(int argc,char** argv){
                 std::this_thread::sleep_for(std::chrono::milliseconds(1));
             }
             require(stats.state.load()!=hearlo::DetectorState::failed,stats.errorMessage().c_str());
+            require(worker.statistics().ready && !worker.statistics().schedulingStatus && !worker.statistics().workgroupStatus,
+                    "Playback worker scheduling failed");
             const double configurationMs=std::chrono::duration<double,std::milli>(Clock::now()-loadStart).count();
             unsigned switchStep=0;
             NSMutableArray* selections=[NSMutableArray array];
@@ -106,8 +111,14 @@ int main(int argc,char** argv){
                 while(Clock::now()<deadline){pump();std::this_thread::sleep_for(std::chrono::microseconds(100));}
                 maxCallbackLateMs=std::max(maxCallbackLateMs,std::chrono::duration<double,std::milli>(Clock::now()-deadline).count());
                 const float* samples=start<frames?input.data()+start*2:tail.data();
-                require(playback->exchange(samples,output.data(),quantum),"Fixed playback callback failed");
-                require(playback->process()==hearlo::PlaybackRead::processed,"Playback worker failed");
+                require(playback->exchange(samples,output.data(),quantum,mach_absolute_time()),"Fixed playback callback failed");
+                const auto finishDeadline=Clock::now()+std::chrono::seconds(1);
+                while(playback->statistics().generatedFrames<start+quantum && !worker.statistics().workgroupStatus &&
+                      playback->statistics().fault==hearlo::PlaybackFault::none && Clock::now()<finishDeadline) {
+                    pump();std::this_thread::sleep_for(std::chrono::microseconds(100));
+                }
+                require(playback->statistics().generatedFrames==start+quantum && !worker.statistics().workgroupStatus &&
+                        playback->statistics().fault==hearlo::PlaybackFault::none,"Playback worker failed or missed its deadline");
                 for(uint32_t k=0;k<quantum;++k){
                     const uint64_t index=start+k;
                     if(index<totalDelay){require(output[k*2]==0&&output[k*2+1]==0,"Startup delay changed");continue;}
@@ -125,6 +136,10 @@ int main(int argc,char** argv){
                 pump();
             }
             require(sourceOutputFrames==frames&&maxStereoError<=1e-6,"Source length/order or stereo gain preservation failed");
+            worker.stop();
+            const auto workerStats=worker.statistics();
+            require(!workerStats.workgroupStatus && !workerStats.lateIntervals && workerStats.joins==workerStats.leaves &&
+                    workerStats.intervals==workerStats.finishes,"Worker deadline or lifecycle mismatch");
             const auto audio=playback->statistics();const auto dsp=playback->detectionStatistics();const auto feed=analysis.statistics();
             const auto timing=stats.requestTiming->snapshot();
             require(audio.capturedFrames==frames+totalDelay&&audio.playedFrames==frames+totalDelay,"Playback length changed");
@@ -159,6 +174,10 @@ int main(int argc,char** argv){
             std::ofstream gains(argv[2],std::ios::binary);gains.write(reinterpret_cast<const char*>(gain.data()),static_cast<std::streamsize>(gain.size()*sizeof(float)));gains.close();require(bool(gains),"Gain write failed");
             NSDictionary* report=@{@"model":qwen?@"qwen-metal":@"light",@"backend":@(timing.backend.c_str()),@"configuration_ms":@(configurationMs),@"input_frames48":@(frames),@"output_source_frames48":@(sourceOutputFrames),@"fixed_output_delay_frames48":@(totalDelay),
                 @"processing_strength":@(strength.c_str()),@"target_gain":@(targetGain),
+                @"production_playback_worker":@YES,@"render_defer_ms":@(workerStats.renderDelayUS/1000.0),
+                @"render_margin_min_ms":@(workerStats.renderMarginMinUS/1000.0),@"render_work_max_ms":@(workerStats.renderWorkMaxUS/1000.0),
+                @"worker_late_intervals":@(workerStats.lateIntervals),@"worker_intervals":@(workerStats.intervals),
+                @"worker_finishes":@(workerStats.finishes),@"worker_workgroup_status":@(workerStats.workgroupStatus),
                 @"callback_frames48":@(quantum),@"callback_late_max_ms":@(maxCallbackLateMs),@"stereo_error_max":@(maxStereoError),
                 @"pipeline_state":@(static_cast<unsigned>(state)),@"failure":@(failure.c_str()),@"requests":@(requests),@"completed":@(completed),
                 @"submitted_spans":@(submitted),@"unmapped_spans":@(unmapped),@"accepted_spans":@(dsp.acceptedSpans),@"expired_spans":@(dsp.expiredSpans),

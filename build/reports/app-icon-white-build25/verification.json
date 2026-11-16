@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "build": 25,
+  "namespace": "com.gravtice.hearlo",
+  "team": "2DD2PWDD7Y",
+  "file": "dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b25-Gravtice.dmg",
+  "bytes": 402895416,
+  "sha256": "638bae22be4f6934926586431082f20ff2b8101c8e84365d546ead5b06c8a98f",
+  "icon_sha256": "9f5c83a75934552eec45dc667df64fea3a7aa67a243262496864967d11fa9089",
+  "icon_sizes": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "system_icon_resolution_verified": true,
+  "nested_signatures_verified": true,
+  "readonly_dmg_matches_app": true,
+  "processing_identical_to_build23": true,
+  "all_model_resources_identical_to_build23": true,
+  "white_background_verified": true,
+  "build_script_tests_rerun": false,
+  "model_replay_rerun": false,
+  "notarized": false,
+  "installed_automatically": false
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "hearlo-build23-release-binding-v1",
+  "build": 23,
+  "model_onnx_sha256": "55cd44aa75a358c002bfe4c4fb437dd77c878014c638a1bf82c723900e4df348",
+  "installer_sha256": "b002767fccbfe74698b989ce6829717dcf3f90d40bb2259eccb61696da956669",
+  "report": "build/reports/guarded-continuity-build23-v1/RESULTS.md",
+  "native_verification_sha256": "fc726120887dc68c344220bdf2621bb8d89ba5d940aa843f5e337a99df0100a5",
+  "source_used_in_training": true,
+  "independent_blind_evaluation": false,
+  "quality_accepted": false
+}

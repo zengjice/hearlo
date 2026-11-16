@@ -79,6 +79,9 @@ QwenDetector::QwenDetector(const std::string& directory,float gain)
     Ort::SessionOptions options;
     options.SetIntraOpNumThreads(1); options.SetInterOpNumThreads(1);
     head_=Ort::Session(environment_,(directory+"/qwen-head.onnx").c_str(),options);
+    const auto outputShape=head_.GetOutputTypeInfo(0).GetTensorTypeAndShapeInfo().GetShape();
+    require(outputShape.size()==4 && outputShape[0]==1 && outputShape[2]==4 && outputShape[3]==4,
+            "Expected original-entry and continuation Qwen heads");
     std::ifstream stream(directory+"/qwen-encoder.bin",std::ios::binary);
     char magic[4]{}; stream.read(magic,4);
     require(std::memcmp(magic,"HQW1",4)==0 && read<uint32_t>(stream)==230,"Invalid Qwen weights");
@@ -160,18 +163,21 @@ QwenBatch QwenDetector::process(const float* input,uint32_t count) {
         auto tensor=Ort::Value::CreateTensor<float>(memory_,features.data(),features.size(),shape.data(),shape.size());
         const char* inputs[]={"features"}; const char* outputs[]={"logits"};
         auto output=head_.Run(Ort::RunOptions{nullptr},inputs,&tensor,1,outputs,1);
+        require(output[0].GetTensorTypeAndShapeInfo().GetShape()==std::vector<int64_t>({1,width,4,4}),"Invalid guarded head shape");
         const auto* logits=output[0].GetTensorData<float>();
         for(auto cell:cells) {
             require(result.count<result.frames.size(),"Qwen command limit exceeded");
             auto& frame=result.frames[result.count++];frame.cell=cell;
-            std::array<double,3> probabilities{};
+            std::array<double,3> original{},continuation{};
             for(auto k=cell-2;k<=cell;++k) {
-                const auto j=2*(index(k)-4*first);
-                const double difference=double(logits[j+1])-double(logits[j]);
-                require(std::isfinite(difference),"Non-finite Qwen output");
-                probabilities[k-(cell-2)]=1/(1+std::exp(-difference));
+                const auto j=4*(index(k)-4*first);
+                const double a=double(logits[j+1])-double(logits[j]);
+                const double b=double(logits[j+3])-double(logits[j+2]);
+                require(std::isfinite(a)&&std::isfinite(b),"Non-finite guarded Qwen output");
+                original[k-(cell-2)]=1/(1+std::exp(-a));
+                continuation[k-(cell-2)]=1/(1+std::exp(-b));
             }
-            frame.probability=confirmation_.observe(cell,probabilities);
+            frame.probability=confirmation_.observe(cell,original,continuation);
             if(frame.probability>=acceptancePoint) frame.span=DetectorSpan{origin_+uint64_t((cell-2)*320),origin_+uint64_t(cell*320),gain_};
         }
         if(pcm_.size()==32000) history_[block]=std::move(current);

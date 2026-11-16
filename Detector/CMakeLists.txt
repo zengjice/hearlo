@@ -139,7 +139,7 @@ elseif(HEARLO_ACOUSTIC_MODEL_KIND STREQUAL "mfa-linear")
     target_compile_options(mfa-linear-detector-tests PRIVATE -Wall -Wextra -Werror)
     add_test(NAME mfa-linear-detector COMMAND mfa-linear-detector-tests "${HEARLO_ACOUSTIC_MODEL_DIR}/filler.onnx")
     add_executable(HearloPlaybackReplay MACOSX_BUNDLE ../Tests/Raw10PlaybackReplay.mm)
-    target_link_libraries(HearloPlaybackReplay PRIVATE HearloDetectorPipeline)
+    target_link_libraries(HearloPlaybackReplay PRIVATE HearloDetectorPipeline HearloPlaybackWorker)
     target_compile_definitions(HearloPlaybackReplay PRIVATE HEARLO_MFA_LINEAR_MODEL=1)
     target_compile_options(HearloPlaybackReplay PRIVATE -fobjc-arc -Wall -Wextra -Werror)
     set_target_properties(HearloPlaybackReplay PROPERTIES
@@ -194,7 +194,7 @@ if(HEARLO_ACOUSTIC_MODEL_KIND STREQUAL "raw10")
         COMMAND "${CMAKE_COMMAND}" -E copy_directory "$<TARGET_BUNDLE_DIR:HearloDetector>"
             "$<TARGET_BUNDLE_DIR:HearloRaw10XPCReplay>/Contents/XPCServices/HearloDetector.xpc")
     add_executable(HearloRaw10PlaybackReplay MACOSX_BUNDLE ../Tests/Raw10PlaybackReplay.mm)
-    target_link_libraries(HearloRaw10PlaybackReplay PRIVATE HearloDetectorPipeline)
+    target_link_libraries(HearloRaw10PlaybackReplay PRIVATE HearloDetectorPipeline HearloPlaybackWorker)
     target_compile_options(HearloRaw10PlaybackReplay PRIVATE -fobjc-arc -Wall -Wextra -Werror)
     set_target_properties(HearloRaw10PlaybackReplay PROPERTIES
         MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/../Tests/Raw10PlaybackReplay-Info.plist.in")

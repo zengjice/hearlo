@@ -69,6 +69,7 @@ bool PlaybackFeed::exchange(const float* input, float* output, uint32_t frames, 
 }
 
 bool PlaybackFeed::pendingHostTime(uint64_t& time) const noexcept {
+    if (prepared_) { time = preparedHostTime_; return true; }
     const auto* block = inputQueue_.front();
     if (!block) return false;
     time = block->callbackHostTime;
@@ -76,14 +77,32 @@ bool PlaybackFeed::pendingHostTime(uint64_t& time) const noexcept {
 }
 
 PlaybackRead PlaybackFeed::process() noexcept {
+    const auto state = prepare();
+    return state == PlaybackRead::processed ? render() : state;
+}
+
+PlaybackRead PlaybackFeed::prepare() noexcept {
     if (fault_.load() != PlaybackFault::none) return PlaybackRead::failed;
+    if (prepared_) return PlaybackRead::processed;
     Block block;
     if (!inputQueue_.pop(block)) return PlaybackRead::empty;
-    uint32_t normalized = 0, converted = 0;
+    uint32_t normalized = 0;
     if (!capture_.process(block.samples.data(), callbackFrames_, normalized_.data(), normalized_.size() / 2, normalized)) {
         fail(PlaybackFault::conversion);
         return PlaybackRead::failed;
     }
+    preparedFrames_ = normalized;
+    preparedHostTime_ = block.callbackHostTime;
+    prepared_ = true;
+    if (analysis_) analysis_->submit(normalized_.data(), normalized, normalizedFrames_.load());
+    return PlaybackRead::processed;
+}
+
+PlaybackRead PlaybackFeed::render() noexcept {
+    if (fault_.load() != PlaybackFault::none) return PlaybackRead::failed;
+    if (!prepared_) return PlaybackRead::empty;
+    const auto normalized = preparedFrames_;
+    uint32_t converted = 0;
     EffectSample::Access capture(effectSample);
     const auto sourceStart = static_cast<int64_t>(normalizedFrames_.load()) - line_.delayFrames();
     line_.process(normalized_.data(), processed_.data(), normalized, appliedGains_.data(),
@@ -91,7 +110,7 @@ PlaybackRead PlaybackFeed::process() noexcept {
     if (capture.data) {
         const auto gain = line_.appliedGainStatistics();
         capture.data->audio(original_.data(), processed_.data(), appliedGains_.data(), normalized,
-                            sourceStart, block.callbackHostTime, gain.revision, line_.lastBlockEnabled(), mach_absolute_time());
+                            sourceStart, preparedHostTime_, gain.revision, line_.lastBlockEnabled(), mach_absolute_time());
     }
     if (!output_.process(processed_.data(), normalized, converted_.data(), converted_.size() / 2, converted)) {
         fail(PlaybackFault::conversion);
@@ -101,9 +120,9 @@ PlaybackRead PlaybackFeed::process() noexcept {
         fail(PlaybackFault::outputOverflow);
         return PlaybackRead::failed;
     }
-    const auto start = normalizedFrames_.fetch_add(normalized, std::memory_order_relaxed);
-    generated_.fetch_add(converted, std::memory_order_relaxed);
-    if (analysis_) analysis_->submit(normalized_.data(), normalized, start);
+    prepared_ = false;
+    normalizedFrames_.fetch_add(normalized, std::memory_order_relaxed);
+    generated_.fetch_add(converted, std::memory_order_release);
     return PlaybackRead::processed;
 }
 

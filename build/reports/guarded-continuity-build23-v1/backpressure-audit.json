@@ -1,0 +1,21 @@
+{
+  "pre_registered_zero_backpressure_gate": false,
+  "extra_zero_backpressure_script_assertion_would_pass": false,
+  "pauses": 1,
+  "recoveries": 1,
+  "warming_reply_source_start_sec": 111.018,
+  "warming_reply_source_end_sec": 111.178,
+  "warming_reply_candidate_count": 0,
+  "warming_reply_ids": [
+    5552,
+    5553,
+    5554,
+    5555,
+    5556,
+    5557,
+    5558,
+    5559
+  ],
+  "actual_gain_exact": true,
+  "interpretation": "One safe passthrough/recovery at ~111s, no candidate spans in paused replies, no skipped analysis and all ordered emitted spans match frozen audition. Record this event, retain the original trace, no repeat run; verify actual gain and coverage against pre-registered protocol. Not a zero-backpressure claim."
+}

@@ -36,9 +36,10 @@ void timestampFollowsBlockAcrossWraps() {
         require(!feed->pendingHostTime(stamp), "Consumed timestamp cannot be reused");
     }
 }
-void asyncProcessing(uint32_t rate, bool group) {
+void asyncProcessing(uint32_t rate, bool group, bool analyze = false) {
     const uint32_t quantum = rate / 50;
-    auto feed = std::make_unique<hearlo::PlaybackFeed>(rate, quantum, 0);
+    hearlo::AnalysisFeed analysis(1);
+    auto feed = std::make_unique<hearlo::PlaybackFeed>(rate, quantum, 0, analyze ? &analysis : nullptr);
     auto reference = std::make_unique<hearlo::PlaybackFeed>(rate, quantum, 0);
     hearlo::PlaybackWorker worker(*feed, rate, quantum, 0, group);
     await([&] { return worker.statistics().ready; }, "Worker establishes scheduling before audio starts");
@@ -71,6 +72,12 @@ void asyncProcessing(uint32_t rate, bool group) {
         }
         require(!progress.workgroupStatus, "Worker meets the original callback-based deadline");
         require(feed->statistics().fault == hearlo::PlaybackFault::none, "No playback fault");
+        if (analyze) {
+            require(progress.renderDelayUS >= 9999 && progress.renderDelayUS <= 10000 && progress.renderMarginMinUS > 0,
+                    "Analysis routes defer half a period while retaining the original deadline");
+            hearlo::AnalysisChunk chunk{};
+            while (analysis.read(chunk) != hearlo::AnalysisRead::empty) {}
+        } else require(progress.renderDelayUS == 0, "Routes without analysis do not defer rendering");
     }
     worker.stop();
     const auto state = worker.statistics();
@@ -102,7 +109,10 @@ void invalidTimingAndIdleShutdown() {
 int main() {
     timestampFollowsBlockAcrossWraps();
     for (uint32_t rate : {8000,16000,24000,32000,44100,48000})
-        for (bool group : {false, true}) asyncProcessing(rate, group);
+        for (bool group : {false, true}) {
+            asyncProcessing(rate, group);
+            asyncProcessing(rate, group, true);
+        }
     invalidTimingAndIdleShutdown();
     std::cout << "PASS: timestamp FIFO, unchanged PCM, real workgroup lifecycle, invalid clocks and idle cleanup\n";
 }

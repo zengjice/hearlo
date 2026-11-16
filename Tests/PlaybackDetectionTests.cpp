@@ -96,9 +96,38 @@ void mappedDetection(Case scenario, float gain = .125f, bool shortTarget = false
             p.generatedFrames == 14400 && p.fault == hearlo::PlaybackFault::none,
             "Detection does not alter sample count, sample order or playback deadlines");
 }
+
+void analyzeBeforeRender() {
+    hearlo::AnalysisFeed analysis(1);
+    auto feed=std::make_unique<hearlo::PlaybackFeed>(48000,960,4800,&analysis);
+    feed->setProcessingEnabled(true);
+    std::array<float,1920> input{},output{};input.fill(1);
+    for (unsigned i=0;i<5;++i) {
+        require(feed->exchange(input.data(),output.data(),960,i+1),"Prime source delay");
+        require(feed->process()==hearlo::PlaybackRead::processed,"Prime output queue");
+    }
+    const auto offered=analysis.statistics().offeredFrames;
+    require(feed->exchange(input.data(),output.data(),960,6),"Capture the next real block");
+    require(feed->prepare()==hearlo::PlaybackRead::processed,"Normalize and submit analysis before rendering");
+    require(analysis.statistics().offeredFrames==offered+960 && feed->statistics().generatedFrames==4800,
+            "The detector sees new PCM while this block is still uncommitted");
+    require(feed->prepare()==hearlo::PlaybackRead::processed && analysis.statistics().offeredFrames==offered+960,
+            "Repeated prepare cannot duplicate the same analysis block");
+    uint64_t stamp=0;require(feed->pendingHostTime(stamp)&&stamp==6,"Prepared block keeps its callback clock");
+    require(feed->submitDetection({1,1,0,960,0,144,hearlo::FadeCurve::amplitude,144}),"Accept a decision between analysis and render");
+    require(feed->render()==hearlo::PlaybackRead::processed && feed->render()==hearlo::PlaybackRead::empty,
+            "Rendering commits each block exactly once");
+    require(feed->exchange(input.data(),output.data(),960,7),"The next original callback receives processed audio");
+    require(output[0]==1 && output[1918]==1,"The accepted interval retains its two bounded edges");
+    for(unsigned frame=144;frame<815;++frame)
+        require(output[frame*2]==0 && output[frame*2+1]==0,"In-period decision reaches this block without more delay");
+    require(feed->statistics().generatedFrames==5760 && feed->detectionStatistics().acceptedSpans==1,
+            "Split work preserves frame and decision accounting");
+}
 }
 
 int main() {
+    analyzeBeforeRender();
     mappedDetection(Case::current);
     mappedDetection(Case::oldEpoch);
     mappedDetection(Case::oldConfig);

@@ -1,31 +1,33 @@
 # Native Qwen trial
 
-Build22 offers this adapted experimental candidate alongside the existing Chinese
+Build23 offers the guarded dual-head candidate alongside the existing Chinese
 lightweight detector. It does not run transcription or a text decoder. Both modes
-use the existing 100 ms source buffer, source mapping, gain envelopes, and
-original-audio recovery. Build18 Qwen strong uses the auditioned decibel-domain
-smoothstep; Qwen gentle and the lightweight model retain amplitude-domain fading.
-The selected curve, attack and release travel with each decision and are recorded
-in the diagnostic timeline. The mute preset keeps model gain configuration
-identical to strong and uses zero playback gain with 3 ms amplitude edges inside
-accepted intervals. It preserves source duration. Selecting a model does not enable processing.
+retain the 100 ms source buffer, existing source mapping and original-audio recovery.
+The processing-profile index is `config/processing-profiles.json`.
 
-- Qwen3-ASR-0.6B audio tower + projector, 186,376,192 parameters, F32 GGML Metal.
-- A locally adapted causal action head from
-  `qwen-b20-onset-adaptation-v1/model.npz`, SHA256
+- One shared Qwen3-ASR-0.6B audio tower + projector, 186,376,192 parameters,
+  F32 GGML Metal; no second encoder pass.
+- Two CPU action heads in one ONNX graph (286,096 deployed parameters).
+  Original entry NPZ SHA256:
   `44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df`.
-  A single 143,048-parameter action head runs in ONNX Runtime CPU. Old and new
-  human labels supervise actual product prefixes. Original-head soft targets
-  constrain only unlabeled Train positions during fitting; the original head
-  is absent at runtime, allowing recovery of previously missed targets.
-  The threshold is unchanged. Known Dev KEEP prediction is 0 ms with the old
-  20/24 targets retained; these exposed-set results are not general accuracy.
-  This head adds three confirmed B20 targets to the earlier joint training.
-  Listening found fewer residuals without noticed normal-word harm, but the
-  original unknown-boundary growth gate failed and remains recorded. Remaining
-  misses and short recovery artifacts are disclosed for this MVP trial.
+  Continuation NPZ SHA256:
+  `c094dc628e244f7033354c7b36776671da99fa46382699c836ce25df1c390b4e`.
+  ONNX SHA256:
+  `55cd44aa75a358c002bfe4c4fb437dd77c878014c638a1bf82c723900e4df348`.
+  The new head cannot initiate attenuation. It may sustain an already adjacent
+  interval. Standalone replacement failed because of 60 ms added known-normal
+  contact; a different source origin still grows an unknown tail by 60 ms.
+  Both failures remain recorded. Latest audition found acceptable transitions
+  and no noticed normal-word harm, but perceived filler residue was unchanged.
+- PlaybackFeed prepares real normalized PCM and notifies analysis before rendering.
+  PlaybackWorker renders at the midpoint of the existing callback period on
+  analysis routes. At 20 ms callbacks, source delay + output queue remains 120 ms;
+  no larger ring or source buffer is introduced. This is not physical latency.
+- Mute uses zero gain with 3 ms smoothstep edges inside accepted intervals.
+  Gentle/strong retain their existing gain and curves; Qwen strong uses the
+  previously auditioned decibel curve. Timing fields are included in diagnostics.
 - Fixed acceptance point `0.005040474721221557`. Entry requires three 20 ms cells;
-  an adjacent accepted sound may continue when its first two cells still pass.
+  an adjacent accepted sound may continue when either head passes its first two cells.
   A gap or stream reset requires strict entry again. Only the first two cells
   are submitted for attenuation. AnalysisFeed applies its
   FIR source-offset correction once. Gentle/strong use the existing −9/−18 dB.
@@ -46,9 +48,12 @@ accepted intervals. It preserves source duration. Selecting a model does not ena
 head, retaining the existing encoder/frontend. The default `minimum` mode
 preserves the Build16 exporter. Builds 17 and 18 use
 `build/models/qwen-single-head-b17`; Build18 does not retrain the head.
-Build22 uses `build/models/qwen-onset-adapted-b22`, the separately verified
-single-head export. Timely touching mute intervals now merge without expanding
-their union; late joins and real gaps retain bounded separate fades.
+Build23 uses `build/models/qwen-guarded-continuity-b23`. Its weights are identical
+to the guarded-continuity audition; only provenance metadata is clarified for
+release. Build22's single-head export remains archived at
+`build/models/qwen-onset-adapted-b22`. Current runtime expects a four-logit output
+per cell and rejects a single-head artifact. Timely touching mute intervals merge
+without expanding their union; late joins and real gaps retain bounded fades.
 No meeting audio goes into the app.
 `Tools/QwenTrial/verify.py` preserves the Build9 frontend/clock/decision port
 regression. Build21's confirmation parity and signal validation are in

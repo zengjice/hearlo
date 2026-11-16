@@ -30,7 +30,12 @@ public:
     bool exchange(const float* input, float* output, uint32_t frames, uint64_t callbackHostTime = 0) noexcept;
     // Worker only; the timestamp belongs to the next block process() will consume.
     bool pendingHostTime(uint64_t& time) const noexcept;
+    // Worker-only split: prepare submits real normalized input once; render commits
+    // output after the detector has had time within the existing callback period.
+    PlaybackRead prepare() noexcept;
+    PlaybackRead render() noexcept;
     PlaybackRead process() noexcept;
+    bool hasAnalysis() const noexcept { return analysis_ != nullptr; }
     PlaybackStatistics statistics() const noexcept;
     // Worker-only trace of the latest normalized output block, including ramps and bypass.
     const std::array<float, maxFrames + 128>& appliedGains() const noexcept { return appliedGains_; }
@@ -58,6 +63,9 @@ private:
     RateConverter capture_, output_;
     DelayLine line_;
     AnalysisFeed* analysis_;
+    bool prepared_ = false;
+    uint32_t preparedFrames_ = 0;
+    uint64_t preparedHostTime_ = 0;
     SPSCQueue<Block, 5> inputQueue_;
     OutputRing outputQueue_;
     std::array<float, (maxFrames + 128) * 2> normalized_{}, processed_{}, converted_{};

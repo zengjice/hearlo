@@ -1,7 +1,7 @@
 {
   "schema": "hearlo-processing-profiles-v1",
   "purpose": "Read-only release/experiment lock. Runtime values remain in code and model artifacts; editing this file does not change processing.",
-  "delivered_profile": "build22",
+  "delivered_profile": "build25",
   "current_audition_profile": "guarded-continuity-v1",
   "namespace": "com.gravtice.hearlo",
   "runtime_sources": {
@@ -9,15 +9,19 @@
     "preset_gain_and_edges": "Shared/ProcessingStrength.hpp",
     "default_envelope": "AudioCore/PlaybackFeed.cpp",
     "envelope_execution": "AudioCore/DelayLine.cpp",
-    "source_buffer_contract": "Tools/AudioProbe/main.mm"
+    "source_buffer_contract": "Tools/AudioProbe/main.mm",
+    "playback_schedule": "Tools/AudioProbe/PlaybackWorker.cpp"
   },
   "delivered_source_sha256": {
-    "Detector/Qwen/QwenDetector.cpp": "c552592955f1ea3a8a7384b4566cd2950da996da99796bc29b1da39adff7339e",
-    "Detector/Qwen/QwenConfirmation.hpp": "2825126d7af909318ce942bc83c3a96e18d2d3f44c127d338791282e4dd4a9c6",
+    "Detector/Qwen/QwenDetector.cpp": "bf339237df0eaad8dad94d31e51bb6dc75704be45f65ae7c2e02d51282d67c28",
+    "Detector/Qwen/QwenConfirmation.hpp": "9e21cca3b24ac2a27f3886c3c7e532873fc43db7dd5ed5d6e4e41eba6a5ecb2e",
     "Shared/ProcessingStrength.hpp": "93c36660ea5a2eba238dc74337c17e0055e0b9956bfa3b07207a89202ea6fcfa",
-    "AudioCore/PlaybackFeed.cpp": "1e9eb6e5f1e131adc3a74caa9341f0122522928bcab352a9da80738b2f4098dd",
+    "AudioCore/PlaybackFeed.cpp": "9bc7bb9b90e026807e7e447870c1e4c6dd0b8cfd6e973e7f75ba71fda7c74769",
     "AudioCore/DelayLine.cpp": "c2ce9571afff2687fd59ddd036757d3bfe281c38903302d3e1b1e80f254c6a9e",
-    "Tools/AudioProbe/main.mm": "0b7aa6201fa7b4298e2b06dd07d4e3b7703d449c388d8f386493e4e32cf64052"
+    "Tools/AudioProbe/main.mm": "424d2fdbb932371774a567a2c03d63c09622fcccd809d9face14a81c0fb69230",
+    "AudioCore/include/hearlo/PlaybackFeed.hpp": "d2e03f9d3f7f58e18bc6bfa5c8d0416d2a2e56e7e8485128ca12305493389537",
+    "Tools/AudioProbe/PlaybackWorker.cpp": "1981ccde04f66c3a874909a53e17e236c4986ec192724a87ca54e7c45a9bb7d6",
+    "Tools/AudioProbe/PlaybackWorker.hpp": "e3f11922f112a02a4b76cb5b515466b4a0996f06be301f001a58615da1cebce8"
   },
   "profiles": {
     "build22": {
@@ -188,6 +192,194 @@
       ],
       "listening_url": "http://127.0.0.1:57165/",
       "training_protocol": "build/research/qwen-phase-continuity-v1/training-protocol.json"
+    },
+    "build23": {
+      "status": "delivered_trial",
+      "build_number": 23,
+      "model_directory": "build/models/qwen-guarded-continuity-b23",
+      "encoder": "Qwen3-ASR-0.6B audio tower + projector",
+      "encoder_backend": "ggml-metal-f32",
+      "head_backend": "ONNX Runtime CPU, one intra/inter-op thread",
+      "deployed_action_heads": 2,
+      "head_source_sha256": [
+        "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+        "c094dc628e244f7033354c7b36776671da99fa46382699c836ce25df1c390b4e"
+      ],
+      "model_files_sha256": {
+        "qwen-encoder.bin": "092c04efb75867607ae77588182b2efd8e1dd0ec3759423a1860d37eac140ca5",
+        "qwen-frontend.bin": "9aba82330f1ac62a070794c2833d61cca8ab38f7c7323727608bd9cdd99fc6bc",
+        "qwen-head.onnx": "55cd44aa75a358c002bfe4c4fb437dd77c878014c638a1bf82c723900e4df348"
+      },
+      "qwen_threshold": 0.005040474721221557,
+      "confirmation": {
+        "cell_ms": 20,
+        "entry_cells": 3,
+        "emitted_cells": 2,
+        "continuation": "either-head-adjacent-pair",
+        "new_head_may_enter": false
+      },
+      "timing": {
+        "source_buffer_ms": 100,
+        "reference_callback_ms": 20,
+        "fixed_digital_delay_ms_at_reference_callback": 120,
+        "render_defer_ms": 10,
+        "hardware_worker_integrated": true,
+        "physical_latency_accepted": false,
+        "render_defer_policy": "half of actual callback period on analysis routes; zero on routes without analysis"
+      },
+      "presets": {
+        "gentle_db": -9,
+        "strong_db": -18,
+        "mute_gain": 0,
+        "mute_attack_frames48": 144,
+        "mute_release_frames48": 144,
+        "non_mute_attack_frames48": 720,
+        "default_release_frames48": 1440,
+        "qwen_strong_release_frames48": 384,
+        "qwen_strong_curve": "decibels",
+        "other_curve": "amplitude",
+        "fade": "smoothstep inside accepted interval",
+        "duration_preserved": true,
+        "timely_touching_mute_merge": true
+      },
+      "quality_accepted": false,
+      "report": "build/reports/guarded-continuity-build23-v1/RESULTS.md",
+      "known_failed_gates": [
+        "original_unknown_boundary_growth",
+        "adapted_head_alone_adds_60ms_known_normal",
+        "heldout_origin_adds_60ms_unknown_tail"
+      ],
+      "training_protocol": "build/research/qwen-phase-continuity-v1/training-protocol.json",
+      "installer": {
+        "path": "dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b23-Gravtice.dmg",
+        "sha256": "b002767fccbfe74698b989ce6829717dcf3f90d40bb2259eccb61696da956669"
+      }
+    },
+    "build24": {
+      "status": "delivered_trial",
+      "build_number": 24,
+      "model_directory": "build/models/qwen-guarded-continuity-b23",
+      "encoder": "Qwen3-ASR-0.6B audio tower + projector",
+      "encoder_backend": "ggml-metal-f32",
+      "head_backend": "ONNX Runtime CPU, one intra/inter-op thread",
+      "deployed_action_heads": 2,
+      "head_source_sha256": [
+        "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+        "c094dc628e244f7033354c7b36776671da99fa46382699c836ce25df1c390b4e"
+      ],
+      "model_files_sha256": {
+        "qwen-encoder.bin": "092c04efb75867607ae77588182b2efd8e1dd0ec3759423a1860d37eac140ca5",
+        "qwen-frontend.bin": "9aba82330f1ac62a070794c2833d61cca8ab38f7c7323727608bd9cdd99fc6bc",
+        "qwen-head.onnx": "55cd44aa75a358c002bfe4c4fb437dd77c878014c638a1bf82c723900e4df348"
+      },
+      "qwen_threshold": 0.005040474721221557,
+      "confirmation": {
+        "cell_ms": 20,
+        "entry_cells": 3,
+        "emitted_cells": 2,
+        "continuation": "either-head-adjacent-pair",
+        "new_head_may_enter": false
+      },
+      "timing": {
+        "source_buffer_ms": 100,
+        "reference_callback_ms": 20,
+        "fixed_digital_delay_ms_at_reference_callback": 120,
+        "render_defer_ms": 10,
+        "hardware_worker_integrated": true,
+        "physical_latency_accepted": false,
+        "render_defer_policy": "half of actual callback period on analysis routes; zero on routes without analysis"
+      },
+      "presets": {
+        "gentle_db": -9,
+        "strong_db": -18,
+        "mute_gain": 0,
+        "mute_attack_frames48": 144,
+        "mute_release_frames48": 144,
+        "non_mute_attack_frames48": 720,
+        "default_release_frames48": 1440,
+        "qwen_strong_release_frames48": 384,
+        "qwen_strong_curve": "decibels",
+        "other_curve": "amplitude",
+        "fade": "smoothstep inside accepted interval",
+        "duration_preserved": true,
+        "timely_touching_mute_merge": true
+      },
+      "quality_accepted": false,
+      "report": "build/reports/app-icon-build24/verification.json",
+      "known_failed_gates": [
+        "original_unknown_boundary_growth",
+        "adapted_head_alone_adds_60ms_known_normal",
+        "heldout_origin_adds_60ms_unknown_tail"
+      ],
+      "training_protocol": "build/research/qwen-phase-continuity-v1/training-protocol.json",
+      "installer": {
+        "path": "dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b24-Gravtice.dmg",
+        "sha256": "dc07823a9fce7bf5a327cf92a9e3365aa44dfdf498b9405f73234593330075bc"
+      },
+      "processing_equivalent_to": "build23"
+    },
+    "build25": {
+      "status": "delivered_trial",
+      "build_number": 25,
+      "model_directory": "build/models/qwen-guarded-continuity-b23",
+      "encoder": "Qwen3-ASR-0.6B audio tower + projector",
+      "encoder_backend": "ggml-metal-f32",
+      "head_backend": "ONNX Runtime CPU, one intra/inter-op thread",
+      "deployed_action_heads": 2,
+      "head_source_sha256": [
+        "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+        "c094dc628e244f7033354c7b36776671da99fa46382699c836ce25df1c390b4e"
+      ],
+      "model_files_sha256": {
+        "qwen-encoder.bin": "092c04efb75867607ae77588182b2efd8e1dd0ec3759423a1860d37eac140ca5",
+        "qwen-frontend.bin": "9aba82330f1ac62a070794c2833d61cca8ab38f7c7323727608bd9cdd99fc6bc",
+        "qwen-head.onnx": "55cd44aa75a358c002bfe4c4fb437dd77c878014c638a1bf82c723900e4df348"
+      },
+      "qwen_threshold": 0.005040474721221557,
+      "confirmation": {
+        "cell_ms": 20,
+        "entry_cells": 3,
+        "emitted_cells": 2,
+        "continuation": "either-head-adjacent-pair",
+        "new_head_may_enter": false
+      },
+      "timing": {
+        "source_buffer_ms": 100,
+        "reference_callback_ms": 20,
+        "fixed_digital_delay_ms_at_reference_callback": 120,
+        "render_defer_ms": 10,
+        "hardware_worker_integrated": true,
+        "physical_latency_accepted": false,
+        "render_defer_policy": "half of actual callback period on analysis routes; zero on routes without analysis"
+      },
+      "presets": {
+        "gentle_db": -9,
+        "strong_db": -18,
+        "mute_gain": 0,
+        "mute_attack_frames48": 144,
+        "mute_release_frames48": 144,
+        "non_mute_attack_frames48": 720,
+        "default_release_frames48": 1440,
+        "qwen_strong_release_frames48": 384,
+        "qwen_strong_curve": "decibels",
+        "other_curve": "amplitude",
+        "fade": "smoothstep inside accepted interval",
+        "duration_preserved": true,
+        "timely_touching_mute_merge": true
+      },
+      "quality_accepted": false,
+      "report": "build/reports/app-icon-white-build25/verification.json",
+      "known_failed_gates": [
+        "original_unknown_boundary_growth",
+        "adapted_head_alone_adds_60ms_known_normal",
+        "heldout_origin_adds_60ms_unknown_tail"
+      ],
+      "training_protocol": "build/research/qwen-phase-continuity-v1/training-protocol.json",
+      "installer": {
+        "path": "dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b25-Gravtice.dmg",
+        "sha256": "638bae22be4f6934926586431082f20ff2b8101c8e84365d546ead5b06c8a98f"
+      },
+      "processing_equivalent_to": "build23"
     }
   },
   "training_registry": "datasets/2026-11-10-single-head-v1/training-runs.json",

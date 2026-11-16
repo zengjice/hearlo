@@ -1,5 +1,9 @@
 # Hearlo v0.2 S3：配置与分发
 
+2026-11-16 Build25已交付：图标生成器明确填充不透明纯白底，修正Build24透明外围被系统补成灰色底板的问题。蓝色声波Logo保持；16–1024像素资源、系统显示白底、当前团队签名及只读DMG一致性核验通过。模型和音频源码与Build23一致，未重复模型回放。包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b25-Gravtice.dmg`，核验 `build/reports/app-icon-white-build25/verification.json`。未自动安装，仍未公证。
+
+2026-11-16 Build24已交付：补齐应用图标，复用蓝色声波Logo，包含16–1024像素图标并接入Info.plist和构建资源。系统图标读取、3项构建脚本测试、当前Developer ID签名及只读DMG核验通过；模型文件和声音处理源码与Build23一致，本轮未重复模型回放。安装包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b24-Gravtice.dmg`，核验 `build/reports/app-icon-build24/verification.json`。未自动安装，仍未公证。
+
 2026-11-03最新试用包为[Build6](../../dist/Hearlo-0.2.0-Chinese-Trial-b6-Gravtice.dmg)：包含Build5启动诊断修复，并将弱化过渡改为区间内15/30ms平滑曲线，控制恢复保持约10ms。模型、阈值、两档幅度、缓冲和命名空间不变；短目标允许弱化较少。7个代码对象与镜像均由新团队Developer ID签名，20份包内文件一致；43项整轮通过加修订后的短／长目标专测通过，完整内存播放393请求／50条命令通过。[核验](../../build/reports/attenuation-smoothing-20261103/verification.json)保留初次测试假设失败，未公证、未替换活动安装版。真实听感、轻柔效用、后文误伤及AirPods接入尚未验收，不将该补丁当作质量／物理时延通过。
 
 2026-11-03最新诊断补丁：异机AirPods接入失败已通过内置／AirPods的关闭处理对照缩小到输出路径，具体系统错误仍未知。Build5补齐启动错误类别、固定操作和数字状态码，并在本机显示可选技术详情；62个界面状态及28个诊断场景通过，新团队签名与20份包内文件核对通过。可使用[Build5安装包](../../dist/Hearlo-0.2.0-Chinese-Trial-b5-Gravtice.dmg)重现一次后导出新诊断；本补丁未宣称修复AirPods兼容性，模型、音频策略和命名空间未变。见[记录](../../build/reports/startup-diagnostics-b5-20261103.json)。

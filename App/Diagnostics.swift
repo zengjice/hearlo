@@ -73,7 +73,8 @@ struct DiagnosticSnapshot {
                         "stale_stream", "stale_config", "invalid"])
                 }
                 if let worker = playback["worker"] as? [String: Any] {
-                    var scheduling = Self.counts(worker, keys: ["joins", "leaves", "intervals", "finishes", "late_intervals"])
+                    var scheduling = Self.counts(worker, keys: ["joins", "leaves", "intervals", "finishes", "late_intervals",
+                        "render_delay_us", "render_margin_min_us", "render_work_max_us"])
                     scheduling.merge(Self.flags(worker, keys: ["workgroup_enabled"])) { _, new in new }
                     for key in ["realtime_status", "workgroup_status"] {
                         if let number = Self.number(worker[key]), let code = Int32(number.stringValue) { scheduling[key] = code }

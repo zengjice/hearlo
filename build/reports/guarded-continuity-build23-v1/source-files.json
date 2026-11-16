@@ -1,0 +1,11 @@
+{
+  "Detector/Qwen/QwenDetector.cpp": "bf339237df0eaad8dad94d31e51bb6dc75704be45f65ae7c2e02d51282d67c28",
+  "Detector/Qwen/QwenConfirmation.hpp": "9e21cca3b24ac2a27f3886c3c7e532873fc43db7dd5ed5d6e4e41eba6a5ecb2e",
+  "Shared/ProcessingStrength.hpp": "93c36660ea5a2eba238dc74337c17e0055e0b9956bfa3b07207a89202ea6fcfa",
+  "AudioCore/PlaybackFeed.cpp": "9bc7bb9b90e026807e7e447870c1e4c6dd0b8cfd6e973e7f75ba71fda7c74769",
+  "AudioCore/DelayLine.cpp": "c2ce9571afff2687fd59ddd036757d3bfe281c38903302d3e1b1e80f254c6a9e",
+  "Tools/AudioProbe/main.mm": "424d2fdbb932371774a567a2c03d63c09622fcccd809d9face14a81c0fb69230",
+  "AudioCore/include/hearlo/PlaybackFeed.hpp": "d2e03f9d3f7f58e18bc6bfa5c8d0416d2a2e56e7e8485128ca12305493389537",
+  "Tools/AudioProbe/PlaybackWorker.cpp": "1981ccde04f66c3a874909a53e17e236c4986ec192724a87ca54e7c45a9bb7d6",
+  "Tools/AudioProbe/PlaybackWorker.hpp": "e3f11922f112a02a4b76cb5b515466b4a0996f06be301f001a58615da1cebce8"
+}

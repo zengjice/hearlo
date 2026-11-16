@@ -1,0 +1,27 @@
+{
+  "build": 23,
+  "baseline_build": 22,
+  "model_source": "build/research/qwen-guarded-continuity-v1/data/model",
+  "head_sha256": "55cd44aa75a358c002bfe4c4fb437dd77c878014c638a1bf82c723900e4df348",
+  "new_training": false,
+  "entry_head": "44f7285c45ca82b866495d72d60f502f29abaf3e3fa3e67e5d6471f8b0d251df",
+  "continuation_head": "c094dc628e244f7033354c7b36776671da99fa46382699c836ce25df1c390b4e",
+  "change": "Integrate frozen dual heads and analyze-before-render scheduling in production PlaybackFeed/PlaybackWorker. Wait until half the existing callback period only for routes with analysis; no added buffer.",
+  "source_buffer_ms": 100,
+  "digital_fixed_delay_ms_at_20ms_callback": 120,
+  "gates": {
+    "full_requests": 5793,
+    "full_source_frames48": 5561280,
+    "ordered_candidates_equal_audition": true,
+    "request_or_output_deadline_failures": 0,
+    "source_order_gain_and_pcm_exact": true,
+    "minimum_6db_target_coverage": [0.9, 0.95, 0.85],
+    "all_supported_device_rates_and_workgroup_modes": true,
+    "stale_and_bypass_tests": true,
+    "signed_nested_code_and_readonly_dmg": true
+  },
+  "known_limits": ["source used in training", "exposed Dev", "single-head replacement failed", "60ms tail expansion at another origin", "physical latency not accepted", "AirPods actual device testing pending"],
+  "quality_accepted": false,
+  "hardware_audio_used": false,
+  "cloud_used": false
+}

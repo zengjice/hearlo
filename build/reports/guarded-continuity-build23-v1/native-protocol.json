@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/Volumes/Inbox/Hearlo/build/gravtice-guarded-continuity-b23/Detector/HearloPlaybackReplay.app/Contents/MacOS/HearloPlaybackReplay",
+    "/Users/zengjice/Projects/hearlo/build/research/b20-frame-diagnosis-v1/data/source-stereo.f32",
+    "/Volumes/Inbox/Hearlo/experiments/guarded-continuity-build23-v1/native-replay/gain48.f32",
+    "/Volumes/Inbox/Hearlo/experiments/guarded-continuity-build23-v1/native-replay/inference.json",
+    "mute",
+    "qwen-metal",
+    "--trace",
+    "960"
+  ],
+  "source_sha256": "10850530da45c6301f087a47bf7b8e7602df859ff21e630ea38bb1158fa56b1a",
+  "hardware_audio_used": false,
+  "cloud_used": false,
+  "scope": "Actual production PlaybackWorker with dual-head signed service; full source-zero replay, no hardware audio."
+}

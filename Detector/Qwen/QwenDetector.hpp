@@ -24,7 +24,7 @@ public:
 private:
     std::vector<float> coefficients_;
 };
-// Analysis service only: one frozen audio encoder on Metal, one CPU action head.
+// Analysis service only: one frozen audio encoder on Metal, two CPU action heads.
 class QwenDetector {
 public:
     static constexpr double acceptancePoint = QwenConfirmation::acceptancePoint;

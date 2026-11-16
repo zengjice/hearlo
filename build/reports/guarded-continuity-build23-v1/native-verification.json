@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "production_worker_used": true,
+  "ordered_candidates_equal_audition": true,
+  "native_gain_exact": true,
+  "fixed_arrival_gain_same_as_build22": true,
+  "outside_predicted_union_changed_samples": 0,
+  "request_round_trip_p95_ms": 25.888599999999993,
+  "render_margin_min_ms": 9.94,
+  "render_work_max_ms": 0.035,
+  "backpressure_pauses": 1,
+  "backpressure_recoveries": 1,
+  "backpressure_audit": {
+    "pre_registered_zero_backpressure_gate": false,
+    "extra_zero_backpressure_script_assertion_would_pass": false,
+    "pauses": 1,
+    "recoveries": 1,
+    "warming_reply_source_start_sec": 111.018,
+    "warming_reply_source_end_sec": 111.178,
+    "warming_reply_candidate_count": 0,
+    "warming_reply_ids": [
+      5552,
+      5553,
+      5554,
+      5555,
+      5556,
+      5557,
+      5558,
+      5559
+    ],
+    "actual_gain_exact": true,
+    "interpretation": "One safe passthrough/recovery at ~111s, no candidate spans in paused replies, no skipped analysis and all ordered emitted spans match frozen audition. Record this event, retain the original trace, no repeat run; verify actual gain and coverage against pre-registered protocol. Not a zero-backpressure claim."
+  },
+  "source_buffer_ms": 100,
+  "fixed_digital_delay_ms": 120,
+  "requests": 5793,
+  "commands": 457,
+  "target_rows": [
+    {
+      "id": "proposal-01",
+      "full_6db_coverage": 0.9690604642485113
+    },
+    {
+      "id": "proposal-02",
+      "full_6db_coverage": 0.9681077961508544
+    },
+    {
+      "id": "proposal-03",
+      "full_6db_coverage": 0.9679038095822342
+    }
+  ],
+  "quality_accepted": false,
+  "physical_latency_measured": false,
+  "trace_sha256": "e7dfda5bbecbd11d0602154b0a2ef7949e3d49d972f4e28d045ee2a139c62b2e"
+}

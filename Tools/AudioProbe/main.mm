@@ -578,7 +578,9 @@ struct Context {
                      @"invalid":@(d.invalidSpans)},
                  @"worker":@{@"realtime_status":@(w.schedulingStatus), @"workgroup_enabled":@(w.workgroupEnabled),
                      @"workgroup_status":@(w.workgroupStatus), @"joins":@(w.joins), @"leaves":@(w.leaves),
-                     @"intervals":@(w.intervals), @"finishes":@(w.finishes), @"late_intervals":@(w.lateIntervals)}};
+                     @"intervals":@(w.intervals), @"finishes":@(w.finishes), @"late_intervals":@(w.lateIntervals),
+                     @"render_delay_us":@(w.renderDelayUS), @"render_margin_min_us":@(w.renderMarginMinUS),
+                     @"render_work_max_us":@(w.renderWorkMaxUS)}};
     }
     std::unique_ptr<AnalysisWorker> analysis;
     hearlo::PlaybackFeed playback;
@@ -1011,7 +1013,8 @@ SegmentResult runSegment(const std::string& mode, NSString* uid, double seconds,
                         @"selected_app_bundle_id":app.bundleIdentifier ?: @"",
                         @"initial_control":@(control.value()),@"light_threshold":threshold ? @(*threshold) : NSNull.null,
                         @"control_encoding_version":@2,@"control_encoding":@"revision=value>>4, enabled=value&1, strong=value&2, qwen=value&4, mute=value&8",
-                        @"attack_ms":@15,@"mute_attack_ms":@3,@"qwen_confirmation_policy":@"strict-entry-adjacent-pair-v1",
+                        @"attack_ms":@15,@"mute_attack_ms":@3,@"qwen_confirmation_policy":@"original-entry-dual-continuation-v1",
+                        @"qwen_action_heads":@2,@"playback_schedule":@"analyze-then-half-period-render-v1",
                         @"release_policy":@{@"id":@"short-mute-and-qwen-strong-v2",
                             @"default_frames48":@(hearlo::processingReleaseFrames(false,hearlo::processingGain(hearlo::ProcessingStrength::gentle))),
                             @"qwen_strong_frames48":@(hearlo::processingReleaseFrames(true,hearlo::processingGain(hearlo::ProcessingStrength::strong))),

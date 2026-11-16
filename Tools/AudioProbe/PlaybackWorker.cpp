@@ -4,6 +4,7 @@
 #include <mach/mach_time.h>
 #include <mach/thread_policy.h>
 #include <pthread.h>
+#include <algorithm>
 #include <cerrno>
 #include <chrono>
 #include <stdexcept>
@@ -25,7 +26,8 @@ void PlaybackWorker::stop() {
 }
 PlaybackWorkerStatistics PlaybackWorker::statistics() const noexcept {
     return {ready_.load(), workgroupEnabled_, stallInjected_.load(), schedulingStatus_.load(), workgroupStatus_.load(),
-            joins_.load(), leaves_.load(), intervals_.load(), finishes_.load(), lateIntervals_.load()};
+            joins_.load(), leaves_.load(), intervals_.load(), finishes_.load(), lateIntervals_.load(),
+            renderDelayUS_.load(), renderMarginMinUS_.load() == UINT64_MAX ? 0 : renderMarginMinUS_.load(), renderWorkMaxUS_.load()};
 }
 
 void PlaybackWorker::run(uint32_t rate, uint32_t quantum, uint32_t stallMilliseconds) noexcept {
@@ -35,6 +37,8 @@ void PlaybackWorker::run(uint32_t rate, uint32_t quantum, uint32_t stallMillisec
     const double ticksPerSecond = 1e9 * timebase.denom / timebase.numer;
     const auto period = static_cast<uint32_t>(ticksPerSecond * quantum / rate);
     const auto pollTicks = static_cast<uint64_t>(ticksPerSecond / 1000);
+    const uint64_t renderDelay = feed_.hasAnalysis() ? period / 2 : 0;
+    renderDelayUS_.store(static_cast<uint64_t>(renderDelay * 1e6 / ticksPerSecond));
     // Allocate the group before entering real-time scheduling; interval operations are real-time safe.
     os_workgroup_interval_t group = workgroupEnabled_
         ? AudioWorkIntervalCreate("Hearlo asynchronous playback", OS_CLOCK_MACH_ABSOLUTE_TIME, nullptr) : nullptr;
@@ -59,20 +63,39 @@ void PlaybackWorker::run(uint32_t rate, uint32_t quantum, uint32_t stallMillisec
         }
         const auto now = mach_absolute_time();
         const auto deadline = capturedAt + period;
-        if (group) {
+        if (group || renderDelay) {
             if (!capturedAt || capturedAt > now || deadline <= capturedAt) { workgroupStatus_.store(EINVAL); break; }
             // This block is due at the next nominal callback, not one period after the worker wakes.
             if (now >= deadline) { lateIntervals_.fetch_add(1); workgroupStatus_.store(ETIMEDOUT); break; }
+        }
+        if (group) {
             workgroupStatus_.store(os_workgroup_interval_start(group, capturedAt, deadline, nullptr));
             if (workgroupStatus_.load()) break;
             intervals_.fetch_add(1);
         }
-        const auto state = feed_.process();
-        if (group) {
+        auto state = feed_.prepare();
+        if (state == PlaybackRead::processed) {
+            const auto renderAt = capturedAt + renderDelay;
+            while (!stopping_.load() && mach_absolute_time() < renderAt)
+                mach_wait_until(std::min(renderAt, mach_absolute_time() + pollTicks));
+            const auto renderStarted = mach_absolute_time();
+            state = feed_.render();
             const auto finish = mach_absolute_time();
-            workgroupStatus_.store(os_workgroup_interval_finish(group, nullptr));
-            if (!workgroupStatus_.load()) finishes_.fetch_add(1);
-            if (finish >= deadline) { lateIntervals_.fetch_add(1); workgroupStatus_.store(ETIMEDOUT); }
+            const auto workUS = static_cast<uint64_t>((finish - renderStarted) * 1e6 / ticksPerSecond);
+            renderWorkMaxUS_.store(std::max(renderWorkMaxUS_.load(), workUS));
+            if (group || renderDelay) {
+                const auto marginUS = finish < deadline ? static_cast<uint64_t>((deadline - finish) * 1e6 / ticksPerSecond) : 0;
+                renderMarginMinUS_.store(std::min(renderMarginMinUS_.load(), marginUS));
+                if (finish >= deadline) { lateIntervals_.fetch_add(1); workgroupStatus_.store(ETIMEDOUT); }
+            }
+        }
+        if (group) {
+            const auto status = os_workgroup_interval_finish(group, nullptr);
+            if (!status) finishes_.fetch_add(1);
+            if (status) workgroupStatus_.store(status);
+            if (!workgroupStatus_.load() && mach_absolute_time() >= deadline) {
+                lateIntervals_.fetch_add(1); workgroupStatus_.store(ETIMEDOUT);
+            }
         }
         if (state != PlaybackRead::processed || workgroupStatus_.load()) break;
         if (stallMilliseconds && !stallInjected_.load() && feed_.statistics().normalizedFrames >= 24000) {

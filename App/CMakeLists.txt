@@ -3,7 +3,9 @@ find_package(Python3 COMPONENTS Interpreter REQUIRED)
 execute_process(COMMAND "${HEARLO_XCRUN}" --sdk macosx --show-sdk-path
     OUTPUT_VARIABLE HEARLO_MACOS_SDK OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
 set(HEARLO_APP "${CMAKE_BINARY_DIR}/Hearlo.app")
-file(MAKE_DIRECTORY "${HEARLO_APP}/Contents/MacOS" "${HEARLO_APP}/Contents/Library/LaunchAgents")
+file(MAKE_DIRECTORY "${HEARLO_APP}/Contents/MacOS" "${HEARLO_APP}/Contents/Library/LaunchAgents"
+    "${HEARLO_APP}/Contents/Resources")
+configure_file(Resources/AppIcon.icns "${HEARLO_APP}/Contents/Resources/AppIcon.icns" COPYONLY)
 set(HEARLO_QWEN_AVAILABLE OFF)
 if(HEARLO_QWEN_MODEL_DIR)
     set(HEARLO_QWEN_AVAILABLE ON)
