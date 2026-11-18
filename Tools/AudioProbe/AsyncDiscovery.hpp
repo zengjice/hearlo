@@ -1,5 +1,6 @@
 #pragma once
 #import <Foundation/Foundation.h>
+#include <atomic>
 #include <exception>
 #include <functional>
 #include <memory>
@@ -20,23 +21,32 @@ public:
         std::exception_ptr error;
     };
 
-    AsyncDiscovery() : state_(std::make_shared<State>()) {}
+    explicit AsyncDiscovery(bool replaceInvalidated = false) : state_(std::make_shared<State>(replaceInvalidated)) {}
     ~AsyncDiscovery() { close(); }
     AsyncDiscovery(const AsyncDiscovery&) = delete;
     AsyncDiscovery& operator=(const AsyncDiscovery&) = delete;
 
     bool request(std::function<Value()> query) {
+        return request([query = std::move(query)](const std::atomic_bool&) { return query(); });
+    }
+
+    bool request(std::function<Value(const std::atomic_bool&)> query) {
         const auto state = state_;
         std::lock_guard<std::mutex> lock(state->mutex);
-        if (state->closed || state->inFlight || state->result) return false;
-        state->inFlight = true;
         const auto generation = state->generation;
+        if (state->closed || state->result || state->inFlight >= state->limit ||
+            state->inFlightGeneration == generation) return false;
+        ++state->inFlight;
+        state->inFlightGeneration = generation;
+        auto cancelled = std::make_shared<std::atomic_bool>(false);
+        state->cancelled = cancelled;
         dispatch_async(state->queue, ^{ @autoreleasepool {
             Result result{generation, std::nullopt, {}};
-            try { result.value.emplace(query()); }
+            try { if (!cancelled->load()) result.value.emplace(query(*cancelled)); }
             catch (...) { result.error = std::current_exception(); }
             std::lock_guard<std::mutex> completed(state->mutex);
-            state->inFlight = false;
+            --state->inFlight;
+            if (state->inFlightGeneration == generation) state->inFlightGeneration = 0;
             if (!state->closed && state->generation == generation)
                 state->result.emplace(std::move(result));
         }});
@@ -50,26 +60,35 @@ public:
         return result;
     }
 
-    void advance(uint64_t generation) {
+    bool invalidate() {
         std::lock_guard<std::mutex> lock(state_->mutex);
-        if (generation <= state_->generation) throw std::logic_error("Discovery generation must advance");
-        state_->generation = generation;
+        if (state_->cancelled) state_->cancelled->store(true);
+        ++state_->generation;
         state_->result.reset();
+        return state_->inFlight != 0;
     }
 
     void close() {
         std::lock_guard<std::mutex> lock(state_->mutex);
         state_->closed = true;
+        if (state_->cancelled) state_->cancelled->store(true);
         state_->result.reset();
     }
 
 private:
     struct State {
-        dispatch_queue_t queue = dispatch_queue_create("com.gravtice.hearlo.app-discovery", DISPATCH_QUEUE_SERIAL);
+        explicit State(bool replaceInvalidated)
+            : queue(dispatch_queue_create("com.gravtice.hearlo.app-discovery",
+                    replaceInvalidated ? DISPATCH_QUEUE_CONCURRENT : DISPATCH_QUEUE_SERIAL)),
+              limit(replaceInvalidated ? 2 : 1) {}
+        dispatch_queue_t queue;
+        const unsigned limit;
         std::mutex mutex;
-        uint64_t generation = 1;
-        bool inFlight = false, closed = false;
+        uint64_t generation = 1, inFlightGeneration = 0;
+        unsigned inFlight = 0;
+        bool closed = false;
         std::optional<Result> result;
+        std::shared_ptr<std::atomic_bool> cancelled;
     };
     std::shared_ptr<State> state_;
 };

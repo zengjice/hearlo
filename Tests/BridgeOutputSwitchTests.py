@@ -60,6 +60,7 @@ def fake_worker():
     frames = requests = 0
     revision = 1
     enabled = options["--processing-enabled"] == "1"
+    idle_until = time.monotonic() + 2.6
     while True:
         if select.select([sys.stdin], [], [], .05)[0]:
             command = sys.stdin.readline().strip()
@@ -68,11 +69,16 @@ def fake_worker():
                 enabled = command == "resume"
                 revision += 1
                 emit("processing_requested")
-        frames += 4800
+        idle = scenario == "switch_idle" and (count == 1 or time.monotonic() < idle_until)
+        if not idle:
+            frames += 4800
+        source = dict(state="idle" if idle else "playing",
+                      observed_at_continuous_us=time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW) // 1000 - 10000,
+                      selected_processes=1, playing_processes=int(not idle))
         failed = scenario == "switch_budget" and count == 1 and revision == 2
         if enabled and not failed:
             requests += 1
-        emit("progress", frames=frames, layout_errors=0, nonzero_input_frames=frames,
+        emit("progress", frames=frames, layout_errors=0, nonzero_input_frames=frames, source_activity=source,
              nonzero_output_frames=frames,
              analysis={"detector": {"state": "failed" if failed else "ready" if enabled else "disabled",
                                      "applied_control_revision": revision, "requests": requests}},
@@ -81,7 +87,7 @@ def fake_worker():
 
 def main():
     probe = str(Path(sys.argv[1]).resolve())
-    scenarios = ["switch_success", "switch_processing", "switch_roundtrip", "switch_reject", "switch_query_hang", "switch_bad_response",
+    scenarios = sys.argv[2:] or ["switch_success", "switch_processing", "switch_roundtrip", "switch_idle", "switch_reject", "switch_query_hang", "switch_bad_response",
                  "switch_rollback", "switch_restore_fail", "switch_deadline", "switch_budget",
                  "switch_stop_check", "switch_stop_release", "switch_stop_start", "switch_stop_stall",
                  "switch_disconnect_check", "switch_disconnect_release", "switch_disconnect_start"]
@@ -104,6 +110,8 @@ def main():
                                                HEARLO_OUTPUT_TEST_ROOT=directory))
             report = json.loads(result.stdout)
             assert result.returncode == 0 and report["status"] == "passed", (scenario, report, result.stderr)
+            if scenario == "switch_idle":
+                assert report["settled"]["waiting_for_source"] and report["settled"]["probe"]["frames"] == 0, report
             children = [json.loads(line) for line in (root / "children.jsonl").read_text().splitlines()]
             observed_workers = {entry["state"]["worker_pid"] for entry in report["trace"]} - {0}
             worker_pids = observed_workers | {c["pid"] for c in children if c["mode"] == "tap"}

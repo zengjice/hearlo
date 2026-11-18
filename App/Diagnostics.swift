@@ -17,7 +17,11 @@ struct ProcessingHealth {
 
 struct DiagnosticSnapshot {
     let capturedAt: Date
+    private let capturedAtContinuousUs: UInt64
+    private let snapshotContinuousUs: UInt64?
     private let fields: [String: Any]
+
+    private static func continuousMicroseconds() -> UInt64 { clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW) / 1000 }
 
     init(data: Data, capturedAt: Date = Date()) throws {
         let value = try JSONSerialization.jsonObject(with: data)
@@ -25,6 +29,8 @@ struct DiagnosticSnapshot {
             throw CocoaError(.coderReadCorrupt)
         }
         self.capturedAt = capturedAt
+        capturedAtContinuousUs = Self.continuousMicroseconds()
+        snapshotContinuousUs = Self.counts(state, keys: ["snapshot_continuous_us"])["snapshot_continuous_us"] as? UInt64
         var result = Self.flags(state, keys: ["processing_requested", "waiting_for_source", "has_audio", "switching"])
         result["phase"] = Self.choice(state["phase"], allowed: ["stopped", "restoring", "starting", "running", "stopping", "reconnecting", "failed"])
         result["recovery"] = Self.choice(state["recovery"], allowed: ["idle", "waiting", "retrying", "exhausted"])
@@ -60,6 +66,15 @@ struct DiagnosticSnapshot {
                 "source_input_streams", "disabled_physical_input_streams"])
             metrics["resources"] = Self.resources(probe["resources"])
             metrics["event"] = Self.choice(probe["event"], allowed: ["started", "progress", "finished", "stopped", "error"])
+            if let source = probe["source_activity"] as? [String: Any] {
+                var activity = Self.counts(source, keys: ["selected_processes", "playing_processes", "observation_age_us"])
+                if state["snapshot_uptime_us"] != nil && snapshotContinuousUs == nil {
+                    // An older running Bridge cannot account for time spent asleep.
+                    activity.removeValue(forKey: "observation_age_us")
+                }
+                activity["state"] = Self.choice(source["state"], allowed: ["idle", "playing", "unknown"])
+                metrics["source_activity"] = activity
+            }
             if let playback = probe["playback"] as? [String: Any] {
                 var output = Self.counts(playback, keys: ["captured_frames", "normalized_frames", "generated_frames", "played_frames", "fault",
                     "device_sample_rate", "dsp_sample_rate", "output_channels", "callback_frames"])
@@ -155,7 +170,17 @@ struct DiagnosticSnapshot {
         fields = result
     }
 
-    func processingHealth(at now: Date = Date()) -> ProcessingHealth {
+    var healthAtCapture: ProcessingHealth {
+        processingHealth(at: capturedAt, continuousUs: capturedAtContinuousUs)
+    }
+
+    private func snapshotAge(at now: Date, continuousUs: UInt64) -> TimeInterval? {
+        guard let snapshotContinuousUs else { return max(0, now.timeIntervalSince(capturedAt)) }
+        guard snapshotContinuousUs > 0, continuousUs >= snapshotContinuousUs else { return nil }
+        return Double(continuousUs - snapshotContinuousUs) / 1e6
+    }
+
+    func processingHealth(at now: Date = Date(), continuousUs: UInt64? = nil) -> ProcessingHealth {
         func count(_ values: [String: Any], _ key: String) -> UInt64 { (values[key] as? NSNumber)?.uint64Value ?? 0 }
         let phase = fields["phase"] as? String
         if phase == "failed" {
@@ -165,9 +190,10 @@ struct DiagnosticSnapshot {
         guard phase == "running", fields["switching"] as? Bool != true else {
             return ProcessingHealth(code: "not_running", title: "自检：尚未进入处理", detail: "接入成功并收到应用声音后，自动检查识别和弱化是否生效。")
         }
-        guard let probe = fields["probe"] as? [String: Any], let age = fields["probe_age_us"] as? NSNumber,
+        guard let snapshotAge = snapshotAge(at: now, continuousUs: continuousUs ?? Self.continuousMicroseconds()),
+              let probe = fields["probe"] as? [String: Any], let age = fields["probe_age_us"] as? NSNumber,
               ["started", "progress"].contains(probe["event"] as? String ?? ""),
-              age.doubleValue / 1e6 + max(0, now.timeIntervalSince(capturedAt)) <= 2.5 else {
+              age.doubleValue / 1e6 + snapshotAge <= 2.5 else {
             return ProcessingHealth(code: "stale_snapshot", title: "自检：运行数据已过期", detail: "无法确认当前是否在处理声音。请重新接入并导出诊断。", attention: true)
         }
         guard fields["processing_requested"] as? Bool == true else {
@@ -179,6 +205,13 @@ struct DiagnosticSnapshot {
         case "failed": return ProcessingHealth(code: "model_failed", title: "自检：模型处理失败", detail: "当前保持原声，请重新尝试处理或导出诊断。", attention: true)
         case "configuring": return ProcessingHealth(code: "loading", title: "自检：模型正在加载", detail: "加载完成前保持原声，千问首次加载可能需要数十秒。")
         default: break
+        }
+        if let source = probe["source_activity"] as? [String: Any], source["state"] as? String == "idle",
+           let sourceAge = source["observation_age_us"] as? NSNumber,
+           (sourceAge.doubleValue + age.doubleValue) / 1e6 + snapshotAge <= 0.4,
+           source["playing_processes"] as? UInt64 == 0 {
+            return ProcessingHealth(code: "source_idle", title: "等待应用播放",
+                detail: "所选应用当前未播放声音。开始播放后会自动继续处理。")
         }
         guard fields["has_audio"] as? Bool == true, fields["waiting_for_source"] as? Bool != true,
               count(probe, "nonzero_input_frames") > 0 else {
@@ -386,6 +419,8 @@ struct DiagnosticSnapshot {
             return "声音接入需要 macOS 14.2 或更高版本。"
         case "invalid_playback_period", "playback_scheduling_failure":
             return "音频播放线程未能就绪。请先选择 Mac 内置扬声器重试，并导出诊断信息。"
+        case "callback_progress_deadline":
+            return "声音回调未按时恢复，接入已停止。请确认应用正在播放后重新接入；若仍失败，请导出诊断信息。"
         case "core_audio_failure":
             let code = fields["os_status"] as? Int32 ?? 0
             if fields["audio_operation"] as? String == "create_process_tap" {
@@ -439,7 +474,7 @@ struct DiagnosticSnapshot {
 
     static func report(snapshot: Self?, serviceEnabled: Bool, approvalRequired: Bool,
                        now: Date = Date(), bundle: Bundle = .main, uiResources: [String: Any]? = nil,
-                       lastActiveSnapshot: Self? = nil) throws -> Data {
+                       lastActiveSnapshot: Self? = nil, continuousUs: UInt64? = nil) throws -> Data {
         let os = ProcessInfo.processInfo.operatingSystemVersion
         func version(_ key: String) -> String {
             guard let value = bundle.object(forInfoDictionaryKey: key) as? String, !value.isEmpty, value.utf8.count <= 32,
@@ -462,16 +497,17 @@ struct DiagnosticSnapshot {
         report["resource_memory_scope"] = "sampled RSS per process; shared pages may be counted more than once"
         report["resource_age_scope"] = "add sample_age_us, probe_age_us and snapshot_age_seconds as applicable; worker pipe transit is unmeasured; detector RPC age is conservative"
         report["ui_resources"] = resources(uiResources)
+        let continuousUs = continuousUs ?? continuousMicroseconds()
         if let snapshot {
-            report["snapshot_age_seconds"] = max(0, now.timeIntervalSince(snapshot.capturedAt))
+            report["snapshot_age_seconds"] = snapshot.snapshotAge(at: now, continuousUs: continuousUs)
             report["state"] = snapshot.fields
-            report["processing_health"] = snapshot.processingHealth(at: now).json
+            report["processing_health"] = snapshot.processingHealth(at: now, continuousUs: continuousUs).json
         }
         if let previous = lastActiveSnapshot {
             report["last_active_snapshot"] = ["captured_at": ISO8601DateFormatter().string(from: previous.capturedAt),
-                "snapshot_age_seconds": max(0, now.timeIntervalSince(previous.capturedAt)),
+                "snapshot_age_seconds": previous.snapshotAge(at: now, continuousUs: continuousUs) ?? 0,
                 "scope": "historical_last_observed_inference_this_ui_session", "is_current": false,
-                "state": previous.fields, "health_at_capture": previous.processingHealth(at: previous.capturedAt).json]
+                "state": previous.fields, "health_at_capture": previous.healthAtCapture.json]
         }
         return try JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys])
     }

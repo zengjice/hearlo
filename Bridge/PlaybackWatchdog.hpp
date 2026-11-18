@@ -12,16 +12,19 @@ struct WorkerEvent {
     WorkerEventKind kind;
     uint64_t epoch = 1, frames = 0, previousEpoch = 0;
     bool layoutError = false, oldRouteReleased = false;
+    bool sourceIdle = false;
+    bool membershipBacklogged = false;
 };
 
 // Monotonic seconds supplied by the supervisor. Only advancing audio callbacks
-// renew the running deadline; configuration and route churn cannot hide a stall.
+// renew the running deadline. Fresh, verified source-idle progress instead checks
+// worker liveness while Core Audio is allowed to suspend an unused source.
 class PlaybackWatchdog {
 public:
     explicit PlaybackWatchdog(double now, uint32_t rebuildLimit = 2)
         : deadline_(now + 5), rebuildLimit_(rebuildLimit) {}
 
-    bool expired(double now) const noexcept { return now >= deadline_; }
+    bool expired(double now) const noexcept { return now >= std::max(deadline_, membershipDeadline_); }
     uint64_t epoch() const noexcept { return epoch_; }
     uint64_t frames() const noexcept { return frames_; }
     bool progressed() const noexcept { return progressed_; }
@@ -55,6 +58,18 @@ public:
                 frames_ = event.frames;
                 progressed_ = true;
                 deadline_ = now + .5;
+                membershipDeadline_ = 0;
+                routeConfirmed_ = true;
+            } else if (event.sourceIdle) {
+                deadline_ = now + .5;
+                membershipDeadline_ = 0;
+                routeConfirmed_ = true;
+            } else if (routeConfirmed_ && event.membershipBacklogged) {
+                // A blocked replacement may need one extra scan. Live reports can
+                // bridge that gap, but cannot move the cap anchored to real evidence.
+                membershipDeadline_ = std::min(deadline_ + .2, now + .2);
+            } else {
+                membershipDeadline_ = 0;
             }
             break;
         case WorkerEventKind::finished:
@@ -67,6 +82,8 @@ public:
                 throw std::runtime_error("Invalid or excess audio route rebuild");
             ++epoch_;
             frames_ = 0;
+            membershipDeadline_ = 0;
+            routeConfirmed_ = false;
             phase_ = WorkerPhase::preparing;
             break;
         case WorkerEventKind::membership:
@@ -83,10 +100,12 @@ public:
 
 private:
     double deadline_;
+    double membershipDeadline_ = 0;
     uint32_t rebuildLimit_;
     uint64_t epoch_ = 1, frames_ = 0;
     WorkerPhase phase_ = WorkerPhase::preparing;
     bool progressed_ = false;
+    bool routeConfirmed_ = false;
 };
 
 }

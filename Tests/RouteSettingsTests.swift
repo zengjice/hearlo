@@ -15,6 +15,7 @@ struct RouteSettingsTests {
         defer { try? FileManager.default.removeItem(at: directory) }
         let url = directory.appendingPathComponent("route.json")
         let enabled = SavedRoute(application: "/Applications/Fixture.app", outputUID: "test-output", routingEnabled: true)
+        precondition(enabled.strength == .mute && enabled.model == .qwen)
         try enabled.save(to: url)
         let first = try JSONDecoder().decode(SavedRoute.self, from: Data(contentsOf: url))
         precondition(first == enabled)

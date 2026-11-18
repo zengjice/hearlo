@@ -8,7 +8,7 @@ struct HearloApp: App {
     var body: some Scene {
         Window("Hearlo", id: "settings") {
             ScrollView { SettingsContent(model: model) }
-                .frame(width: 470, height: min(820, (NSScreen.main?.visibleFrame.height ?? 860) - 40))
+                .frame(width: 470, height: min(960, (NSScreen.main?.visibleFrame.height ?? 1000) - 40))
         }
         .windowResizability(.contentSize)
 
@@ -154,15 +154,17 @@ private struct ProcessingModePicker: View {
         }
         Picker(model.routeActive ? "实验处理方式" : "接入后的处理方式",
                selection: Binding(get: { model.processingMode }, set: model.setProcessingMode)) {
-            ForEach(ProcessingMode.allCases, id: \.self) { mode in
+            ForEach(model.processingModes, id: \.self) { mode in
                 Text(mode.title).tag(mode)
             }
         }
         .pickerStyle(.segmented)
         .disabled(!model.canChangeProcessingMode)
-        Text("轻柔、强力会降低音量；静音在命中区间两端短暂过渡后变成无声，保留时长，不拼接后面的语音。")
-            .font(.caption).foregroundStyle(.secondary)
-            .fixedSize(horizontal: false, vertical: true)
+        if model.processingModes.contains(.mute) {
+            Text("轻柔、强力会降低音量；静音在命中区间两端短暂过渡后变成无声，保留时长，不拼接后面的语音。")
+                .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 }
 

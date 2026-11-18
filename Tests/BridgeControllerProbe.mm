@@ -120,7 +120,7 @@ void switchTrial(HearloBridgeController *controller, NSMutableArray *trace, NSMu
         report[@"continued"] = wait(controller, trace, [frames, disconnect](NSDictionary *s) {
             return [s[@"probe"][@"frames"] unsignedLongLongValue] >= frames + 48000 &&
                 (!disconnect || [s[@"probe"][@"analysis"][@"detector"][@"state"] isEqual:@"disabled"]);
-        });
+        }, 4);
         if (original && ![scenario isEqual:@"switch_rollback"])
             require([settled[@"worker_pid"] intValue] == worker, "Rejected or cancelled preflight replaced the active worker");
         else require([settled[@"worker_pid"] intValue] != worker, "Successful handoff did not replace its worker");
@@ -184,7 +184,7 @@ void fallbackTrial(HearloBridgeController *controller, NSMutableArray *trace, NS
     }, 4.5);
     report[@"settled"] = settled;
     report[@"settled_observed_ms"] = @((now() - sent) * 1000);
-    const bool success = [@[@"fallback_success", @"fallback_processing", @"fallback_disconnect", @"fallback_repeat", @"fallback_pin"] containsObject:scenario];
+    const bool success = [@[@"fallback_success", @"fallback_idle", @"fallback_processing", @"fallback_disconnect", @"fallback_repeat", @"fallback_pin"] containsObject:scenario];
     if (success) {
         require([settled[@"phase"] isEqual:@"running"] && ![settled[@"processing_requested"] boolValue], "Fallback must run original audio");
         require(![settled[@"output_uid"] isEqual:report[@"initial"][@"output_uid"]], "Fallback kept the lost output");
@@ -384,14 +384,40 @@ int main(int argc, char **argv) {
                     stop(controller);
                     report[@"after_repeated_stop"] = state(controller);
                 } else {
-                    NSDictionary *initial = wait(controller, trace, healthy, 5);
+                    NSDictionary *initial = wait(controller, trace, [scenario](NSDictionary* s) {
+                        return ([scenario isEqual:@"source_idle_start"] || [scenario isEqual:@"source_idle_stop"] ||
+                                [scenario isEqual:@"switch_idle"] || [scenario isEqual:@"fallback_idle"]) ?
+                            [s[@"phase"] isEqual:@"running"] && [s[@"waiting_for_source"] boolValue] : healthy(s);
+                    }, 5);
                     report[@"initial"] = initial;
                     const pid_t worker = [initial[@"worker_pid"] intValue];
                     report[@"worker_pid"] = @(worker);
                     require([initial[@"probe"][@"analysis"][@"detector"][@"state"] isEqual:@"disabled"] &&
                             [initial[@"probe"][@"analysis"][@"detector"][@"requests"] unsignedLongLongValue] == 0,
                             "Initial original-only mode must never start inference");
-                    if ([scenario isEqual:@"model_switch"]) {
+                    if ([scenario isEqual:@"source_idle_stop"]) {
+                        require([initial[@"probe"][@"frames"] unsignedLongLongValue] == 0, "Stop before first callback");
+                        stop(controller);
+                    } else if ([scenario isEqual:@"source_idle_resume"] || [scenario isEqual:@"source_idle_start"]) {
+                        auto idle = wait(controller, trace, [](NSDictionary* s) {
+                            return [s[@"waiting_for_source"] boolValue] &&
+                                [s[@"probe"][@"source_activity"][@"state"] isEqual:@"idle"];
+                        });
+                        report[@"idle"] = idle;
+                        const auto frames = [idle[@"probe"][@"frames"] unsignedLongLongValue];
+                        std::this_thread::sleep_for(std::chrono::milliseconds(700));
+                        auto waiting = state(controller);
+                        require([waiting[@"phase"] isEqual:@"running"] && waiting[@"error"] == NSNull.null &&
+                            [waiting[@"worker_pid"] intValue] == worker &&
+                            [waiting[@"probe"][@"frames"] unsignedLongLongValue] == frames,
+                            "Known idle must outlive callback deadline without replacing the worker");
+                        report[@"waiting"] = waiting;
+                        report[@"resumed"] = wait(controller, trace, [worker, frames](NSDictionary* s) {
+                            return healthy(s) && ![s[@"waiting_for_source"] boolValue] &&
+                                [s[@"worker_pid"] intValue] == worker &&
+                                [s[@"probe"][@"frames"] unsignedLongLongValue] > frames + 48000;
+                        });
+                    } else if ([scenario isEqual:@"model_switch"]) {
                         require(!action(^(ErrorReply reply) { [controller setProcessingModel:@"qwen-metal" reply:reply]; }), "Qwen selection rejected");
                         auto qwen = wait(controller, trace, [](NSDictionary *s) {
                             return [s[@"probe"][@"analysis"][@"detector"][@"applied_model"] isEqual:@"qwen-metal"];

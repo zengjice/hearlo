@@ -99,10 +99,15 @@ final class Fixture {
     var url: URL { directory.appendingPathComponent("route.json") }
     let app = "/Applications/Lark.app"
 
-    init(blockWrites: Bool = false, qwenAvailable: Bool = false) throws {
+    init(blockWrites: Bool = false, qwenAvailable: Bool = false, savedPreferences: Bool = true) throws {
         defaults = UserDefaults(suiteName: suite)!
         defaults.set(app, forKey: "selectedApplication")
         defaults.set("preferred", forKey: "selectedOutput")
+        if savedPreferences {
+            defaults.set("light", forKey: "detectorModel")
+            defaults.set("gentle", forKey: "processingStrength")
+            defaults.set(false, forKey: "processingEnabled")
+        }
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         if blockWrites { try Data().write(to: url) }
         model = AppModel(client: client, defaults: defaults,
@@ -187,6 +192,39 @@ struct AppModelTests {
                 try require(f.client.calls == ["mark"], "Double-click cannot send duplicate pending markers")
                 try f.client.replyCommand("mark")
                 try require(!f.model.samplingCommandPending && f.client.startSettings.isEmpty, "Marker preserves route")
+            }),
+            ("idle_playback_keeps_route_and_neutral_status", {
+                let f = try Fixture(); defer { f.clean() }
+                var idle = try JSONSerialization.jsonObject(with: f.snapshot("running")) as! [String: Any]
+                idle["waiting_for_source"] = true; idle["has_audio"] = false; idle["probe_age_us"] = 10000
+                idle["probe"] = ["event":"progress", "nonzero_input_frames":48000,
+                    "source_activity":["state":"idle", "observation_age_us":10000, "playing_processes":0],
+                    "analysis":["detector":["state":"ready"]]]
+                f.model.refresh(); try f.client.replyState(JSONSerialization.data(withJSONObject:idle))
+                try require(f.model.statusText == "等待应用声音" && f.model.routeActive && !f.model.canStart &&
+                    f.model.canStop && f.model.routeFailureMessage == nil && f.model.processingHealth?.code == "source_idle" &&
+                    f.model.processingHealth?.attention == false && f.client.calls.isEmpty,
+                    "Idle should show normal waiting, preserve manual stop and avoid reconnect commands")
+                try f.update("running")
+                try require(f.model.statusText == "英文实验处理已开启" && f.client.calls.isEmpty,
+                    "Fresh playback automatically restores the existing active display")
+            }),
+            ("delayed_bridge_reply_does_not_certify_idle", {
+                let f = try Fixture(); defer { f.clean() }
+                var idle = try JSONSerialization.jsonObject(with: f.snapshot("running")) as! [String: Any]
+                idle["has_audio"] = false
+                idle["waiting_for_source"] = true
+                idle["snapshot_continuous_us"] = clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW) / 1000 - 109000
+                idle["probe_age_us"] = 60000
+                idle["probe"] = ["event":"progress", "source_activity":["state":"idle",
+                    "observation_age_us":300000, "playing_processes":0]]
+                f.model.refresh(); try f.client.replyState(JSONSerialization.data(withJSONObject:idle))
+                try require(f.model.processingHealth?.code == "no_audio" && f.model.routeActive,
+                    "Age the observation across delivery to the main actor without stopping the route")
+                let report = String(decoding: try f.model.diagnosticReport(), as: UTF8.self)
+                try require(!report.contains("snapshot_continuous_us"), "The internal uptime stamp is not exported")
+                try require((try f.diagnostic()["snapshot_age_seconds"] as? Double ?? 0) >= 0.109,
+                    "Exported snapshot age includes delivery time")
             }),
             ("selfcheck_preserves_active_evidence_separately_from_later_route_failure", {
                 let f = try Fixture(qwenAvailable: true); defer { f.clean() }
@@ -273,10 +311,103 @@ struct AppModelTests {
                 try require(f.loginUnregisterCalls == 1 && f.terminateCalls == 1,
                     "Login-only setup can also be fully quit")
             }),
-            ("strength_default_off_and_explicit_start", {
+            ("fresh_defaults_reach_explicit_start", {
+                let f = try Fixture(qwenAvailable: true, savedPreferences: false); defer { f.clean() }
+                try require(f.model.selectedModel == .qwen && f.model.processingMode == .mute,
+                    "Fresh settings select Qwen and mute")
+                try require(f.client.calls.isEmpty && !FileManager.default.fileExists(atPath: f.url.path),
+                    "Default selection does not start audio or save an active route")
+                try f.update("stopped")
+                try require(f.model.processingMode == .mute && f.model.activeModel == .qwen,
+                    "Idle bridge defaults do not replace the next route selection")
+                f.model.start()
+                try require(f.client.startModels == ["qwen-metal"] && f.client.startSettings.count == 1 &&
+                    f.client.startSettings[0].0 && f.client.startSettings[0].1 == "mute",
+                    "Explicit start sends Qwen and enabled mute together")
+                try f.client.replyCommand("start")
+                try f.client.replyState(f.snapshot("running", strength: "mute", detectorModel: "qwen-metal"))
+                try require(try f.saved().strength == .mute && f.saved().model == .qwen,
+                    "Confirmed defaults are persisted in the actual route")
+            }),
+            ("fresh_defaults_without_qwen_keep_available_model", {
+                let f = try Fixture(savedPreferences: false); defer { f.clean() }
+                try require(!f.model.supportsQwen && f.model.activeModel == .light && f.model.processingMode == .mute,
+                    "A build without Qwen resources cannot select an unavailable model")
+            }),
+            ("build25_processing_preferences_migrate_off", {
+                let f = try Fixture(qwenAvailable: true); defer { f.clean() }
+                f.defaults.removeObject(forKey: "processingEnabled")
+                f.defaults.set("qwen-metal", forKey: "detectorModel")
+                f.defaults.set("strong", forKey: "processingStrength")
+                let client = BridgeClient()
+                let model = AppModel(client: client, defaults: f.defaults, routeURL: f.url,
+                    serviceStatus: { .enabled }, automaticallyRefresh: false, qwenAvailable: true)
+                model.refresh(); try client.replyState(f.snapshot("stopped"))
+                try require(model.processingMode == .off && model.selectedStrength == .strong,
+                    "Legacy settings retain strong depth and the old default off")
+                model.start()
+                try require(client.startModels == ["qwen-metal"] && client.startSettings.count == 1 &&
+                    !client.startSettings[0].0 && client.startSettings[0].1 == "strong",
+                    "Starting after upgrade must preserve legacy bypass")
+                try require(f.defaults.object(forKey: "processingEnabled") as? Bool == false,
+                    "Persist the migration result")
+            }),
+            ("fresh_model_only_change_preserves_enabled_default", {
+                let f = try Fixture(qwenAvailable: true, savedPreferences: false); defer { f.clean() }
+                f.model.setModel(.light)
+                let client = BridgeClient()
+                let reopened = AppModel(client: client, defaults: f.defaults, routeURL: f.url,
+                    serviceStatus: { .enabled }, automaticallyRefresh: false, qwenAvailable: true)
+                reopened.refresh(); try client.replyState(f.snapshot("stopped"))
+                reopened.start()
+                try require(client.startModels == ["light"] && client.startSettings.count == 1 &&
+                    client.startSettings[0].0 && client.startSettings[0].1 == "mute",
+                    "Saving only the model must retain the processing default on relaunch")
+            }),
+            ("raw10_defaults_and_controls_use_only_supported_strength", {
+                let f = try Fixture(savedPreferences: false); defer { f.clean() }
+                let client = BridgeClient()
+                let model = AppModel(client: client, defaults: f.defaults, routeURL: f.url,
+                    serviceStatus: { .enabled }, automaticallyRefresh: false, qwenAvailable: false, modelKind: "raw10")
+                model.refresh(); try client.replyState(f.snapshot("stopped"))
+                try require(model.processingModes == [.off, .strong] && model.processingMode == .strong,
+                    "Raw10 exposes only valid processing choices")
+                model.setProcessingMode(.mute)
+                model.start()
+                try require(client.startModels == ["light"] && client.startSettings.count == 1 &&
+                    client.startSettings[0].0 && client.startSettings[0].1 == "strong",
+                    "Raw10 first start uses an enabled strength accepted by Bridge")
+            }),
+            ("automatic_bypass_preserves_user_preference", {
+                let f = try Fixture(); defer { f.clean() }
+                try f.update("running")
+                f.model.setProcessingMode(.strong)
+                try f.client.replyCommand("strength")
+                try f.client.replyState(f.snapshot("running", strength: "strong"))
+                f.model.refresh()
+                try f.client.replyState(f.snapshot("running", processing: false, strength: "strong"))
+                try require(f.model.processingMode == .off && f.defaults.bool(forKey: "processingEnabled"),
+                    "The UI reflects backend bypass without saving it")
+                let reopened = AppModel(client: BridgeClient(), defaults: f.defaults, routeURL: f.url,
+                    serviceStatus: { .notRegistered }, automaticallyRefresh: false)
+                try require(reopened.processingMode == .strong, "Reopen with the last accepted user choice")
+            }),
+            ("idle_choices_override_new_defaults_on_relaunch", {
+                let f = try Fixture(qwenAvailable: true, savedPreferences: false); defer { f.clean() }
+                f.model.setModel(.light)
+                f.model.setProcessingMode(.gentle)
+                f.model.setProcessingMode(.off)
+                let client = BridgeClient()
+                let reopened = AppModel(client: client, defaults: f.defaults, routeURL: f.url,
+                    serviceStatus: { .notRegistered }, automaticallyRefresh: false, qwenAvailable: true)
+                try require(reopened.activeModel == .light && reopened.selectedStrength == .gentle &&
+                    reopened.processingMode == .off && f.client.calls.isEmpty && client.calls.isEmpty,
+                    "Saved light/gentle/off choices survive relaunch without opening audio")
+            }),
+            ("saved_strength_off_and_explicit_start", {
                 let f = try Fixture(); defer { f.clean() }
                 try require(f.model.processingMode == .off && f.model.selectedStrength == .gentle,
-                    "A fresh launch remains off, with gentle as the remembered depth")
+                    "An explicit saved off/gentle choice overrides the new default")
                 try f.update("stopped")
                 f.model.setProcessingMode(.strong)
                 try require(f.client.calls.isEmpty && f.model.processingMode == .strong, "An idle choice does not open audio")
@@ -345,10 +476,10 @@ struct AppModelTests {
             }),
             ("idle_full_quit_preserves_selected_route", {
                 let f = try Fixture(); defer { f.clean() }
-                try SavedRoute(application: f.app, outputUID: "preferred", routingEnabled: true).save(to: f.url)
+                try SavedRoute(application: f.app, outputUID: "preferred", routingEnabled: true, strength: .gentle, model: .light).save(to: f.url)
                 try f.update("stopped", output: "", preferred: "", application: "")
                 f.model.stopAndQuit()
-                try require(try f.saved() == SavedRoute(application: f.app, outputUID: "preferred", routingEnabled: false),
+                try require(try f.saved() == SavedRoute(application: f.app, outputUID: "preferred", routingEnabled: false, strength: .gentle, model: .light),
                     "An empty idle backend must not erase the selected route when saving stop")
                 try require(f.client.calls == ["stop"] && f.unregisterCalls == 0, "Persist stop before waiting for shutdown")
                 try f.client.replyCommand("stop"); try await waitForQuitAttempt(f)
@@ -358,7 +489,7 @@ struct AppModelTests {
                 let f = try Fixture(); defer { f.clean() }
                 try f.update("failed", output: "backup", preferred: "confirmed-preference", application: "")
                 f.model.stop()
-                try require(try f.saved() == SavedRoute(application: f.app, outputUID: "confirmed-preference", routingEnabled: false),
+                try require(try f.saved() == SavedRoute(application: f.app, outputUID: "confirmed-preference", routingEnabled: false, strength: .gentle, model: .light),
                     "Only the empty application should fall back to the UI selection")
             }),
             ("stopped_selection_survives_full_quit_and_relaunch", {
@@ -374,15 +505,15 @@ struct AppModelTests {
                     "Polling the previous stopped route must not change the next selection")
                 f.model.stopAndQuit()
                 try require(try f.saved() == SavedRoute(application: "/Applications/zoom.us.app", outputUID: "backup",
-                    routingEnabled: false, strength: .strong), "A stopped route must save the user's next selection before shutdown")
+                    routingEnabled: false, strength: .strong, model: .light), "A stopped route must save the user's next selection before shutdown")
                 try require(f.client.calls == ["stop", "stop"], "Choosing a stopped route must not start audio or processing")
                 try f.client.replyCommand("stop"); try await waitForQuitAttempt(f)
                 let client = BridgeClient()
                 let reopened = AppModel(client: client, defaults: f.defaults, routeURL: f.url,
                     serviceStatus: { .notRegistered }, automaticallyRefresh: false)
                 try require(reopened.selectedApplication == "/Applications/zoom.us.app" && reopened.selectedOutput == "backup" &&
-                    reopened.selectedStrength == .strong && reopened.processingMode == .off && client.calls.isEmpty,
-                    "Relaunch must match the saved next route while experimental processing remains off")
+                    reopened.selectedStrength == .strong && reopened.processingMode == .strong && client.calls.isEmpty,
+                    "Relaunch remembers the next processing selection without starting audio")
                 try require(f.unregisterCalls == 1 && f.terminateCalls == 1, "Complete quit still unregisters and exits")
             }),
             ("stopped_output_choice_updates_relaunch_preference", {
@@ -408,7 +539,7 @@ struct AppModelTests {
                 let f = try Fixture(); defer { f.clean() }
                 try f.update("failed", output: "backup", preferred: "", application: "/Applications/Confirmed.app")
                 f.model.stop()
-                try require(try f.saved() == SavedRoute(application: "/Applications/Confirmed.app", outputUID: "preferred", routingEnabled: false),
+                try require(try f.saved() == SavedRoute(application: "/Applications/Confirmed.app", outputUID: "preferred", routingEnabled: false, strength: .gentle, model: .light),
                     "An empty preference must retain the selected output, not the temporary actual output")
             }),
             ("stop_confirmed_route_wins_over_unapplied_selection", {
@@ -417,14 +548,14 @@ struct AppModelTests {
                 f.model.selectedApplication = "/Applications/Unapplied.app"
                 f.model.selectedOutput = "unapplied-output"
                 f.model.stop()
-                try require(try f.saved() == SavedRoute(application: f.app, outputUID: "preferred", routingEnabled: false),
+                try require(try f.saved() == SavedRoute(application: f.app, outputUID: "preferred", routingEnabled: false, strength: .gentle, model: .light),
                     "Confirmed nonempty route fields must survive pending UI selections and automatic fallback")
             }),
             ("quit_before_route_selection_still_saves_stop", {
                 let f = try Fixture(); defer { f.clean() }
                 f.model.selectedApplication = ""; f.model.selectedOutput = ""
                 f.serviceStatus = .notRegistered; f.model.refresh(); f.model.stopAndQuit()
-                try require(try f.saved() == SavedRoute(application: "", outputUID: "", routingEnabled: false),
+                try require(try f.saved() == SavedRoute(application: "", outputUID: "", routingEnabled: false, strength: .gentle, model: .light),
                     "A user who has not chosen a route must still be able to disable restoration")
                 try require(f.terminateCalls == 1 && f.client.calls.isEmpty, "No route selection or IPC is required to quit")
             }),

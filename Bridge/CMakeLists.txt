@@ -36,6 +36,10 @@ endif()
 add_test(NAME bridge-controller COMMAND "${Python3_EXECUTABLE}"
     "${CMAKE_SOURCE_DIR}/Tests/BridgeControllerTests.py" "$<TARGET_FILE:bridge-controller-probe>")
 set_tests_properties(bridge-controller PROPERTIES TIMEOUT 45)
+add_test(NAME bridge-source-idle COMMAND "${Python3_EXECUTABLE}"
+    "${CMAKE_SOURCE_DIR}/Tests/BridgeControllerTests.py" "$<TARGET_FILE:bridge-controller-probe>"
+    source_idle_resume source_idle_start source_idle_stop source_idle_hang source_idle_stale source_idle_delayed source_exit_backlog source_playing_stall source_idle_chatter source_idle_layout)
+set_tests_properties(bridge-source-idle PROPERTIES TIMEOUT 30)
 add_test(NAME controller-lease COMMAND "${Python3_EXECUTABLE}"
     "${CMAKE_SOURCE_DIR}/Tests/BridgeControllerTests.py" "$<TARGET_FILE:bridge-controller-probe>"
     controller_lease controller_lease_failure)

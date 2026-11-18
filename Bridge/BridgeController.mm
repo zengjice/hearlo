@@ -1,5 +1,6 @@
 #import "BridgeController.h"
 #include "../Shared/ControlHeartbeat.hpp"
+#include "../Shared/SourceActivityClock.hpp"
 #include "PlaybackWatchdog.hpp"
 #include "DetectorRecovery.hpp"
 #include "../Tools/AudioProbe/RouteLock.hpp"
@@ -44,6 +45,21 @@ uint64_t number(NSDictionary *event, NSString *key) {
         throw std::runtime_error("Invalid numeric audio worker event field");
     return [value unsignedLongLongValue];
 }
+NSDictionary *sourceActivityAtReceipt(NSDictionary *event, uint64_t receivedAtUs) {
+    NSDictionary *source = event[@"source_activity"];
+    if (![event[@"event"] isEqual:@"progress"] || ![source isKindOfClass:NSDictionary.class]) return event;
+    NSMutableDictionary *activity = [source mutableCopy];
+    [activity removeObjectForKey:@"observation_age_us"];
+    if (source[@"observed_at_continuous_us"]) {
+        const auto observed = number(source, @"observed_at_continuous_us");
+        if (observed && observed <= receivedAtUs) activity[@"observation_age_us"] = @(receivedAtUs - observed);
+        [activity removeObjectForKey:@"observed_at_continuous_us"];
+    }
+    NSMutableDictionary *received = [event mutableCopy];
+    received[@"source_activity"] = activity;
+    return received;
+}
+
 hearlo::WorkerEvent parseEvent(NSDictionary *event) {
     using K = hearlo::WorkerEventKind;
     NSString *name = event[@"event"];
@@ -73,6 +89,18 @@ hearlo::WorkerEvent parseEvent(NSDictionary *event) {
     if (kind == K::progress) {
         result.frames = number(event, @"frames");
         result.layoutError = number(event, @"layout_errors") != 0;
+        NSDictionary *source = event[@"source_activity"];
+        if (source) {
+            if (![source isKindOfClass:NSDictionary.class] ||
+                ![@[@"idle", @"playing", @"unknown"] containsObject:source[@"state"] ?: NSNull.null])
+                throw std::runtime_error("Invalid app source activity");
+            result.sourceIdle = [source[@"state"] isEqual:@"idle"] &&
+                source[@"observation_age_us"] &&
+                number(source, @"observation_age_us") <= hearlo::maximumSourceObservationAgeUs &&
+                number(source, @"playing_processes") == 0;
+            result.membershipBacklogged = [source[@"state"] isEqual:@"unknown"] &&
+                [event[@"source_membership_backlogged"] isEqual:@YES];
+        }
     }
     return result;
 }
@@ -174,8 +202,9 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
     hearlo::DetectorRecovery _recovery;
     uint64_t _controlRevision, _controllerTimeoutCount;
     BOOL _processing, _waiting, _queryActive, _stopRequested, _outputEnded;
-    BOOL _outputLost, _hadProgress, _fallbackAttempted;
-    double _lastAudio, _stopDeadline, _latestAt, _nextHeartbeat, _controllerDeadline;
+    BOOL _outputLost, _routeConfirmed, _fallbackAttempted;
+    double _lastAudio, _stopDeadline, _nextHeartbeat, _controllerDeadline;
+    uint64_t _latestAtUs;
     uint64_t _nonzeroFrames;
     void (^_stopReply)(NSString *);
 }
@@ -283,6 +312,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
         [self expireControllerLease];
         if (self->_controllerDeadline) self->_controllerDeadline = now() + controllerLeaseSeconds;
         const char *recovery[] = {"idle", "waiting", "retrying", "exhausted"};
+        const auto snapshotAtUs = hearlo::continuousMicroseconds();
         reply(json(@{@"phase":self->_phase, @"error":self->_error ?: NSNull.null,
             @"application":self->_application, @"output_uid":self->_outputUID,
             @"preferred_output_uid":self->_preferredOutputUID,
@@ -299,7 +329,8 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
             @"failure_progress":self->_failureProgress ?: NSNull.null,
             @"effect_sample":self->_effectSample ?: NSNull.null,
             @"resources":HearloProcessResources(), @"probe":self->_latest,
-            @"probe_age_us":self->_latest.count ? @(static_cast<uint64_t>((now() - self->_latestAt) * 1000000)) : NSNull.null}));
+            @"snapshot_continuous_us":@(snapshotAtUs),
+            @"probe_age_us":self->_latest.count ? @(snapshotAtUs - self->_latestAtUs) : NSNull.null}));
     }});
 }
 
@@ -323,7 +354,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
             const char *phases[] = {"preparing", "activating", "running", "stopping"};
             // Freeze receive-side evidence before termination; later UI reads must not age it.
             _failureProgress = @{
-                @"snapshot_age_us":_latest.count ? @(static_cast<uint64_t>((now() - _latestAt) * 1000000)) : NSNull.null,
+                @"snapshot_age_us":_latest.count ? @(hearlo::continuousMicroseconds() - _latestAtUs) : NSNull.null,
                 @"snapshot_event":_latest[@"event"] ?: @"none",
                 @"stream_epoch":@(_watchdog->epoch()), @"frames":@(_watchdog->frames()),
                 @"progressed":@(_watchdog->progressed()),
@@ -494,6 +525,8 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
         [self failWorker:[message isKindOfClass:NSString.class] ? message : @"Audio worker failed"];
         return;
     }
+    const auto receivedAtUs = hearlo::continuousMicroseconds();
+    event = sourceActivityAtReceipt(event, receivedAtUs);
     const auto parsed = parseEvent(event);
     _watchdog->observe(parsed, now());
     if (parsed.kind == hearlo::WorkerEventKind::controlStage) {
@@ -510,9 +543,13 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
         if (nonzero > _nonzeroFrames) _lastAudio = now();
         _nonzeroFrames = nonzero;
         _latest = event;
-        _latestAt = now();
-        if (!_stopRequested && parsed.frames) { _phase = @"running"; _hadProgress = YES; }
-        if (!_stopRequested && !_error && parsed.frames &&
+        _latestAtUs = receivedAtUs;
+        if (event[@"source_activity"]) _waiting = parsed.sourceIdle;
+        if (!_stopRequested && (parsed.frames || parsed.sourceIdle)) {
+            _phase = @"running";
+            _routeConfirmed = YES;
+        }
+        if (!_stopRequested && !_error && (parsed.frames || parsed.sourceIdle) &&
             (_switch.phase == StartingOutput || _switch.phase == RestoringOutput)) {
             _outputUID = _switch.phase == StartingOutput ? _switch.targetUID : _switch.originalUID;
             _notice = _switch.automatic ? @"首选输出不可用，正在使用系统默认输出，处理保持关闭。" :
@@ -530,7 +567,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
                 [detector[@"state"] isEqual:@"ready"] || [detector[@"state"] isEqual:@"idle"], now());
     } else if (parsed.kind == hearlo::WorkerEventKind::finished) {
         _latest = event;
-        _latestAt = now();
+        _latestAtUs = receivedAtUs;
     } else if (parsed.kind == hearlo::WorkerEventKind::rebuilt) {
         _controlStage = nil;
         _phase = @"starting";
@@ -608,7 +645,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
             _switch = nil;
             _notice = automatic ? @"备用输出未能恢复，声音接入已停止。请重新选择输出。" : @"输出切换未完成，声音接入已停止。";
         }
-    } else if (_outputLost && _hadProgress && !_stopRequested) {
+    } else if (_outputLost && _routeConfirmed && !_stopRequested) {
         if (!_fallbackAttempted) [self beginOutputFallback];
         else _notice = @"备用输出再次不可用，声音接入已停止。请重新选择输出。";
     }
@@ -759,12 +796,12 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
         !outputUID.length || applicationPath.length > 4096 || outputUID.length > 1024) {
         return @"Choose an installed application and a physical output device";
     }
-    _error = nil; _latest = @{}; _latestAt = 0; _controlStage = nil; _failureProgress = nil; _phase = @"starting";
+    _error = nil; _latest = @{}; _latestAtUs = 0; _controlStage = nil; _failureProgress = nil; _phase = @"starting";
     _awaitingSampleSession = NO;
     _application = app.bundlePath;
     if (!_switch) _outputUID = [outputUID copy];
     _processing = enabled; _waiting = YES; _stopRequested = NO;
-    _outputLost = NO; _hadProgress = NO;
+    _outputLost = NO; _routeConfirmed = NO;
     _controlRevision = 1;
     _recovery.reset(enabled, 1, attempts);
     _lastAudio = 0; _nonzeroFrames = 0; _outputEnded = NO;

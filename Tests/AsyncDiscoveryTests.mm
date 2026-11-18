@@ -76,7 +76,7 @@ int main(int argc, char** argv) {
             for (unsigned i = 0; i < 1000; ++i) verify(!query.request([] { return 8; }), "Queued a second query");
             verify(!query.take(), "Published incomplete result");
             passed("one_in_flight_no_queue_growth");
-            query.advance(2);
+            query.invalidate();
             for (unsigned i = 0; i < 1000; ++i) verify(!query.request([] { return 8; }), "Generation change queued work behind a held query");
             verify(!gate->released.load(), "Generation change waited for query");
             gate->release();
@@ -85,6 +85,33 @@ int main(int argc, char** argv) {
             auto current = take(query);
             verify(current.generation == 2 && current.value == 11, "Old route query published after generation change");
             passed("late_old_generation_discarded");
+
+            AsyncDiscovery<int> replacement(true);
+            auto old = std::make_shared<Gate>();
+            auto second = std::make_shared<Gate>();
+            verify(replacement.request([old](const std::atomic_bool& cancelled) {
+                old->wait();
+                old->finished.store(cancelled.load());
+                return 1;
+            }), "Start old membership scan");
+            until([&] { return old->entered.load(); });
+            replacement.invalidate();
+            verify(replacement.request([second](const std::atomic_bool& cancelled) {
+                second->wait();
+                second->finished.store(cancelled.load());
+                return 2;
+            }), "Start first replacement scan");
+            until([&] { return second->entered.load(); });
+            replacement.invalidate();
+            verify(!replacement.request([] { return 3; }), "Two blocked system calls must bound the active scans");
+            old->release();
+            until([&] { return replacement.request([] { return 3; }); });
+            auto latest = take(replacement);
+            verify(latest.generation == 3 && latest.value == 3 && old->finished, "New scan uses the first released slot");
+            second->release();
+            until([&] { return second->finished.load() && second.use_count() == 1; });
+            verify(!replacement.take(), "A second obsolete scan cannot replace the newest result");
+            passed("consecutive_membership_changes_cancel_both_obsolete_scans");
 
             verify(query.request([]() -> int { throw std::runtime_error("query failed"); }), "Error query rejected");
             auto failed = take(query);
@@ -98,13 +125,9 @@ int main(int argc, char** argv) {
             gate = std::make_shared<Gate>();
             verify(query.request([gate] { gate->finished.store(true); return 15; }), "Ready-result query rejected");
             until([&] { return gate->finished.load() && gate.use_count() == 1; });
-            query.advance(3);
+            query.invalidate();
             verify(!query.take(), "Already completed old result survived route change");
             passed("completed_old_generation_discarded");
-            bool backwardsRejected = false;
-            try { query.advance(2); } catch (const std::logic_error&) { backwardsRejected = true; }
-            verify(backwardsRejected, "Old route generation was revived");
-            passed("generation_cannot_move_backwards");
 
             gate = std::make_shared<Gate>();
             auto owner = std::make_unique<AsyncDiscovery<int>>();

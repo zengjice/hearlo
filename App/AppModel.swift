@@ -76,7 +76,7 @@ final class AppModel {
         didSet { defaults.set(selectedApplication, forKey: "selectedApplication") }
     }
     var selectedOutput: String
-    var experimentalProcessing = false
+    private var experimentalProcessing: Bool
     var processingLabel: String {
         if activeModel == .qwen { return "千问 GPU 实验处理" }
         return Bundle.main.object(forInfoDictionaryKey: "HearloModelKind") as? String == "mfa-linear"
@@ -104,6 +104,8 @@ final class AppModel {
     }
     private(set) var selectedModel: DetectorModel
     let supportsQwen: Bool
+    private let strongOnly: Bool
+    var processingModes: [ProcessingMode] { strongOnly ? [.off, .strong] : ProcessingMode.allCases }
     var activeModel: DetectorModel { routeActive ? state?.processingModel ?? .light : selectedModel }
     private(set) var selectedStrength: ProcessingStrength
     private(set) var applications: [TargetApplication] = []
@@ -146,7 +148,7 @@ final class AppModel {
          routeURL: URL = SavedRoute.fileURL, serviceStatus: (() -> SMAppService.Status)? = nil,
          automaticallyRefresh: Bool = true, audioPermission: SystemAudioPermission = SystemAudioPermission(),
          loginItem: LoginItem = LoginItem(),
-         resourceSampler: @escaping () -> [String: Any]? = { nil }, qwenAvailable: Bool? = nil,
+         resourceSampler: @escaping () -> [String: Any]? = { nil }, qwenAvailable: Bool? = nil, modelKind: String? = nil,
          unregisterService: (@MainActor () async throws -> Void)? = nil,
          registerService: (@MainActor () throws -> Void)? = nil,
          terminateApplication: @escaping @MainActor () -> Void = { NSApplication.shared.terminate(nil) }) {
@@ -162,12 +164,23 @@ final class AppModel {
         self.audioPermission = audioPermission
         self.loginItem = loginItem
         self.supportsQwen = qwenAvailable ?? (Bundle.main.object(forInfoDictionaryKey: "HearloQwenMetal") as? String == "ON")
+        self.strongOnly = (modelKind ?? Bundle.main.object(forInfoDictionaryKey: "HearloModelKind") as? String) == "raw10"
         self.resourceSampler = resourceSampler
         _ = resourceSampler()
         selectedApplication = defaults.string(forKey: "selectedApplication") ?? ""
         selectedOutput = defaults.string(forKey: "selectedOutput") ?? ""
-        selectedModel = supportsQwen ? (DetectorModel(rawValue: defaults.string(forKey: "detectorModel") ?? "") ?? .light) : .light
-        selectedStrength = ProcessingStrength(rawValue: defaults.string(forKey: "processingStrength") ?? "") ?? .gentle
+        let savedModel = DetectorModel(rawValue: defaults.string(forKey: "detectorModel") ?? "")
+        let savedStrength = ProcessingStrength(rawValue: defaults.string(forKey: "processingStrength") ?? "")
+        selectedModel = supportsQwen ? savedModel ?? .qwen : .light
+        selectedStrength = strongOnly ? .strong : savedStrength ?? .mute
+        // Before processingEnabled existed, launching the app always started with processing off.
+        if let enabled = defaults.object(forKey: "processingEnabled") as? Bool {
+            experimentalProcessing = enabled
+        } else {
+            let enabled = savedModel == nil && savedStrength == nil
+            experimentalProcessing = enabled
+            defaults.set(enabled, forKey: "processingEnabled")
+        }
         for path in ["/Applications/Lark.app", "/Applications/zoom.us.app", "/Applications/TencentMeeting.app", selectedApplication] {
             addApplication(path)
         }
@@ -302,26 +315,19 @@ final class AppModel {
                         self.pendingSampleExportID = nil
                         if sample.sessionID == pending && sample.exportable { self.exportEffectSample() }
                     }
-                    if diagnostic.processingHealth(at: diagnostic.capturedAt).inferenceObserved {
+                    if diagnostic.healthAtCapture.inferenceObserved {
                         self.lastActiveDiagnosticSnapshot = diagnostic
                     }
                     if self.routeActive {
                         self.addApplication(updated.application)
                         if self.selectedApplication != updated.application { self.selectedApplication = updated.application }
                         if updated.phase == "running" && !updated.switching {
-                            self.experimentalProcessing = updated.processingRequested
                             if let route = self.routeToSave, route.application == updated.application,
                                route.outputUID == updated.preferredOutputUID,
                                route.strength == updated.processingStrength,
                                (route.model ?? .light) == (updated.processingModel ?? .light) {
                                 self.saveRoute(route)
                                 self.routeToSave = nil
-                            }
-                            self.selectedModel = updated.processingModel ?? .light
-                            self.defaults.set(self.selectedModel.rawValue, forKey: "detectorModel")
-                            if self.selectedStrength != updated.processingStrength {
-                                self.selectedStrength = updated.processingStrength
-                                self.defaults.set(updated.processingStrength.rawValue, forKey: "processingStrength")
                             }
                             if previous?.preferredOutputUID != updated.preferredOutputUID {
                                 self.defaults.set(updated.preferredOutputUID, forKey: "selectedOutput")
@@ -390,13 +396,13 @@ final class AppModel {
         busy = true
     }
 
-    private func finish(_ result: Result<Data, BridgeFailure>, changesRoute: Bool = false) {
+    private func finish(_ result: Result<Data, BridgeFailure>, changesRoute: Bool = false, onSuccess: (() -> Void)? = nil) {
         busy = false
         if case .failure = result {
             if changesRoute { routeToSave = nil }
             message = "操作未完成，请检查系统音频权限与所选输出设备。"
         }
-        else { message = nil }
+        else { onSuccess?(); message = nil }
         refresh()
     }
 
@@ -438,29 +444,47 @@ final class AppModel {
 
     func toggleProcessing() {
         guard let state, state.phase == "running", !busy, !switching else { return }
+        setProcessingEnabled(!state.processingRequested, strength: state.processingStrength)
+    }
+
+    private func saveProcessingPreference(enabled: Bool, strength: ProcessingStrength? = nil) {
+        experimentalProcessing = enabled
+        defaults.set(enabled, forKey: "processingEnabled")
+        if let strength {
+            selectedStrength = strongOnly ? .strong : strength
+            defaults.set(selectedStrength.rawValue, forKey: "processingStrength")
+        }
+    }
+
+    private func setProcessingEnabled(_ enabled: Bool, strength: ProcessingStrength? = nil) {
+        if enabled && strongOnly && strength != .strong {
+            setProcessingMode(.strong)
+            return
+        }
         beginOperation()
-        client.setProcessing(!state.processingRequested) { [weak self] in self?.finish($0) }
+        client.setProcessing(enabled) { [weak self] result in
+            guard let self else { return }
+            self.finish(result) { self.saveProcessingPreference(enabled: enabled, strength: strength) }
+        }
     }
 
     func setProcessingMode(_ mode: ProcessingMode) {
-        guard canChangeProcessingMode, mode != processingMode else { return }
+        guard canChangeProcessingMode, processingModes.contains(mode), mode != processingMode else { return }
         guard routeActive, let state else {
-            experimentalProcessing = mode != .off
-            if let strength = mode.strength {
-                selectedStrength = strength
-                defaults.set(strength.rawValue, forKey: "processingStrength")
-            }
+            saveProcessingPreference(enabled: mode != .off, strength: mode.strength)
             return
         }
         guard let strength = mode.strength else {
-            beginOperation()
-            client.setProcessing(false) { [weak self] in self?.finish($0) }
+            setProcessingEnabled(false, strength: state.processingStrength)
             return
         }
         beginOperation()
         routeToSave = SavedRoute(application: state.application, outputUID: state.preferredOutputUID,
             routingEnabled: true, strength: strength, model: state.processingModel ?? .light)
-        client.setStrength(strength.rawValue) { [weak self] in self?.finish($0, changesRoute: true) }
+        client.setStrength(strength.rawValue) { [weak self] result in
+            guard let self else { return }
+            self.finish(result, changesRoute: true) { self.saveProcessingPreference(enabled: true, strength: strength) }
+        }
     }
 
     func setModel(_ model: DetectorModel) {
@@ -473,13 +497,18 @@ final class AppModel {
         beginOperation()
         routeToSave = SavedRoute(application: state.application, outputUID: state.preferredOutputUID,
             routingEnabled: true, strength: state.processingStrength, model: model)
-        client.setModel(model.rawValue) { [weak self] in self?.finish($0, changesRoute: true) }
+        client.setModel(model.rawValue) { [weak self] result in
+            guard let self else { return }
+            self.finish(result, changesRoute: true) {
+                self.selectedModel = model
+                self.defaults.set(model.rawValue, forKey: "detectorModel")
+            }
+        }
     }
 
     func retryProcessing() {
-        guard state?.phase == "running", !busy, !switching else { return }
-        beginOperation()
-        client.setProcessing(true) { [weak self] in self?.finish($0) }
+        guard let state, state.phase == "running", !busy, !switching else { return }
+        setProcessingEnabled(true, strength: state.processingStrength)
     }
 
     func switchOutput() {

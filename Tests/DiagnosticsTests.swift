@@ -36,6 +36,65 @@ struct DiagnosticsTests {
         }
         let sentinel = "PRIVATE_SENTINEL_会议内容_设备序列号_/Users/private"
         let tests: [(String, () throws -> Void)] = [
+            ("confirmed_source_idle_is_neutral_but_failures_stay_visible", {
+                var state = healthyState()
+                var probe = state["probe"] as! [String: Any]
+                probe["source_activity"] = ["state":"idle", "observation_age_us":100000,
+                    "playing_processes":0, "selected_processes":1, "private_process":sentinel]
+                state["probe"] = probe; state["has_audio"] = false; state["waiting_for_source"] = true
+                try require(try health(state).code == "source_idle" && !health(state).attention && !health(state).inferenceObserved,
+                    "Stopped playback is normal waiting, not inferred model activity")
+                state["probe_age_us"] = 200000
+                try require(try health(state, elapsed: 0.05).code == "source_idle",
+                    "Idle remains current within the total age limit")
+                try require(try health(state, elapsed: 0.15).code == "no_audio",
+                    "Count both transport age and time spent in the UI snapshot")
+                state["probe_age_us"] = 320000
+                try require(try health(state).code == "no_audio",
+                    "A newly received snapshot may already have stale idle evidence")
+                let (data, _) = try report(snapshot(state))
+                try require(!String(decoding:data,as:UTF8.self).contains(sentinel), "Source diagnostics retain only status and counts")
+                try require(try health(state, elapsed:3).code == "stale_snapshot", "Idle cannot hide a frozen bridge snapshot")
+                state["phase"] = "failed"; state["error"] = "Audio callback progress deadline expired"
+                try require(try health(state).code == "route_failed" && health(state).attention,
+                    "A real route failure takes priority over old idle data")
+                try require(!DiagnosticSnapshot.routeFailureMessage(state["error"] as? String).contains("尚未识别"),
+                    "A known callback deadline has an actionable explanation")
+                state["phase"] = "running"; state["error"] = NSNull()
+                for source in [["state":"playing", "playing_processes":1, "observation_age_us":0],
+                               ["state":"idle", "playing_processes":0, "observation_age_us":500000],
+                               ["state":"unknown"]] as [[String: Any]] {
+                    probe["source_activity"] = source; state["probe"] = probe
+                    try require(try health(state).code == "no_audio", "Unconfirmed idle cannot hide missing audio")
+                }
+            }),
+            ("sleep_ages_idle_and_historical_diagnostics", {
+                var state = healthyState()
+                var probe = state["probe"] as! [String: Any]
+                probe["source_activity"] = ["state":"idle", "observation_age_us":100000, "playing_processes":0]
+                state["probe"] = probe
+                state["waiting_for_source"] = true
+                let sampledAt: UInt64 = 5_000_000
+                state["snapshot_uptime_us"] = sampledAt
+                try require(try health(state).code == "no_audio",
+                    "An older Bridge using an awake-only clock cannot certify current idle")
+                state.removeValue(forKey: "snapshot_uptime_us")
+                state["snapshot_continuous_us"] = sampledAt
+                let idle = try snapshot(state)
+                let now = idle.capturedAt
+                try require(idle.processingHealth(at: now, continuousUs: sampledAt + 20_000).code == "source_idle",
+                    "A fresh observation remains valid")
+                let wake = sampledAt + 3_600_020_000
+                try require(idle.processingHealth(at: now, continuousUs: wake).code == "stale_snapshot",
+                    "An hour asleep expires idle even when wall time is unchanged")
+                let data = try DiagnosticSnapshot.report(snapshot: idle, serviceEnabled: true, approvalRequired: false,
+                    now: now, lastActiveSnapshot: idle, continuousUs: wake)
+                let value = try JSONSerialization.jsonObject(with: data) as! [String: Any]
+                let historical = value["last_active_snapshot"] as! [String: Any]
+                try require(value["snapshot_age_seconds"] as? Double == 3600.02 &&
+                    historical["snapshot_age_seconds"] as? Double == 3600.02,
+                    "Both current and historical exported ages include sleep")
+            }),
             ("mute_is_preserved_in_requested_and_applied_diagnostics", {
                 var state=healthyState();state["processing_strength"]="mute"
                 var probe=state["probe"] as! [String:Any]

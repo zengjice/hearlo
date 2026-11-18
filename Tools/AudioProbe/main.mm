@@ -16,6 +16,7 @@
 #include "ProcessExclusionCache.hpp"
 #include "AsyncDiscovery.hpp"
 #include "../../Shared/ProcessResourcesJSON.h"
+#include "../../Shared/SourceActivityClock.hpp"
 #include "RouteLock.hpp"
 #include "ProcessingControl.hpp"
 #include "EffectSampleWriter.hpp"
@@ -85,11 +86,14 @@ T get(AudioObjectID object, AudioObjectPropertySelector selector,
 }
 template <typename T>
 std::vector<T> list(AudioObjectID object, AudioObjectPropertySelector selector,
-                    AudioObjectPropertyScope scope = kAudioObjectPropertyScopeGlobal) {
+                    AudioObjectPropertyScope scope = kAudioObjectPropertyScopeGlobal,
+                    const std::atomic_bool* cancelled = nullptr) {
     auto a = address(selector, scope);
     UInt32 size = 0;
+    if (cancelled && cancelled->load()) return {};
     check(AudioObjectGetPropertyDataSize(object, &a, 0, nullptr, &size), "Read Core Audio list size");
     std::vector<T> result(size / sizeof(T));
+    if (cancelled && cancelled->load()) return {};
     if (size) check(AudioObjectGetPropertyData(object, &a, 0, nullptr, &size, result.data()), "Read Core Audio list");
     result.resize(size / sizeof(T));
     return result;
@@ -296,9 +300,11 @@ NSString* processExecutable(pid_t pid) {
     return executable.URLByResolvingSymlinksInPath.URLByStandardizingPath.path;
 }
 
-NSDictionary* processDetails(AudioObjectID process, hearlo::ProcessExclusionCache* exclusions = nullptr) {
-    const auto read = [process](AudioObjectPropertySelector selector, void* value, UInt32 size) {
+NSDictionary* processDetails(AudioObjectID process, hearlo::ProcessExclusionCache* exclusions = nullptr,
+                             const std::atomic_bool* cancelled = nullptr) {
+    const auto read = [process, cancelled](AudioObjectPropertySelector selector, void* value, UInt32 size) {
         auto property = address(selector);
+        if (cancelled && cancelled->load()) return false;
         const auto status = AudioObjectGetPropertyData(process, &property, 0, nullptr, &size, value);
         if (status == kAudioHardwareBadObjectError) return false;
         check(status, "Read audio process property");
@@ -330,21 +336,128 @@ struct AppProcessCandidate {
 };
 using AppProcessSelection = std::vector<AppProcessCandidate>;
 
+using SourceClock = std::chrono::steady_clock;
+struct AppSourceObservation {
+    NSDictionary* activity = nil;
+    uint64_t observedAtUs = 0;
+
+    bool idle(uint64_t nowUs) const {
+        return [activity[@"state"] isEqual:@"idle"] && nowUs >= observedAtUs &&
+            nowUs - observedAtUs <= hearlo::maximumSourceObservationAgeUs;
+    }
+    void update(const AppSourceObservation& next) {
+        if (next.observedAtUs >= observedAtUs) *this = next;
+    }
+};
+
+struct AppProcessDiscovery {
+    AppProcessSelection candidates;
+    AppSourceObservation source;
+    bool complete = false;
+};
+
+struct AppDiscovery {
+    hearlo::AsyncDiscovery<AppProcessDiscovery> membership{true};
+    hearlo::AsyncDiscovery<AppSourceObservation> output;
+    std::shared_ptr<hearlo::ProcessExclusionCache> exclusions = std::make_shared<hearlo::ProcessExclusionCache>();
+    void invalidate() {
+        // A superseded scan still owns its cache until it leaves the discovery queue.
+        if (membership.invalidate()) exclusions = std::make_shared<hearlo::ProcessExclusionCache>();
+        output.invalidate();
+    }
+};
+
+struct AppSourcePoll {
+    SourceClock::time_point lastCallback, nextRecheck{};
+    uint64_t frames = 0;
+    explicit AppSourcePoll(SourceClock::time_point now) : lastCallback(now) {}
+    bool recheckDue(SourceClock::time_point now, uint64_t currentFrames, bool idle) {
+        if (frames != currentFrames) {
+            frames = currentFrames;
+            lastCallback = now;
+        }
+        return !idle && now >= nextRecheck && now - lastCallback >= std::chrono::milliseconds(100);
+    }
+};
+
+struct SourceProgress {
+    bool confirmedIdle = false, reportedIdle = false;
+    bool shouldReport(const AppSourceObservation& source, uint64_t nowUs, bool periodic) {
+        const bool currentIdle = source.idle(nowUs);
+        confirmedIdle |= currentIdle;
+        if (!periodic && (!currentIdle || reportedIdle)) return false;
+        if (currentIdle || ![source.activity[@"state"] isEqual:@"idle"]) reportedIdle = currentIdle;
+        return true;
+    }
+};
+
+bool validateCallbackStream(uint64_t callbacks, uint64_t layoutErrors, bool stopped, bool confirmedIdle) {
+    const bool stoppedBeforeCallbacks = stopped && !callbacks && confirmedIdle;
+    if (layoutErrors || (!callbacks && !stoppedBeforeCallbacks))
+        throw std::runtime_error("Audio probe did not produce a valid continuous callback stream");
+    return stoppedBeforeCallbacks;
+}
+
+AppSourceObservation selectedOutputActivity(NSDictionary<NSNumber*, NSNumber*>* bindings,
+                                            const std::atomic_bool* cancelled = nullptr) {
+    AppSourceObservation observation{nil, hearlo::continuousMicroseconds()};
+    NSUInteger playing = 0;
+    for (NSNumber* binding in bindings) {
+        const AudioObjectID object = binding.unsignedIntValue;
+        auto pidProperty = address(kAudioProcessPropertyPID);
+        pid_t pid = 0;
+        UInt32 size = sizeof(pid);
+        if ((cancelled && cancelled->load()) ||
+            AudioObjectGetPropertyData(object, &pidProperty, 0, nullptr, &size, &pid) != noErr ||
+            pid != bindings[binding].intValue) return observation;
+        auto playingProperty = address(kAudioProcessPropertyIsRunningOutput);
+        UInt32 running = 0;
+        size = sizeof(running);
+        if ((cancelled && cancelled->load()) ||
+            AudioObjectGetPropertyData(object, &playingProperty, 0, nullptr, &size, &running) != noErr)
+            return observation;
+        playing += running != 0;
+    }
+    observation.activity = @{@"state":playing ? @"playing" : @"idle", @"selected_processes":@(bindings.count),
+                             @"playing_processes":@(playing)};
+    return observation;
+}
+
+NSDictionary* appSourceActivity(NSDictionary* selection) {
+    NSUInteger playing = 0;
+    for (NSDictionary* process in selection[@"processes"])
+        if ([process[@"playing"] boolValue]) ++playing;
+    return @{@"state":playing ? @"playing" : [selection[@"unresolved_pids"] count] ? @"unknown" : @"idle",
+        @"selected_processes":@([selection[@"processes"] count]), @"playing_processes":@(playing)};
+}
+
+NSDictionary* sourceActivity(NSDictionary* observation, uint64_t observedAtUs) {
+    if (!observation) return @{@"state":@"unknown"};
+    NSMutableDictionary* result = [observation mutableCopy];
+    result[@"observed_at_continuous_us"] = @(observedAtUs);
+    return result;
+}
+
 NSDictionary* appProcesses(NSBundle* app, bool revalidate, hearlo::ProcessExclusionCache* exclusions = nullptr,
-                           AppProcessSelection* candidates = nullptr) {
+                           AppProcessSelection* candidates = nullptr, const std::atomic_bool* cancelled = nullptr) {
     NSString* prefix = [app.bundlePath stringByAppendingString:@"/Contents/"];
     NSMutableArray* values = [NSMutableArray array];
     NSMutableArray* unresolved = [NSMutableArray array];
-    const auto objects = list<AudioObjectID>(kAudioObjectSystemObject, kAudioHardwarePropertyProcessObjectList);
+    const auto objects = list<AudioObjectID>(kAudioObjectSystemObject, kAudioHardwarePropertyProcessObjectList,
+                                            kAudioObjectPropertyScopeGlobal, cancelled);
+    if (cancelled && cancelled->load()) return nil;
     if (exclusions && app) exclusions->beginPoll(prefix.fileSystemRepresentation, objects);
     for (const auto process : objects) {
-        NSDictionary* details = processDetails(process, app ? exclusions : nullptr);
+        if (cancelled && cancelled->load()) return nil;
+        NSDictionary* details = processDetails(process, app ? exclusions : nullptr, cancelled);
+        if (cancelled && cancelled->load()) return nil;
         if (!details) continue;
         if (app) {
             const auto pid = [details[@"pid"] intValue];
             if (pid <= 0 || pid == getpid()) continue;
             auto watch = exclusions ? exclusions->watch(pid) : nullptr;
             NSString* executable = processExecutable(pid);
+            if (cancelled && cancelled->load()) return nil;
             if (!executable) { [unresolved addObject:details[@"pid"]]; continue; }
             if (![executable hasPrefix:prefix]) {
                 if (exclusions) exclusions->remember(process, pid, executable.fileSystemRepresentation, std::move(watch), [&] {
@@ -353,19 +466,28 @@ NSDictionary* appProcesses(NSBundle* app, bool revalidate, hearlo::ProcessExclus
                 continue;
             }
             std::unique_ptr<hearlo::ProcessExclusionCache::Watch> lifetime;
+            NSDictionary* selectedDetails = details;
             if (revalidate) {
                 lifetime = std::make_unique<hearlo::ProcessExclusionCache::Watch>(pid);
-                if (!lifetime->unchanged()) continue;
+                if (!lifetime->unchanged()) { [unresolved addObject:details[@"pid"]]; continue; }
                 auto property = address(kAudioHardwarePropertyTranslatePIDToProcessObject);
                 AudioObjectID current = kAudioObjectUnknown;
                 UInt32 size = sizeof(current);
-                check(AudioObjectGetPropertyData(kAudioObjectSystemObject, &property, sizeof(pid), &pid,
-                                                  &size, &current), "Revalidate app audio process");
-                NSDictionary* latest = processDetails(current);
-                if (current != process || !latest || [latest[@"pid"] intValue] != pid || !lifetime->unchanged() ||
-                    ![processExecutable(pid) isEqualToString:executable] || !lifetime->unchanged()) continue;
+                if (cancelled && cancelled->load()) return nil;
+                const auto status = AudioObjectGetPropertyData(kAudioObjectSystemObject, &property, sizeof(pid), &pid,
+                                                               &size, &current);
+                if (cancelled && cancelled->load()) return nil;
+                if (status != kAudioHardwareBadObjectError) check(status, "Revalidate app audio process");
+                NSDictionary* latest = status == noErr && current == process ? processDetails(current, nullptr, cancelled) : nil;
+                if (cancelled && cancelled->load()) return nil;
+                if (status != noErr || current != process || !latest || [latest[@"pid"] intValue] != pid ||
+                    !lifetime->unchanged() || ![processExecutable(pid) isEqualToString:executable] || !lifetime->unchanged()) {
+                    [unresolved addObject:details[@"pid"]];
+                    continue;
+                }
+                selectedDetails = latest;
             }
-            NSMutableDictionary* selected = [details mutableCopy];
+            NSMutableDictionary* selected = [selectedDetails mutableCopy];
             selected[@"executable"] = executable;
             [values addObject:selected];
             if (candidates) candidates->push_back({selected, std::move(lifetime)});
@@ -889,15 +1011,23 @@ SegmentResult runSegment(const std::string& mode, NSString* uid, double seconds,
                         hearlo::ProcessExitWatch* targetProcess, NSBundle* app, std::optional<float> threshold,
                         hearlo::ProcessingControl& control, hearlo::ProcessingControlInput* controlInput,
                         hearlo::ProcessExitWatch* ownerProcess, hearlo::ControlHeartbeat* heartbeat,
-                        hearlo::AsyncDiscovery<AppProcessSelection>& discovery,
-                        const std::shared_ptr<hearlo::ProcessExclusionCache>& exclusions) {
+                        AppDiscovery& discovery) {
     std::atomic<bool> sourcesChanged{false};
     NSArray* selectedProcesses = nil;
     AppProcessSelection candidates;
-    const auto requestDiscovery = [app, exclusions, &discovery] {
-        return discovery.request([app, exclusions] {
-            AppProcessSelection result;
-            appProcesses(app, true, exclusions.get(), &result);
+    NSDictionary<NSNumber*, NSNumber*>* bindings = nil;
+    AppSourceObservation source;
+    SourceProgress sourceProgress;
+    bool membershipBacklogged = false;
+    const auto requestDiscovery = [app, &discovery] {
+        return discovery.membership.request([app, exclusions = discovery.exclusions](const std::atomic_bool& cancelled) {
+            AppProcessDiscovery result;
+            // Age starts before the query: a slow Core Audio read cannot look fresh.
+            result.source.observedAtUs = hearlo::continuousMicroseconds();
+            NSDictionary* selection = appProcesses(app, true, exclusions.get(), &result.candidates, &cancelled);
+            if (!selection) return result;
+            result.complete = [selection[@"unresolved_pids"] count] == 0;
+            result.source.activity = appSourceActivity(selection);
             return result;
         });
     };
@@ -957,10 +1087,12 @@ SegmentResult runSegment(const std::string& mode, NSString* uid, double seconds,
         throw std::runtime_error("Output route changed during setup");
     check(AudioDeviceCreateIOProcID(session.device, audioCallback, context.get(), &session.io), "Create audio callback");
     if (mode != "tone") configureSourceInput(session.device, session.io, inputSelection);
+    AppSourcePoll sourcePoll(SourceClock::now());
+    auto nextDiscovery = SourceClock::now();
     if (app) {
         sourcesChanged.store(false);
         updateAppTap(session.tap, app, &selectedProcesses, epoch, candidates);
-        requestDiscovery();
+        if (requestDiscovery()) nextDiscovery = SourceClock::now() + std::chrono::milliseconds(250);
     }
     if (targetProcess && targetProcess->exited())
         throw std::runtime_error("Target process exited during route setup");
@@ -992,7 +1124,6 @@ SegmentResult runSegment(const std::string& mode, NSString* uid, double seconds,
         (rate == 48000 ? 0 : 96.0 / rate + .002) : 0;
     bool rebuildInjected = false;
     auto nextMetrics = [NSDate dateWithTimeIntervalSinceNow:(app ? 0 : metricsMilliseconds / 1000)];
-    auto nextSourceCheck = startedAt + std::chrono::milliseconds(250);
     auto sampleSnapshot = [&] { return @{@"playback":context->playbackSnapshot(),
         @"analysis":context->analysis ? context->analysis->snapshot() : @{@"enabled":@NO}}; };
     auto emitSample = [&] { if (effectSample.present()) emit(@{@"event":@"effect_sample",@"sample":effectSample.snapshot()}); };
@@ -1073,8 +1204,71 @@ SegmentResult runSegment(const std::string& mode, NSString* uid, double seconds,
                           "workgroup_error" : "playback_deadline", mach_absolute_time()};
                 break;
             }
-            if (metricsMilliseconds > 0 && nextMetrics.timeIntervalSinceNow <= 0) {
+            if (app) {
+                const auto now = SourceClock::now();
+                const bool changed = sourcesChanged.exchange(false);
+                const bool invalid = std::any_of(candidates.begin(), candidates.end(), [](const auto& member) {
+                    return !member.lifetime->unchanged();
+                });
+                if (changed || invalid) {
+                    discovery.invalidate();
+                    source = {};
+                    bindings = nil;
+                    nextDiscovery = now;
+                }
+                auto completed = discovery.membership.take();
+                if (changed || invalid) {
+                    membershipBacklogged = !requestDiscovery();
+                    if (!membershipBacklogged) nextDiscovery = now + std::chrono::milliseconds(250);
+                }
+                if (completed) {
+                    membershipBacklogged = false;
+                    if (completed->error) std::rethrow_exception(completed->error);
+                    candidates = std::move(completed->value->candidates);
+                }
+                // Only selected bindings and Tap writes stay on this thread; full discovery owns no route state.
+                const auto candidateCount = candidates.size();
+                if (completed || changed || invalid)
+                    updateAppTap(session.tap, app, &selectedProcesses, epoch, candidates);
+                if (completed && candidates.size() != candidateCount) {
+                    discovery.invalidate();
+                    source = {};
+                    bindings = nil;
+                    nextDiscovery = now;
+                } else if (completed) {
+                    NSMutableDictionary<NSNumber*, NSNumber*>* verified = completed->value->complete
+                        ? [NSMutableDictionary dictionary] : nil;
+                    for (const auto& member : candidates)
+                        verified[member.details[@"id"]] = member.details[@"pid"];
+                    if (bindings != verified && ![bindings isEqual:verified]) {
+                        discovery.output.invalidate();
+                        bindings = [verified copy];
+                        source = {};
+                    }
+                    source.update(completed->value->source);
+                }
+                if (auto checked = discovery.output.take()) {
+                    if (checked->error) std::rethrow_exception(checked->error);
+                    source.update(*checked->value);
+                }
+                if (now >= nextDiscovery && requestDiscovery())
+                    nextDiscovery = now + std::chrono::milliseconds(250);
+                const bool recheck = sourcePoll.recheckDue(now, context->frames.load(),
+                                                           source.idle(hearlo::continuousMicroseconds()));
+                // Known membership can be checked without waiting for a scan of every application.
+                if (recheck && bindings.count && !sourcesChanged.load() &&
+                    discovery.output.request([bindings](const std::atomic_bool& cancelled) {
+                        return selectedOutputActivity(bindings, &cancelled);
+                    }))
+                    sourcePoll.nextRecheck = now + std::chrono::milliseconds(100);
+            }
+            const auto observedSource = sourcesChanged.load() ? AppSourceObservation{} : source;
+            const bool report = sourceProgress.shouldReport(observedSource, hearlo::continuousMicroseconds(),
+                                                           nextMetrics.timeIntervalSinceNow <= 0);
+            if (metricsMilliseconds > 0 && report) {
                 emit(@{@"event":@"progress", @"mode":@(mode.c_str()), @"callbacks":@(context->callbacks.load()),
+                       @"source_activity":sourceActivity(observedSource.activity, observedSource.observedAtUs),
+                       @"source_membership_backlogged":@(membershipBacklogged),
                        @"source_input_streams":@(inputSelection.count - inputSelection.first),
                        @"disabled_physical_input_streams":@(inputSelection.first),
                        @"target_exited":@(sourceDrainUntil.has_value()),
@@ -1086,26 +1280,6 @@ SegmentResult runSegment(const std::string& mode, NSString* uid, double seconds,
                        @"analysis":context->analysis ? context->analysis->snapshot() : @{@"enabled":@NO}});
                 nextMetrics = [NSDate dateWithTimeIntervalSinceNow:metricsMilliseconds / 1000];
                 emitSample();
-            }
-            if (app) {
-                auto completed = discovery.take();
-                if (completed) {
-                    if (completed->error) std::rethrow_exception(completed->error);
-                    candidates = std::move(*completed->value);
-                    nextSourceCheck = std::chrono::steady_clock::now() + std::chrono::milliseconds(250);
-                }
-                const bool changed = sourcesChanged.exchange(false);
-                const bool due = std::chrono::steady_clock::now() >= nextSourceCheck;
-                const bool invalid = std::any_of(candidates.begin(), candidates.end(), [](const auto& member) {
-                    return !member.lifetime->unchanged();
-                });
-                // Only selected bindings and Tap writes stay on this thread; full discovery owns no route state.
-                if (completed || changed || due || invalid)
-                    updateAppTap(session.tap, app, &selectedProcesses, epoch, candidates);
-                if (changed || due || invalid) {
-                    requestDiscovery();
-                    nextSourceCheck = std::chrono::steady_clock::now() + std::chrono::milliseconds(250);
-                }
             }
         }
     }
@@ -1137,14 +1311,14 @@ SegmentResult runSegment(const std::string& mode, NSString* uid, double seconds,
         @"analysis":context->analysis ? context->analysis->snapshot() : @{@"enabled":@NO},
         @"measured_end_to_end_latency":@NO, @"recorded_audio":@([effectSample.snapshot()[@"frames"] unsignedLongLongValue]>0)});
     if (result.reason) return result;
-    if (!context->callbacks.load() || context->layoutErrors.load())
-        throw std::runtime_error("Audio probe did not produce a valid continuous callback stream");
+    const bool stoppedWhileIdle = validateCallbackStream(context->callbacks.load(), context->layoutErrors.load(),
+                                                        interrupted, sourceProgress.confirmedIdle);
     if (context->formatChanged.load() || context->worker.statistics().workgroupStatus ||
         context->playback.statistics().fault != hearlo::PlaybackFault::none)
         throw std::runtime_error("Playback deadline or format changed; stopping route");
     if (!context->tone && !app && !context->nonzeroFrames.load())
         throw std::runtime_error("No nonzero source samples observed; permissions and active source need verification");
-    if (context->analysis && !context->analysis->valid())
+    if (!stoppedWhileIdle && context->analysis && !context->analysis->valid())
         throw std::runtime_error("Analysis did not produce valid mapped samples");
     return {};
 }
@@ -1167,10 +1341,9 @@ void run(const std::string& mode, NSString* uid, double seconds, pid_t pid, UInt
     std::optional<hearlo::ProcessExitWatch> ownerProcess;
     if (ownerPID) ownerProcess.emplace(ownerPID);
     uint64_t recoveryStartedAt = 0;
-    hearlo::AsyncDiscovery<AppProcessSelection> discovery;
-    auto exclusions = std::make_shared<hearlo::ProcessExclusionCache>();
+    AppDiscovery discovery;
     for (uint64_t epoch = 1; ; ++epoch) {
-        if (epoch > 1) discovery.advance(epoch);
+        if (epoch > 1) discovery.invalidate();
         const double remaining = std::chrono::duration<double>(end - std::chrono::steady_clock::now()).count();
         if (interrupted) return;
         if (ownerProcess && ownerProcess->exited()) return;
@@ -1183,7 +1356,7 @@ void run(const std::string& mode, NSString* uid, double seconds, pid_t pid, UInt
             epoch == 1 ? analysisStallMilliseconds : 0, epoch == 1 ? playbackStallMilliseconds : 0,
             epoch, epoch == 1 ? rebuildAfterMilliseconds : 0, recoveryStartedAt, end, workgroup,
             targetProcess ? &*targetProcess : nullptr, app, threshold, control, controlInput.get(),
-            ownerProcess ? &*ownerProcess : nullptr, heartbeat.get(), discovery, exclusions);
+            ownerProcess ? &*ownerProcess : nullptr, heartbeat.get(), discovery);
         if (targetProcess && targetProcess->exited()) throw std::runtime_error("Target process exited; route stopped");
         if (!result.reason || interrupted) return;
         if (epoch > rebuilds) throw std::runtime_error("Playback deadline or format changed; route rebuild limit reached");

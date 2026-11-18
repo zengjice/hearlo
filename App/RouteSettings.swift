@@ -18,7 +18,7 @@ struct SavedRoute: Codable, Equatable {
     let strength: ProcessingStrength?
     let model: DetectorModel?
 
-    init(application: String, outputUID: String, routingEnabled: Bool, strength: ProcessingStrength = .gentle, model: DetectorModel = .light) {
+    init(application: String, outputUID: String, routingEnabled: Bool, strength: ProcessingStrength = .mute, model: DetectorModel = .qwen) {
         schemaVersion = 1
         self.application = application
         self.outputUID = outputUID

@@ -1,5 +1,19 @@
 # Hearlo
 
+2026-11-18 Build32已交付。Build31复审的1项P1和1项P2均已处理。完整扫描和已选进程复查在每次Core Audio属性读取前检查取消标志。模拟在PID及播放状态读取中取消后，原生回归确认不再发起后续读取。Worker、Bridge和界面统一用计入系统休眠的CLOCK_MONOTONIC_RAW计算观测及快照年龄。模拟休眠一小时后，原观测过期，导出的当前和历史快照均计入休眠时长。14组相关CTest、Raw10后台、参数校验、当前团队签名和只读DMG均通过。休眠唤醒、飞书退出视频和物理输出切换待实机复测。包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b32-Gravtice.dmg`，SHA256 `459ec441d5f4b4b5c858600647748a1cf38db914bb402c49cbca26eda441477c`，核验 `build/reports/source-idle-review-build32/verification.json`。
+
+2026-11-18 Build31已交付。Build30复审的1项P1和1项P2均已处理。作废扫描在系统调用之间主动退出。两条仍未退出的扫描占满名额时，已确认接入的路由可短暂等待最新结果。普通回调期限500ms，扫描积压最多额外200ms，须有持续进度报告且上限不滚动。连续两次变更和原连接恢复的回归通过。界面和诊断用系统单调时钟计入Bridge回复耗时，360ms观测再延迟109ms后判为过期。14组相关CTest、Raw10后台、参数校验、当前团队签名和只读DMG均通过。飞书退出视频和物理输出切换待实机复测。包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b31-Gravtice.dmg`，SHA256 `a64eb681a088fc29bc5fa9309078d9595e189a2185eea3c15a0b5a6af71c8288`，核验 `build/reports/source-idle-review-build31/verification.json`。
+
+2026-11-18 Build30已交付。Build29复审的1项P1和1项P2均已处理。音频进程集合变更后，新扫描可越过正在执行的作废扫描，最多两条并行，旧结果不会发布。受控回归按260ms扫描时序验证了在500ms期限内收到新证据。Worker发送系统单调时钟观测时间，Bridge收件时重算年龄，并用同一时点记录诊断快照。模拟360ms观测再延迟90ms发送，零回调路由未进入运行态。14组相关CTest、Raw10后台、参数校验、当前团队签名和只读DMG均通过。飞书退出视频和物理输出切换待实机复测。包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b30-Gravtice.dmg`，SHA256 `833ee98b38eceb94604763af4003a87c5cd4140e6779d5e3bd8f2f12f55a4dc7`，核验 `build/reports/source-idle-review-build30/verification.json`。
+
+2026-11-18 Build29已交付。Build28复审的2项P1、2项P2、2项P3均已处理。完整进程扫描与已核验进程的播放状态复查独立运行，进程集合失效时丢弃旧结果。受控测试覆盖两次260ms查询的反例，500ms回调期限保持。已确认空闲的路由可在首帧前停止，也可在输出掉线后以原声切换至备用设备。首次解析处理开关时保存迁移结果，单独切换模型后重启仍启用处理。稳定空闲遵循指标上报间隔，README安装段落已与默认行为一致。14组相关CTest、Raw10后台、仅跟踪文件的参数校验、签名和只读DMG均通过。飞书退出视频和物理设备切换待复测。包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b29-Gravtice.dmg`，SHA256 `abadf06361ac3e57aae18da82a64f9b35566adb518d6b53200ef3b0e66fc71a3`，核验 `build/reports/source-idle-review-build29/verification.json`。
+
+2026-11-18 Build28已交付：处理Build27审查的4项P1和6项P2。回调停顿时提前复查，进程列表变更前的查询作废，匹配进程无法复核时报告未知。确认无播放时可在首帧前停止，输出预检与启动成功后可切到新设备等待。旧版关闭偏好继续保留，后台临时旁路不写入处理偏好，Raw10默认强力。界面按查询、报告和快照的总年龄判断空闲；交付证据已保存在Git跟踪文档。14组相关CTest、Raw10后台、仅跟踪文件的参数校验、模型载荷、签名和只读DMG均通过。飞书退出视频、实机设备切换待复测。安装包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b28-Gravtice.dmg`，SHA256 `6d766cf1483fe4f53eb394c083de6162f0d094412f87c9d2bdaf4673b7eb41e7`，核验 `build/reports/source-idle-review-build28/verification.json`。
+
+2026-11-18 Build27已交付：区分所选应用停止播放与真正的回调故障。完整且新鲜的系统音源状态确认空闲时，保持接入并显示中性“等待应用播放”；重新播放可继续原连接。应用仍播放或状态不明时维持原回调监督，后台卡死、格式错误等仍报故障；诊断补充音源状态和回调超时说明。12组相关检查、当前团队签名及只读DMG核验通过；飞书退出视频的实际硬件场景尚未复测，不宣称已在用户机器解决。模型/填充音处理参数同Build23，沿用Build26默认值和窗口；喷麦风噪研究按用户要求暂缓。包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b27-Gravtice.dmg`；报告 `build/reports/source-idle-build27/RESULTS.md`，核验 `build/reports/source-idle-build27/verification.json`。未自动安装，仍未公证。
+
+2026-11-16 Build26已交付：无保存偏好时默认选择千问GPU＋静音，手动接入才启用；已有模型/强度与明确关闭选择保留，运行中以后台确认状态为准。窗口默认高度820→960点，按屏幕可用高度减40点封顶，小屏/展开详情保留滚动。4项应用状态/偏好/构建脚本/后台恢复检查通过（首次恢复检查缺少测试可执行文件，补齐后通过）；签名和只读DMG核验通过。模型/音频参数同Build23，白底图标同Build25，本轮未重跑模型或实机音频。包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b26-Gravtice.dmg`；核验 `build/reports/qwen-mute-defaults-build26/verification.json`。未自动安装，仍未公证。
+
 2026-11-16 Build25已交付：图标生成器明确填充不透明纯白底，修正Build24透明外围被系统补成灰色底板的问题。蓝色声波Logo保持；16–1024像素资源、系统显示白底、当前团队签名及只读DMG一致性核验通过。模型和音频源码与Build23一致，未重复模型回放。包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b25-Gravtice.dmg`，核验 `build/reports/app-icon-white-build25/verification.json`。未自动安装，仍未公证。
 
 2026-11-16 Build24已交付：补齐应用图标，复用蓝色声波Logo，包含16–1024像素图标并接入Info.plist和构建资源。系统图标读取、3项构建脚本测试、当前Developer ID签名及只读DMG核验通过；模型文件和声音处理源码与Build23一致，本轮未重复模型回放。安装包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b24-Gravtice.dmg`，核验 `build/reports/app-icon-build24/verification.json`。未自动安装，仍未公证。
@@ -861,7 +875,7 @@ open dist/Hearlo-Engineering.dmg
 
 默认依赖为 `build/deps/onnxruntime-1.31.0` 和 `build/models/acoustic-en-expanded-v3-w256-gain18-gemm`；模型准备命令见[单帧矩阵图导出](Tools/AcousticBaseline/README.md#原生工程的层状态缓存)。可通过 `HEARLO_ONNXRUNTIME_ROOT`、`HEARLO_ACOUSTIC_MODEL_DIR`、`HEARLO_BUILD_DIR` 指定已准备的目录。构建脚本运行测试，对六个代码对象启用 Hardened Runtime 并签名，不启用后台或采集。打包脚本要求同团队签名，生成包含 Applications 快捷入口及中文说明的工程 DMG；拒绝覆盖现有文件，可用 `HEARLO_PACKAGE_PATH` 指定新的输出路径。当前使用开发证书、关闭签名时间戳，脚本不执行公开分发公证。
 
-安装到“应用程序”后，按界面完成系统音频权限与后台设置，再选择来源和物理输出并显式接入；权限请求结束不会自动播放，也不保证已获授权。实验处理默认关闭。“登录时打开 Hearlo”可自行选择，以系统状态为准，不代替独立的声音后台设置。`退出界面，保持原声` 保留后台和登录选择；`完全退出并停用后台` 停止接入、撤销后台及登录项，卸载前使用后者。实际注册后台、认证 XPC、已授权音频与两种退出已有验证；图形安装、卸载和重装见[工程包记录](build/research/engineering-package-v1/RESULTS.md)，登录选项见[实机记录](build/research/login-item-v1/RESULTS.md)。全新用户授权、注销/登录及发布签名分发仍待验收。
+安装到“应用程序”后，按界面完成系统音频权限与后台设置，再选择来源和物理输出并显式接入；权限请求结束不会自动播放，也不保证已获授权。新安装且无处理偏好时，选用千问 GPU 和静音，点击接入后开始处理；可提前选择“关闭”以保留原声。升级会沿用已保存的开关状态，旧版只保存模型或强度时沿用关闭。“登录时打开 Hearlo”可自行选择，以系统状态为准，不代替独立的声音后台设置。`退出界面，保持原声` 保留后台和登录选择；`完全退出并停用后台` 停止接入、撤销后台及登录项，卸载前使用后者。实际注册后台、认证 XPC、已授权音频与两种退出已有验证；图形安装、卸载和重装见[工程包记录](build/research/engineering-package-v1/RESULTS.md)，登录选项见[实机记录](build/research/login-item-v1/RESULTS.md)。全新用户授权、注销/登录及发布签名分发仍待验收。
 
 内存与未定义行为检查：
 

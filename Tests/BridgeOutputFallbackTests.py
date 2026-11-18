@@ -57,6 +57,7 @@ def fake_worker():
     emit("started")
     started = True
     frames = requests = 0
+    resume_at = time.monotonic() + .6
     trigger = root / ("lose-output-again" if second else "lose-output")
     while True:
         if trigger.exists():
@@ -72,16 +73,21 @@ def fake_worker():
                 enabled = command == "resume"
                 revision += 1
                 emit("processing_requested")
-        frames += 4800
+        idle = scenario == "fallback_idle" and (not second or time.monotonic() < resume_at)
+        if not idle:
+            frames += 4800
+        source = dict(state="idle" if idle else "playing",
+                      observed_at_continuous_us=time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW) // 1000 - 10000,
+                      selected_processes=1, playing_processes=int(not idle))
         requests += int(enabled)
-        emit("progress", frames=frames, layout_errors=0, nonzero_input_frames=frames, nonzero_output_frames=frames,
+        emit("progress", frames=frames, layout_errors=0, nonzero_input_frames=frames, nonzero_output_frames=frames, source_activity=source,
             analysis={"detector": dict(state="ready" if enabled else "disabled", requests=requests,
                                        applied_control_revision=revision)}, playback={"detection": {"accepted": requests}})
 
 
 def main():
     probe = str(Path(sys.argv[1]).resolve())
-    scenarios = ["fallback_success", "fallback_processing", "fallback_reject", "fallback_wrong_response",
+    scenarios = ["fallback_success", "fallback_idle", "fallback_processing", "fallback_reject", "fallback_wrong_response",
         "fallback_same_output", "fallback_query_hang", "fallback_start_fail", "fallback_start_hang",
         "fallback_stop_check", "fallback_stop_start", "fallback_disconnect", "fallback_repeat", "fallback_pin",
         "fallback_other_error", "fallback_startup_loss"]
@@ -104,6 +110,9 @@ def main():
                 env=dict(os.environ, HEARLO_FALLBACK_ROOT=directory, HEARLO_FALLBACK_SCENARIO=scenario))
             report = json.loads(run.stdout)
             assert run.returncode == 0 and report["status"] == "passed", (scenario, report, run.stderr)
+            if scenario == "fallback_idle":
+                for stage in ("initial", "settled"):
+                    assert report[stage]["waiting_for_source"] and report[stage]["probe"]["frames"] == 0, report
             children = [json.loads(line) for line in (root / "children.jsonl").read_text().splitlines()]
             observed = {entry["state"]["worker_pid"] for entry in report["trace"]} - {0}
             logged = {child["pid"] for child in children}
@@ -118,7 +127,7 @@ def main():
             assert not remaining, (scenario, "Owned child survived", remaining)
             no_query = scenario in ("fallback_other_error", "fallback_startup_loss")
             assert sum(child["mode"] == "output-fallback" for child in children) == (0 if no_query else 1), (scenario, children)
-            launched = scenario in ("fallback_success", "fallback_processing", "fallback_start_fail", "fallback_start_hang",
+            launched = scenario in ("fallback_success", "fallback_idle", "fallback_processing", "fallback_start_fail", "fallback_start_hang",
                                     "fallback_stop_start", "fallback_disconnect", "fallback_repeat", "fallback_pin")
             assert sum(child["mode"] == "tap" for child in children) == (2 if launched else 1), (scenario, children)
             results.append(dict(scenario=scenario, children=children, result=report))

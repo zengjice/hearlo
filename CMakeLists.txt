@@ -3,7 +3,7 @@ if(NOT CMAKE_OSX_DEPLOYMENT_TARGET)
     set(CMAKE_OSX_DEPLOYMENT_TARGET "14.0" CACHE STRING "Minimum macOS version" FORCE)
 endif()
 project(Hearlo VERSION 0.2.0 LANGUAGES C CXX OBJCXX)
-set(HEARLO_BUILD_NUMBER 25)
+set(HEARLO_BUILD_NUMBER 32)
 
 if(NOT APPLE)
     message(FATAL_ERROR "Hearlo requires macOS and the Core Audio SDK")

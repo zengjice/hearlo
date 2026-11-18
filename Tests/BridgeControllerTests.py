@@ -54,6 +54,13 @@ def fake_worker():
             emit("control_stage", stage="idle")
         emit("route_prepared")
         emit("started")
+        if scenario == "source_idle_delayed":
+            observation = time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW) // 1000 - 360000
+            time.sleep(.09)
+            emit("progress", frames=0, layout_errors=0, nonzero_input_frames=0,
+                 source_activity=dict(state="idle", observed_at_continuous_us=observation, observation_age_us=360000,
+                                      selected_processes=1, playing_processes=0))
+            time.sleep(10)
         if scenario == "stage_invalid":
             emit("control_stage", stage="PRIVATE_PATH_SENTINEL")
         elif scenario == "stage_epoch":
@@ -70,6 +77,7 @@ def fake_worker():
         revision = 1
         enabled = False
         sample_id = None
+        source_idle_at = None
         while True:
             if select.select([sys.stdin], [], [], .05)[0]:
                 command = sys.stdin.readline().strip()
@@ -116,12 +124,34 @@ def fake_worker():
                 frames = 0
                 emit("route_prepared")
                 emit("started")
-            if scenario != "static_callbacks":
+            source_fields = {}
+            source_stalled = False
+            if scenario.startswith("source_") and (frames >= 60000 or scenario in ("source_idle_start", "source_idle_stop")):
+                if source_idle_at is None:
+                    source_idle_at = time.monotonic()
+                elapsed = time.monotonic() - source_idle_at
+                source_stalled = elapsed < 1.6 or scenario not in ("source_idle_resume", "source_idle_start", "source_exit_backlog")
+                if scenario == "source_idle_hang" and elapsed >= .3:
+                    time.sleep(10)
+                if scenario == "source_idle_chatter":
+                    emit("control_stage", stage="idle")
+                    continue
+                age = 500000 if scenario == "source_idle_stale" else 10000
+                activity = {"state": "idle" if source_stalled else "playing",
+                            "observed_at_continuous_us": time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW) // 1000 - age,
+                            "selected_processes": 1, "playing_processes": 0 if source_stalled else 1}
+                if scenario == "source_playing_stall":
+                    activity.update(state="playing", playing_processes=1)
+                if scenario == "source_exit_backlog" and elapsed < .55:
+                    activity = {"state": "unknown"}
+                    source_fields["source_membership_backlogged"] = True
+                source_fields["source_activity"] = activity
+            if scenario != "static_callbacks" and not source_stalled:
                 frames += 4800
             if enabled:
                 requests += 1
                 accepted += 1
-            emit("progress", frames=frames, layout_errors=0,
+            emit("progress", frames=frames, layout_errors=int(scenario == "source_idle_layout" and source_stalled), **source_fields,
                  nonzero_input_frames=frames, nonzero_output_frames=frames,
                  analysis={"detector": {"state": "ready" if enabled else "disabled", "requests": requests,
                                          "applied_model": model, "applied_control_revision": revision, "applied_strength": strength}},
@@ -149,7 +179,8 @@ def main():
         for scenario in scenarios:
             mode = ("hang_worker" if scenario == "stage_restart" else
                     "normal" if scenario in ("stage_normal", "stage_rebuild") else
-                    scenario if scenario in ("normal", "strength", "sampling", "model_switch", "hang_worker", "controller_lease", "controller_lease_failure", "launch_failure") else "expect_failure")
+                    "source_idle_resume" if scenario == "source_exit_backlog" else
+                    scenario if scenario in ("normal", "strength", "sampling", "model_switch", "hang_worker", "controller_lease", "controller_lease_failure", "launch_failure", "source_idle_resume", "source_idle_start", "source_idle_stop") else "expect_failure")
             started = time.monotonic()
             worker_path = root / "missing-worker" if scenario == "launch_failure" else worker
             completed = subprocess.run([probe, str(worker_path), str(app), mode, str(root / "controls.log")], capture_output=True,
@@ -158,6 +189,9 @@ def main():
                     HEARLO_TEST_STAGE_MARKER=str(root / "stage-marker")))
             report = json.loads(completed.stdout)
             assert completed.returncode == 0 and report["status"] == "passed", (scenario, report, completed.stderr)
+            if scenario == "source_exit_backlog":
+                assert any(entry["state"]["probe"].get("source_membership_backlogged") for entry in report["trace"]), report
+                assert report["idle"]["worker_pid"] == report["resumed"]["worker_pid"], report
             expected_error = {"malformed": "Malformed audio worker event",
                 "overlong": "Audio worker event exceeded its size limit",
                 "wrong_epoch": "Audio worker reported an unexpected stream epoch",
@@ -170,8 +204,18 @@ def main():
                 "stage_after_finish": "Control stage changed after stopping",
                 "stage_epoch": "Audio worker reported an unexpected stream epoch",
                 "stage_restart": "Audio callback progress deadline expired"}.get(scenario)
+            if scenario in ("source_idle_hang", "source_idle_stale", "source_idle_delayed", "source_playing_stall", "source_idle_chatter"):
+                expected_error = "Audio callback progress deadline expired"
+            elif scenario == "source_idle_layout":
+                expected_error = "Invalid audio callback progress"
             if expected_error:
                 assert report["failure"]["error"] == expected_error, (scenario, report["failure"])
+            if scenario == "source_idle_delayed":
+                assert all(entry["state"]["phase"] != "running" for entry in report["trace"]), report
+                failure = report["failure"]
+                activity = failure["probe"]["source_activity"]
+                assert activity["observation_age_us"] >= 450000 and "observed_at_continuous_us" not in activity, failure
+                assert not failure["waiting_for_source"] and not failure["failure_progress"]["progressed"], failure
             if scenario in ("static_callbacks", "hang_worker", "stage_chatter", "startup_stall", "stage_early", "stage_restart"):
                 captured = report["failure"]["failure_progress"]
                 if scenario in ("startup_stall", "stage_early"):
