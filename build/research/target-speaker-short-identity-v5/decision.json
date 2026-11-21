@@ -1,0 +1,106 @@
+{
+  "rows": [
+    {
+      "split": "dev",
+      "target": "007-M",
+      "onset_delta": 0.0,
+      "long_delta": 0.46,
+      "earlier": 1,
+      "later": 0,
+      "gold_turns": 7,
+      "boundary_within_200ms": 0,
+      "safe": true,
+      "numeric_product": false
+    },
+    {
+      "split": "cal1",
+      "target": "003-M",
+      "onset_delta": -0.1,
+      "long_delta": 0.28,
+      "earlier": 1,
+      "later": 0,
+      "gold_turns": 3,
+      "boundary_within_200ms": 2,
+      "safe": true,
+      "numeric_product": false
+    },
+    {
+      "split": "cal2",
+      "target": "002-M",
+      "onset_delta": 0.16,
+      "long_delta": 0.68,
+      "earlier": 2,
+      "later": 0,
+      "gold_turns": 2,
+      "boundary_within_200ms": 1,
+      "safe": false,
+      "numeric_product": false
+    },
+    {
+      "split": "repeat",
+      "target": "004-M",
+      "onset_delta": 0.0,
+      "long_delta": 0.61,
+      "earlier": 2,
+      "later": 0,
+      "gold_turns": 6,
+      "boundary_within_200ms": 3,
+      "safe": false,
+      "numeric_product": false
+    },
+    {
+      "split": "new",
+      "target": "006-M",
+      "onset_delta": 0.0,
+      "long_delta": 0.26,
+      "earlier": 1,
+      "later": 0,
+      "gold_turns": 7,
+      "boundary_within_200ms": 0,
+      "safe": true,
+      "numeric_product": false
+    },
+    {
+      "split": "new",
+      "target": "004-M",
+      "onset_delta": 0.06,
+      "long_delta": 0.4,
+      "earlier": 1,
+      "later": 0,
+      "gold_turns": 7,
+      "boundary_within_200ms": 0,
+      "safe": true,
+      "numeric_product": true
+    },
+    {
+      "split": "holdout",
+      "target": "001-M",
+      "onset_delta": 0.28,
+      "long_delta": 0.28,
+      "earlier": 1,
+      "later": 0,
+      "gold_turns": 4,
+      "boundary_within_200ms": 1,
+      "safe": false,
+      "numeric_product": true
+    },
+    {
+      "split": "blind",
+      "target": "005-F",
+      "onset_delta": 0.0,
+      "long_delta": 0.88,
+      "earlier": 2,
+      "later": 0,
+      "gold_turns": 8,
+      "boundary_within_200ms": 2,
+      "safe": false,
+      "numeric_product": false
+    }
+  ],
+  "pooled_dev_first_second_delta_s": 0.06,
+  "pooled_fresh_first_second_delta_s": 0.0,
+  "fresh_long_delta_s": 0.88,
+  "no_new_misrouting": false,
+  "issue_audition": false,
+  "all_previous_numeric_gates": false
+}

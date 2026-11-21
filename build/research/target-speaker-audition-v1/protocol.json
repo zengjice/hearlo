@@ -1,0 +1,11 @@
+{
+  "source": "AISHELL-4 train_L, channel 1, public RTTM, sessions R001 and R002",
+  "dev": {"id":"20200707_L_R001S08C01","target":"007-M","reference":[170,176],"score":[76,165]},
+  "eval": {"id":"20200708_L_R002S03C01","target":"004-M","reference":[162,170],"score":[54,151],"listen":[66,122]},
+  "models": {"pvad":[0.50,0.75,0.90,0.98],"campplus":[0.35,0.50,0.65,0.80]},
+  "architecture": "stateful Personal VAD ET-CE; compare Mandarin CAM++ 0.8 s trailing window refreshed every 80 ms. Both require pyannote prefix evidence of exactly one speaker at probability >= 0.70, overlap mass <=0.20. A 40 ms block gets at most 80 ms future from its start, 20 ms compute margin. DSP -2 semitones pitch, -1 formant, 40 ms window/10 ms step; fades 8 ms inside accepted runs.",
+  "long_solo_sec":2,"off_target_max":0.005,"long_solo_min":0.70,
+  "select": "On dev only, prioritize thresholds meeting both gates and then coverage. Otherwise select highest long coverage under protection with any nonzero long coverage. If none, among candidates with at least 30% long coverage select smallest non-target rate. Do not tune on eval. Silence-only bypass never passes.",
+  "source_annotations": "Time-weighted speaker annotations scored on a 10 ms grid. Overlap and solo reported separately. No assertion of globally unique persons across meeting groups.",
+  "stress_scope": "This first Chinese natural-conversation pilot includes turn-taking, overlap and absent segments. Shared media, code switching and physical devices require later data."
+}

@@ -1,0 +1,42 @@
+{
+  "dataset": "AISHELL-4, Beijing Shell Shell Technology Co., Ltd., CC BY-SA 4.0",
+  "meeting": "20200708_L_R002S03C01",
+  "speaker": "004-M",
+  "excerpt_sec": [
+    66,
+    122
+  ],
+  "reference_sec": [
+    162,
+    170
+  ],
+  "gain_all_variants": 3.478315591812134,
+  "effect_seconds_weighted": {
+    "annotated": 27.99799919128418,
+    "auto": 3.2929999828338623
+  },
+  "audio": {
+    "original": {
+      "sha256": "e2120aa0b58b84d5b549bd7d8e08f21e5772cf61e6f87cddac8edcb83988162f",
+      "duration_sec": 56.0
+    },
+    "annotated": {
+      "sha256": "9956b5bff00a45b6859c0ce530ff5a39213ad7cb75c49aabb63a87b1c65a9e4e",
+      "duration_sec": 56.0
+    },
+    "auto": {
+      "sha256": "457bb566d7ae1432db4c705bc0f4353c2f280e89f0fbb7285ac62dfe45c48641",
+      "duration_sec": 56.0
+    },
+    "reference": {
+      "sha256": "399f100ea5a7fcd98b4da54df82c2ee5c49d2189a9c4a69639e5a95b2c08862b",
+      "duration_sec": 8.0
+    }
+  },
+  "choice": {
+    "model": "campplus",
+    "threshold": 0.5,
+    "dev_scores_sha256": "d5021e218e2abdea024c862e1d2de3adff00977be91250371c6270d8de67664f"
+  },
+  "phase": "research listening sample"
+}

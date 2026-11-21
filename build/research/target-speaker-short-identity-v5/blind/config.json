@@ -1,0 +1,16 @@
+{
+  "meeting": "L_R004S03C01",
+  "score": [
+    15,
+    105
+  ],
+  "references": {
+    "005-F": [
+      161,
+      167
+    ]
+  },
+  "annotation": "/Volumes/Inbox/Hearlo/experiments/target-speaker-short-identity-v5/L_R004S03C01.rttm",
+  "wav_sha256": "6fd43676ada8378e5cbaf323d7dd464c7f08182289c5e318011ef450333f72d2",
+  "rttm_sha256": "aec0a2e68b1266d8046aee9c8f118c8fe5ee3a042b57d7b112e55ec484c33393"
+}

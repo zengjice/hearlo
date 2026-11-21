@@ -1,0 +1,133 @@
+{
+  "calibration_groups": [
+    "dev",
+    "cal1",
+    "cal2"
+  ],
+  "thresholds": [
+    0.22,
+    0.38,
+    0.43
+  ],
+  "pooled": [
+    {
+      "duration_ms": 400,
+      "tp": 4,
+      "positive": 12,
+      "fp": 0,
+      "negative": 17
+    },
+    {
+      "duration_ms": 600,
+      "tp": 1,
+      "positive": 12,
+      "fp": 0,
+      "negative": 17
+    },
+    {
+      "duration_ms": 800,
+      "tp": 3,
+      "positive": 12,
+      "fp": 0,
+      "negative": 17
+    }
+  ],
+  "folds": {
+    "dev": {
+      "thresholds": [
+        0.22,
+        0.38,
+        0.43
+      ],
+      "metrics": [
+        {
+          "duration_ms": 400,
+          "tp": 1,
+          "positive": 7,
+          "fp": 0,
+          "negative": 5
+        },
+        {
+          "duration_ms": 600,
+          "tp": 0,
+          "positive": 7,
+          "fp": 0,
+          "negative": 5
+        },
+        {
+          "duration_ms": 800,
+          "tp": 1,
+          "positive": 7,
+          "fp": 0,
+          "negative": 5
+        }
+      ]
+    },
+    "cal1": {
+      "thresholds": [
+        0.22,
+        0.38,
+        0.43
+      ],
+      "metrics": [
+        {
+          "duration_ms": 400,
+          "tp": 2,
+          "positive": 3,
+          "fp": 0,
+          "negative": 6
+        },
+        {
+          "duration_ms": 600,
+          "tp": 1,
+          "positive": 3,
+          "fp": 0,
+          "negative": 6
+        },
+        {
+          "duration_ms": 800,
+          "tp": 1,
+          "positive": 3,
+          "fp": 0,
+          "negative": 6
+        }
+      ]
+    },
+    "cal2": {
+      "thresholds": [
+        0.19,
+        0.35,
+        0.32
+      ],
+      "metrics": [
+        {
+          "duration_ms": 400,
+          "tp": 1,
+          "positive": 2,
+          "fp": 2,
+          "negative": 6
+        },
+        {
+          "duration_ms": 600,
+          "tp": 2,
+          "positive": 2,
+          "fp": 1,
+          "negative": 6
+        },
+        {
+          "duration_ms": 800,
+          "tp": 2,
+          "positive": 2,
+          "fp": 2,
+          "negative": 6
+        }
+      ]
+    }
+  },
+  "inputs": {
+    "dev": "28120a2af0b253756b177f01ed53f1b4142ab0bae8d02daefd5af4dee357ecdd",
+    "cal1": "0407b4f256bfd59c8ba05a0b646fb7637c724b6a389d8da269c0e2666553a70d",
+    "cal2": "fa07f6e4c6f18bd774b79c1787c0496b7d6e923e9fc63dba69ceebdb5b33b038"
+  },
+  "protocol_sha256": "632f8fe0652e9a8f0ecc3d2761683c21292ed28a64d7b51266741532e994049d"
+}

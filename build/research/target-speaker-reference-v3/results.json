@@ -1,0 +1,780 @@
+{
+  "dev": {
+    "007-M": {
+      "optimistic_identity_diagnostic": {
+        "all_first_seconds": {
+          "s": 2.88,
+          "total_s": 7.0
+        },
+        "common_missed_first_seconds_blocked_even_with_maximal_identity_s": 4.12
+      },
+      "original_similarity_replay_max_error": 7.771561172376096e-16,
+      "original_mask_identical": true,
+      "reference_cosine": 0.6527468301106167,
+      "policies": {
+        "original": {
+          "long": {
+            "total_s": 52.21,
+            "wet_s": 9.28,
+            "fraction": 0.17774372725531506
+          },
+          "other": {
+            "total_s": 32.54,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "overlap": {
+            "total_s": 0.41,
+            "wet_s": 0.08,
+            "fraction": 0.1951219512195122
+          },
+          "silence": {
+            "total_s": 2.25,
+            "wet_s": 0.03,
+            "fraction": 0.013333333333333334
+          },
+          "total_target": {
+            "total_s": 53.8,
+            "wet_s": 10.14,
+            "fraction": 0.18847583643122676
+          },
+          "changed_runs": 33,
+          "longest_ms": 1320,
+          "longest_correct_ms": 1320,
+          "first_hit_ms": [
+            2130,
+            3440,
+            2500,
+            2100,
+            null,
+            3510,
+            0
+          ],
+          "wrong_whole_turns": [],
+          "first_second": {
+            "s": 0.14,
+            "total_s": 7.0
+          },
+          "after_first_second": {
+            "s": 9.14,
+            "total_s": 45.21
+          },
+          "handoff": {
+            "s": 0.0,
+            "total_s": 1.0
+          },
+          "passes_solo": false
+        },
+        "replacement": {
+          "long": {
+            "total_s": 52.21,
+            "wet_s": 9.18,
+            "fraction": 0.17582838536678796
+          },
+          "other": {
+            "total_s": 32.54,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "overlap": {
+            "total_s": 0.41,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "silence": {
+            "total_s": 2.25,
+            "wet_s": 0.08,
+            "fraction": 0.035555555555555556
+          },
+          "total_target": {
+            "total_s": 53.8,
+            "wet_s": 9.2,
+            "fraction": 0.17100371747211895
+          },
+          "changed_runs": 32,
+          "longest_ms": 1200,
+          "longest_correct_ms": 1200,
+          "first_hit_ms": [
+            null,
+            3440,
+            4100,
+            2100,
+            2740,
+            0,
+            0
+          ],
+          "wrong_whole_turns": [],
+          "first_second": {
+            "s": 0.27,
+            "total_s": 7.0
+          },
+          "after_first_second": {
+            "s": 8.91,
+            "total_s": 45.21
+          },
+          "handoff": {
+            "s": 0.0,
+            "total_s": 1.0
+          },
+          "passes_solo": false
+        },
+        "both": {
+          "long": {
+            "total_s": 52.21,
+            "wet_s": 15.49,
+            "fraction": 0.29668645853284814
+          },
+          "other": {
+            "total_s": 32.54,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "overlap": {
+            "total_s": 0.41,
+            "wet_s": 0.08,
+            "fraction": 0.1951219512195122
+          },
+          "silence": {
+            "total_s": 2.25,
+            "wet_s": 0.16,
+            "fraction": 0.07111111111111111
+          },
+          "total_target": {
+            "total_s": 53.8,
+            "wet_s": 16.27,
+            "fraction": 0.30241635687732343
+          },
+          "changed_runs": 47,
+          "longest_ms": 2040,
+          "longest_correct_ms": 2040,
+          "first_hit_ms": [
+            2130,
+            3440,
+            2300,
+            2100,
+            2740,
+            0,
+            0
+          ],
+          "wrong_whole_turns": [],
+          "first_second": {
+            "s": 0.35,
+            "total_s": 7.0
+          },
+          "after_first_second": {
+            "s": 15.14,
+            "total_s": 45.21
+          },
+          "handoff": {
+            "s": 0.0,
+            "total_s": 1.0
+          },
+          "passes_solo": false
+        }
+      },
+      "paired": {
+        "long": {
+          "missed_with_both_refs_separately_s": 39.35,
+          "recovered_by_replacement_s": 3.58,
+          "lost_by_replacement_s": 3.68,
+          "covered_by_both_refs_separately_s": 5.6
+        },
+        "first_second": {
+          "missed_with_both_refs_separately_s": 6.65,
+          "recovered_by_replacement_s": 0.21,
+          "lost_by_replacement_s": 0.08,
+          "covered_by_both_refs_separately_s": 0.06
+        },
+        "after_first_second": {
+          "missed_with_both_refs_separately_s": 32.7,
+          "recovered_by_replacement_s": 3.37,
+          "lost_by_replacement_s": 3.6,
+          "covered_by_both_refs_separately_s": 5.54
+        }
+      }
+    }
+  },
+  "repeat": {
+    "004-M": {
+      "optimistic_identity_diagnostic": {
+        "all_first_seconds": {
+          "s": 2.93,
+          "total_s": 6.0
+        },
+        "common_missed_first_seconds_blocked_even_with_maximal_identity_s": 3.07
+      },
+      "original_similarity_replay_max_error": 7.771561172376096e-16,
+      "original_mask_identical": true,
+      "reference_cosine": 0.8821024042322816,
+      "policies": {
+        "original": {
+          "long": {
+            "total_s": 25.71,
+            "wet_s": 13.97,
+            "fraction": 0.543368339167639
+          },
+          "other": {
+            "total_s": 53.84,
+            "wet_s": 0.12,
+            "fraction": 0.002228826151560178
+          },
+          "overlap": {
+            "total_s": 9.14,
+            "wet_s": 0.62,
+            "fraction": 0.06783369803063458
+          },
+          "silence": {
+            "total_s": 5.22,
+            "wet_s": 0.12,
+            "fraction": 0.022988505747126436
+          },
+          "total_target": {
+            "total_s": 28.8,
+            "wet_s": 14.55,
+            "fraction": 0.5052083333333334
+          },
+          "changed_runs": 36,
+          "longest_ms": 2240,
+          "longest_correct_ms": 2240,
+          "first_hit_ms": [
+            2040,
+            1030,
+            2400,
+            150,
+            2150,
+            1070
+          ],
+          "wrong_whole_turns": [],
+          "first_second": {
+            "s": 0.85,
+            "total_s": 6.0
+          },
+          "after_first_second": {
+            "s": 13.12,
+            "total_s": 19.71
+          },
+          "handoff": {
+            "s": 0.12,
+            "total_s": 4.07
+          },
+          "passes_solo": false
+        },
+        "replacement": {
+          "long": {
+            "total_s": 25.71,
+            "wet_s": 13.73,
+            "fraction": 0.5340334500194477
+          },
+          "other": {
+            "total_s": 53.84,
+            "wet_s": 1.38,
+            "fraction": 0.02563150074294205
+          },
+          "overlap": {
+            "total_s": 9.14,
+            "wet_s": 0.54,
+            "fraction": 0.05908096280087528
+          },
+          "silence": {
+            "total_s": 5.22,
+            "wet_s": 0.12,
+            "fraction": 0.022988505747126436
+          },
+          "total_target": {
+            "total_s": 28.8,
+            "wet_s": 14.15,
+            "fraction": 0.4913194444444444
+          },
+          "changed_runs": 39,
+          "longest_ms": 2240,
+          "longest_correct_ms": 2240,
+          "first_hit_ms": [
+            2040,
+            1030,
+            2400,
+            150,
+            2150,
+            1710
+          ],
+          "wrong_whole_turns": [],
+          "first_second": {
+            "s": 0.77,
+            "total_s": 6.0
+          },
+          "after_first_second": {
+            "s": 12.96,
+            "total_s": 19.71
+          },
+          "handoff": {
+            "s": 0.52,
+            "total_s": 4.07
+          },
+          "passes_solo": false
+        },
+        "both": {
+          "long": {
+            "total_s": 25.71,
+            "wet_s": 14.05,
+            "fraction": 0.5464799688837029
+          },
+          "other": {
+            "total_s": 53.84,
+            "wet_s": 1.14,
+            "fraction": 0.021173848439821695
+          },
+          "overlap": {
+            "total_s": 9.14,
+            "wet_s": 0.62,
+            "fraction": 0.06783369803063458
+          },
+          "silence": {
+            "total_s": 5.22,
+            "wet_s": 0.12,
+            "fraction": 0.022988505747126436
+          },
+          "total_target": {
+            "total_s": 28.8,
+            "wet_s": 14.63,
+            "fraction": 0.5079861111111111
+          },
+          "changed_runs": 37,
+          "longest_ms": 2640,
+          "longest_correct_ms": 2240,
+          "first_hit_ms": [
+            2040,
+            1030,
+            2400,
+            150,
+            2150,
+            1470
+          ],
+          "wrong_whole_turns": [],
+          "first_second": {
+            "s": 0.85,
+            "total_s": 6.0
+          },
+          "after_first_second": {
+            "s": 13.2,
+            "total_s": 19.71
+          },
+          "handoff": {
+            "s": 0.28,
+            "total_s": 4.07
+          },
+          "passes_solo": false
+        }
+      },
+      "paired": {
+        "long": {
+          "missed_with_both_refs_separately_s": 11.66,
+          "recovered_by_replacement_s": 0.08,
+          "lost_by_replacement_s": 0.32,
+          "covered_by_both_refs_separately_s": 13.65
+        },
+        "first_second": {
+          "missed_with_both_refs_separately_s": 5.15,
+          "recovered_by_replacement_s": 0.0,
+          "lost_by_replacement_s": 0.08,
+          "covered_by_both_refs_separately_s": 0.77
+        },
+        "after_first_second": {
+          "missed_with_both_refs_separately_s": 6.51,
+          "recovered_by_replacement_s": 0.08,
+          "lost_by_replacement_s": 0.24,
+          "covered_by_both_refs_separately_s": 12.88
+        }
+      }
+    }
+  },
+  "new": {
+    "006-M": {
+      "optimistic_identity_diagnostic": {
+        "all_first_seconds": {
+          "s": 4.77,
+          "total_s": 8.0
+        },
+        "common_missed_first_seconds_blocked_even_with_maximal_identity_s": 3.23
+      },
+      "original_similarity_replay_max_error": 8.881784197001252e-16,
+      "original_mask_identical": true,
+      "reference_cosine": 0.7992473712138026,
+      "policies": {
+        "original": {
+          "long": {
+            "total_s": 69.61,
+            "wet_s": 37.3,
+            "fraction": 0.5358425513575635
+          },
+          "other": {
+            "total_s": 51.17,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "overlap": {
+            "total_s": 1.84,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "silence": {
+            "total_s": 7.38,
+            "wet_s": 0.22,
+            "fraction": 0.02981029810298103
+          },
+          "total_target": {
+            "total_s": 69.61,
+            "wet_s": 37.3,
+            "fraction": 0.5358425513575635
+          },
+          "changed_runs": 74,
+          "longest_ms": 3040,
+          "longest_correct_ms": 3040,
+          "first_hit_ms": [
+            3360,
+            10,
+            870,
+            1970,
+            0,
+            0,
+            0,
+            730
+          ],
+          "wrong_whole_turns": [],
+          "first_second": {
+            "s": 2.9,
+            "total_s": 8.0
+          },
+          "after_first_second": {
+            "s": 34.4,
+            "total_s": 61.61
+          },
+          "handoff": {
+            "s": 0.0,
+            "total_s": 0.0
+          },
+          "passes_solo": false
+        },
+        "replacement": {
+          "long": {
+            "total_s": 69.61,
+            "wet_s": 39.46,
+            "fraction": 0.566872575779342
+          },
+          "other": {
+            "total_s": 51.17,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "overlap": {
+            "total_s": 1.84,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "silence": {
+            "total_s": 7.38,
+            "wet_s": 0.32,
+            "fraction": 0.04336043360433604
+          },
+          "total_target": {
+            "total_s": 69.61,
+            "wet_s": 39.46,
+            "fraction": 0.566872575779342
+          },
+          "changed_runs": 84,
+          "longest_ms": 2480,
+          "longest_correct_ms": 2340,
+          "first_hit_ms": [
+            3360,
+            10,
+            750,
+            530,
+            0,
+            0,
+            0,
+            570
+          ],
+          "wrong_whole_turns": [],
+          "first_second": {
+            "s": 3.39,
+            "total_s": 8.0
+          },
+          "after_first_second": {
+            "s": 36.07,
+            "total_s": 61.61
+          },
+          "handoff": {
+            "s": 0.0,
+            "total_s": 0.0
+          },
+          "passes_solo": false
+        },
+        "both": {
+          "long": {
+            "total_s": 69.61,
+            "wet_s": 42.18,
+            "fraction": 0.6059474213475076
+          },
+          "other": {
+            "total_s": 51.17,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "overlap": {
+            "total_s": 1.84,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "silence": {
+            "total_s": 7.38,
+            "wet_s": 0.32,
+            "fraction": 0.04336043360433604
+          },
+          "total_target": {
+            "total_s": 69.61,
+            "wet_s": 42.18,
+            "fraction": 0.6059474213475076
+          },
+          "changed_runs": 81,
+          "longest_ms": 3040,
+          "longest_correct_ms": 3040,
+          "first_hit_ms": [
+            3360,
+            10,
+            750,
+            530,
+            0,
+            0,
+            0,
+            570
+          ],
+          "wrong_whole_turns": [],
+          "first_second": {
+            "s": 3.56,
+            "total_s": 8.0
+          },
+          "after_first_second": {
+            "s": 38.62,
+            "total_s": 61.61
+          },
+          "handoff": {
+            "s": 0.0,
+            "total_s": 0.0
+          },
+          "passes_solo": false
+        }
+      },
+      "paired": {
+        "long": {
+          "missed_with_both_refs_separately_s": 26.91,
+          "recovered_by_replacement_s": 5.4,
+          "lost_by_replacement_s": 3.24,
+          "covered_by_both_refs_separately_s": 34.06
+        },
+        "first_second": {
+          "missed_with_both_refs_separately_s": 4.44,
+          "recovered_by_replacement_s": 0.66,
+          "lost_by_replacement_s": 0.17,
+          "covered_by_both_refs_separately_s": 2.73
+        },
+        "after_first_second": {
+          "missed_with_both_refs_separately_s": 22.47,
+          "recovered_by_replacement_s": 4.74,
+          "lost_by_replacement_s": 3.07,
+          "covered_by_both_refs_separately_s": 31.33
+        }
+      }
+    },
+    "004-M": {
+      "optimistic_identity_diagnostic": {
+        "all_first_seconds": {
+          "s": 5.94,
+          "total_s": 7.0
+        },
+        "common_missed_first_seconds_blocked_even_with_maximal_identity_s": 1.06
+      },
+      "original_similarity_replay_max_error": 9.992007221626409e-16,
+      "original_mask_identical": true,
+      "reference_cosine": 0.8683357159642867,
+      "policies": {
+        "original": {
+          "long": {
+            "total_s": 49.85,
+            "wet_s": 38.7,
+            "fraction": 0.7763289869608826
+          },
+          "other": {
+            "total_s": 70.46,
+            "wet_s": 0.13,
+            "fraction": 0.0018450184501845018
+          },
+          "overlap": {
+            "total_s": 1.84,
+            "wet_s": 0.07,
+            "fraction": 0.03804347826086957
+          },
+          "silence": {
+            "total_s": 7.38,
+            "wet_s": 0.36,
+            "fraction": 0.04878048780487805
+          },
+          "total_target": {
+            "total_s": 50.32,
+            "wet_s": 38.7,
+            "fraction": 0.7690779014308426
+          },
+          "changed_runs": 49,
+          "longest_ms": 4160,
+          "longest_correct_ms": 4160,
+          "first_hit_ms": [
+            1150,
+            230,
+            680,
+            0,
+            1260,
+            510,
+            630
+          ],
+          "wrong_whole_turns": [],
+          "first_second": {
+            "s": 2.79,
+            "total_s": 7.0
+          },
+          "after_first_second": {
+            "s": 35.91,
+            "total_s": 42.85
+          },
+          "handoff": {
+            "s": 0.13,
+            "total_s": 0.85
+          },
+          "passes_solo": true
+        },
+        "replacement": {
+          "long": {
+            "total_s": 49.85,
+            "wet_s": 39.96,
+            "fraction": 0.80160481444333
+          },
+          "other": {
+            "total_s": 70.46,
+            "wet_s": 0.13,
+            "fraction": 0.0018450184501845018
+          },
+          "overlap": {
+            "total_s": 1.84,
+            "wet_s": 0.07,
+            "fraction": 0.03804347826086957
+          },
+          "silence": {
+            "total_s": 7.38,
+            "wet_s": 0.23,
+            "fraction": 0.03116531165311653
+          },
+          "total_target": {
+            "total_s": 50.32,
+            "wet_s": 39.96,
+            "fraction": 0.7941176470588235
+          },
+          "changed_runs": 51,
+          "longest_ms": 4160,
+          "longest_correct_ms": 4160,
+          "first_hit_ms": [
+            990,
+            150,
+            440,
+            0,
+            1260,
+            510,
+            630
+          ],
+          "wrong_whole_turns": [],
+          "first_second": {
+            "s": 3.28,
+            "total_s": 7.0
+          },
+          "after_first_second": {
+            "s": 36.68,
+            "total_s": 42.85
+          },
+          "handoff": {
+            "s": 0.13,
+            "total_s": 0.85
+          },
+          "passes_solo": true
+        },
+        "both": {
+          "long": {
+            "total_s": 49.85,
+            "wet_s": 39.91,
+            "fraction": 0.8006018054162487
+          },
+          "other": {
+            "total_s": 70.46,
+            "wet_s": 0.13,
+            "fraction": 0.0018450184501845018
+          },
+          "overlap": {
+            "total_s": 1.84,
+            "wet_s": 0.07,
+            "fraction": 0.03804347826086957
+          },
+          "silence": {
+            "total_s": 7.38,
+            "wet_s": 0.36,
+            "fraction": 0.04878048780487805
+          },
+          "total_target": {
+            "total_s": 50.32,
+            "wet_s": 39.91,
+            "fraction": 0.7931240063593005
+          },
+          "changed_runs": 50,
+          "longest_ms": 4600,
+          "longest_correct_ms": 4160,
+          "first_hit_ms": [
+            1150,
+            150,
+            520,
+            0,
+            1260,
+            510,
+            630
+          ],
+          "wrong_whole_turns": [],
+          "first_second": {
+            "s": 3.11,
+            "total_s": 7.0
+          },
+          "after_first_second": {
+            "s": 36.8,
+            "total_s": 42.85
+          },
+          "handoff": {
+            "s": 0.13,
+            "total_s": 0.85
+          },
+          "passes_solo": true
+        }
+      },
+      "paired": {
+        "long": {
+          "missed_with_both_refs_separately_s": 9.38,
+          "recovered_by_replacement_s": 1.77,
+          "lost_by_replacement_s": 0.51,
+          "covered_by_both_refs_separately_s": 38.19
+        },
+        "first_second": {
+          "missed_with_both_refs_separately_s": 3.72,
+          "recovered_by_replacement_s": 0.49,
+          "lost_by_replacement_s": 0.0,
+          "covered_by_both_refs_separately_s": 2.79
+        },
+        "after_first_second": {
+          "missed_with_both_refs_separately_s": 5.66,
+          "recovered_by_replacement_s": 1.28,
+          "lost_by_replacement_s": 0.51,
+          "covered_by_both_refs_separately_s": 35.4
+        }
+      }
+    }
+  }
+}

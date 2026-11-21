@@ -1,0 +1,46 @@
+{
+  "007-M": {
+    "long": {
+      "total_s": 52.21,
+      "wet_s": 18.3,
+      "fraction": 0.3505075656004597
+    },
+    "other": {
+      "total_s": 32.54,
+      "wet_s": 0.0,
+      "fraction": 0.0
+    },
+    "overlap": {
+      "total_s": 0.41,
+      "wet_s": 0.38,
+      "fraction": 0.926829268292683
+    },
+    "silence": {
+      "total_s": 2.25,
+      "wet_s": 0.39,
+      "fraction": 0.17333333333333334
+    },
+    "total_target": {
+      "total_s": 53.8,
+      "wet_s": 19.32,
+      "fraction": 0.3591078066914498
+    },
+    "changed_runs": 34,
+    "longest_ms": 3080,
+    "longest_correct_ms": 3080,
+    "first_hit_ms": [
+      2130,
+      3440,
+      2500,
+      0,
+      0,
+      310,
+      0
+    ],
+    "wrong_whole_turns": [],
+    "wrong_source_intervals_s": [],
+    "overlap_target_present_s": 0.38,
+    "blocks_without_timely_evidence": 1,
+    "passed_numeric_solo_gates": false
+  }
+}

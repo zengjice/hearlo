@@ -1,0 +1,5 @@
+{
+  "basis":"One developer-room false start of 320 ms before the chosen target first spoke. Only developer scores and labels informed this additional check.",
+  "variant":"Same continuity policy, but starting/restarting requires three strictly matching real CAM++ estimates at successive 160ms anchor endpoints, each at least 0.50. Replaying a cached result cannot count repeatedly. After a detected boundary, require the earliest of those three endpoints to have at least 800ms new-side context. Sustain and all deadlines unchanged.",
+  "decision":"Evaluate this one fixed change on the cached same-source timings for all study rooms. No scan, no selection on the fresh room. Require long target >=70%, other solo <=0.5% and no whole wrong turn in every case."
+}

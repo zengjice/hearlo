@@ -1,0 +1,9 @@
+{
+  "dev": {"meeting":"20200707_L_R001S08C01","score":[76,165],"references":{"007-M":[170,176]}},
+  "repeat": {"meeting":"20200708_L_R002S03C01","score":[54,151],"references":{"004-M":[162,170]}},
+  "new": {"meeting":"L_R003S01C02","score":[34,164],"references":{"006-M":[25,32],"004-M":[166,174]}},
+  "criteria":{"long_solo_min_fraction":0.70,"non_target_solo_max_fraction":0.005,"whole_wrong_turns_max":0},
+  "controls":["previous 0.8s calculation + synchronous gate","same 0.8s evidence, use latest available result, <=160ms old","1.6s evidence every 160ms, same strict gate, <=240ms old"],
+  "candidate":"Use the last control with distinct entry/continuation. Strict entry CAM>=.50 and solo>=.70, overlap<=.20. Only an already identified speaker can continue at CAM>=.35, solo>=.50, overlap<=.30. Explicit speaker change or overlap probability >=.50 revokes identity and suppresses anchors with less than 800ms post-boundary context. Uncertain frames stay dry. 160ms of dry hangover clears a lock. Detection, DSP, enrollment and thresholds are frozen before model replay. Source watermark block start +80ms; playback deadline +100ms. Measured single CPU worker time used for chronological FIFO replay. A late identity result may be used on later blocks while fresh; no late rewrite.",
+  "evaluation":"Always report all four configurations on dev. Test frozen candidate on two target registrations in a different published test-set session, and replay the previously heard session as a regression. Report denominators, overlap, switch delays, longest contiguous duration, segment-count and source-time misses separately. Stop promotion if any case fails. No test threshold tuning."
+}

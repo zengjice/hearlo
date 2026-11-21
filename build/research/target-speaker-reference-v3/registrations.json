@@ -1,0 +1,72 @@
+{
+  "dev": {
+    "007-M": {
+      "original_centiseconds": [
+        17000,
+        17600
+      ],
+      "replacement_centiseconds": [
+        27242,
+        27842
+      ],
+      "solo_span_centiseconds": [
+        27143,
+        27942
+      ],
+      "sha256": "026519961a5b0b6cccb7ff878cb852d699ff72b6f4e23828b076218a053d90e1",
+      "source_overlap_check_max_abs_error": 0.0
+    }
+  },
+  "repeat": {
+    "004-M": {
+      "original_centiseconds": [
+        16200,
+        17000
+      ],
+      "replacement_centiseconds": [
+        28860,
+        29660
+      ],
+      "solo_span_centiseconds": [
+        28789,
+        29732
+      ],
+      "sha256": "3347c965d8343b8b84f0989efe0589a9ae529db60c3882e3590ac912d54f23c6",
+      "source_overlap_check_max_abs_error": 0.0
+    }
+  },
+  "new": {
+    "006-M": {
+      "original_centiseconds": [
+        2500,
+        3200
+      ],
+      "replacement_centiseconds": [
+        19428,
+        20128
+      ],
+      "solo_span_centiseconds": [
+        19177,
+        20380
+      ],
+      "sha256": "5d6aaf43617514a3cd39e4fb25d2bc38d90fcd1995d97ac5b25c209dfb826cfb",
+      "source_overlap_check_max_abs_error": 0.0
+    },
+    "004-M": {
+      "original_centiseconds": [
+        16600,
+        17400
+      ],
+      "replacement_centiseconds": [
+        18211,
+        19011
+      ],
+      "solo_span_centiseconds": [
+        18189,
+        19033
+      ],
+      "sha256": "6078fb26822b80cf5ae10b62e2620c5aee988a826713d82f3990a66d79a66c4f",
+      "source_overlap_check_max_abs_error": 0.0
+    }
+  }
+}

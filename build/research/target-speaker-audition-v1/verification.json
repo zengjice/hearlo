@@ -1,0 +1,29 @@
+{
+  "frequency_Hz_for_220Hz_input": 196.0,
+  "expected_Hz": 195.99771799087463,
+  "excerpt_changed_runs": {
+    "auto": {
+      "runs": 105,
+      "longest_ms": 40,
+      "median_ms": 40.0
+    },
+    "annotated": {
+      "runs": 9,
+      "longest_ms": 6240,
+      "median_ms": 2710.0
+    }
+  },
+  "sha256_external_assets": {
+    "model.safetensors": "598d33e142f2dc2f06fbaadbe3b1ab803ee6524d795be02c8de0a35b6e11788c",
+    "model_fp32.tflite": "4ceb61890662d8ece391257c03a7af0e29a114b9f4c9ffc985fedc9039772bf2",
+    "speaker_subspace.npz": "61918aa46d7b6f88f682814e11d5099e71e2b5a8030454c1fded212ced1caedf",
+    "segmentation.onnx": "220ad67ca923bef2fa91f2390c786097bf305bceb5e261d4af67b38e938e1079",
+    "campplus.onnx": "e6af4d4c444f3dab01d991bb9b7d5af98eb979e329f6c8880a19d5553561ed25",
+    "20200707_L_R001S08C01.wav": "b393957ebb1832245863e72121bb87db518abd1bd166c5c894605ae471f2fe84",
+    "20200708_L_R002S03C01.wav": "67ecadb2e7a048848a8a46e9e6c8dd192ad6b279b4176e8e8cf4bb003d61edce",
+    "20200707_L_R001S08C01.prefix.flac": "2409a27ddcbb3944c348ceecc11ff747c40366608625bbb48c0d0c2f0ed08da4",
+    "20200708_L_R002S03C01.ranged.flac": "b0a6540dbda15fe4ffa9238a90cb7ed37fb65fae791d75e08051ea96e522aa33",
+    "pvad.tgz": "d728066e99ae471105016c6e28e547f50cd26d571d923a0cd0f1a69eabc8efee"
+  },
+  "sha256_eval_annotation": "c3980c4fad93345750a9f54d058a395dc1d288dcb0fca90826918ca170c87471"
+}

@@ -1,0 +1,44 @@
+{
+  "model": "campplus",
+  "threshold": 0.5,
+  "long_target": {
+    "seconds": 25.71,
+    "changed_sec": 3.93,
+    "fraction": 0.1528588098016336
+  },
+  "target": {
+    "seconds": 28.8,
+    "changed_sec": 4.09,
+    "fraction": 0.14201388888888888
+  },
+  "non_target": {
+    "seconds": 53.84,
+    "changed_sec": 0.04,
+    "fraction": 0.0007429420505200594
+  },
+  "overlap": {
+    "seconds": 9.14,
+    "changed_sec": 0.0,
+    "fraction": 0.0
+  },
+  "silence": {
+    "seconds": 5.22,
+    "changed_sec": 0.0,
+    "fraction": 0.0
+  },
+  "wrong_turns_proxy": [],
+  "onset_ms_long_target": [
+    1240,
+    170,
+    1600,
+    430,
+    550,
+    750
+  ],
+  "false_sec_before_overlap_and_deadline_gate": 0.08,
+  "overlap_veto_recall_at_point20": 0.3533916849015317,
+  "deadline_misses": 1222,
+  "blocks": 2425,
+  "compute_ms_p95": 24.12532474845646,
+  "utterance_proxy": "continuous same non-target speaker alone >=0.5s and >=90% changed"
+}

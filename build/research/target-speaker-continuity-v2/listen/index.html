@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>指定参会者变声试听 · Hearlo</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#192935;background:#f6f8f9}*{box-sizing:border-box}body{max-width:760px;margin:auto;padding:36px 20px 60px}h1{line-height:1.25;margin:0 0 24px;font-size:30px}h2,legend{font-size:17px;font-weight:650;margin:0 0 8px}section,form{background:white;padding:20px;border:1px solid #d8e1e5;border-radius:12px;margin:14px 0}p{margin:8px 0;color:#415660}button,select,textarea{font:inherit}button{border:1px solid #aac0c9;border-radius:7px;background:white;padding:6px 12px;cursor:pointer;color:inherit}button[aria-pressed=true],button[type=submit]{background:#075769;color:white;border-color:#075769}button:focus-visible,a:focus-visible{outline:3px solid #fba830}button:disabled{opacity:.7}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}audio{width:100%;margin:5px 0}fieldset{border:none;padding:0;margin:0 0 14px}fieldset label{display:inline-block;margin:0 12px 0 0}.notes{display:block}textarea{width:100%;margin:5px 0 10px;border:1px solid #b7c7cc;border-radius:5px;padding:6px}footer{font-size:13px;color:#52666f}a{color:#075769}#status{margin-left:8px}small{color:#52666f}
+</style></head><body>
+<h1>只改变一个人的声音</h1>
+<section><h2>先认一下要变声的人</h2><p>这 8 秒是他的原声。下面的会议片段里，只有他应该听起来更低沉。</p>
+<audio id="ref" aria-label="目标说话人原声" controls preload="metadata" src="/reference.wav"></audio></section>
+<section><h2>同一段会议 · 56 秒</h2><p>播放中点不同版本，会从同一位置继续。先点 0:31，在上一版自动和新版自动之间切换。0:46 附近是一次换人，可听上一人的音色是否带到下一人。</p>
+<div class="buttons" id="versions"><button data-version="original" aria-pressed="true">原声</button><button data-version="annotated" aria-pressed="false">按标注变声</button><button data-version="auto" aria-pressed="false">上一版自动</button><button data-version="current" aria-pressed="false">新版自动</button></div>
+<audio controls id="player" preload="auto" aria-label="会议对照播放器" src="/original.wav"></audio>
+<small>从这些位置开始听</small><div class="buttons" id="jumps"><button data-time="1">他开始讲话 · 0:01</button><button data-time="5">有人插话 · 0:05</button><button data-time="31">较长的发言 · 0:31</button><button data-time="45">换人前后 · 0:45</button></div>
+</section>
+<form id="feedback"><h2>听感反馈</h2>
+<fieldset><legend>比起上一版，新版能更持续地听出目标人物的变声吗？</legend><label><input required type="radio" name="timbre" value="yes">能</label><label><input type="radio" name="timbre" value="no">不能</label><label><input type="radio" name="timbre" value="uncertain">暂时说不准</label></fieldset>
+<fieldset><legend>新版自动里，有没有把其他人也变声？</legend><label><input required type="radio" name="wrong_person" value="yes">听到了</label><label><input type="radio" name="wrong_person" value="no">没听到</label><label><input type="radio" name="wrong_person" value="uncertain">听不准</label></fieldset>
+<label class="notes">备注（可选）<textarea name="notes" maxlength="2000" rows="2" placeholder="例如哪几秒漏变、音色太轻或有重音"></textarea></label><button type="submit">保存反馈到本机</button><span id="status" role="status"></span></form>
+<footer>语音来自 AISHELL-4，Beijing Shell Shell Technology Co., Ltd.。节选第一个麦克风通道，并统一调整音量、对选中部分变声。音频按 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 提供。<a href="https://www.openslr.org/111/">数据来源</a></footer>
+<script>
+const player=document.querySelector('#player'),reference=document.querySelector('#ref'),form=document.querySelector('form'),statusBox=document.querySelector('#status');
+let current='original',generation=0,pending=null;
+reference.onplay=()=>{if(pending)pending.play=false;player.pause()};
+player.onplay=()=>reference.pause();
+function switchTo(id){
+  if(id===current)return;
+  const at=pending?pending.at:player.currentTime, resume=pending?pending.play:!player.paused;
+  const token=++generation;
+  pending={at,play:resume};
+  current=id;player.pause();
+  document.querySelectorAll('[data-version]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.version===id)));
+  player.onloadedmetadata=()=>{if(token!==generation||!pending)return;let p=pending;pending=null;player.currentTime=Math.min(p.at,player.duration);if(p.play)player.play().catch(()=>{});};
+  player.src='/'+id+'.wav';player.load();
+}
+document.querySelector('#versions').onclick=e=>{if(e.target.dataset.version)switchTo(e.target.dataset.version)};
+document.querySelector('#jumps').onclick=e=>{if(!e.target.hasAttribute('data-time'))return;let at=Number(e.target.dataset.time);reference.pause();if(pending){pending.at=at;pending.play=true}else{player.currentTime=at;player.play().catch(()=>{})}};
+const packagePromise=fetch('/manifest.json').then(r=>r.arrayBuffer()).then(bytes=>crypto.subtle.digest('SHA-256',bytes)).then(hash=>Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join(''));
+let draftKey;
+packagePromise.then(id=>{draftKey='hearlo.speaker.audition.'+id;const val=JSON.parse(localStorage.getItem(draftKey)||'null');if(val){for(const n of ['timbre','wrong_person','notes'])if(val[n])form.elements[n].value=val[n];statusBox.textContent=val.saved?'已保存':'草稿已恢复';}}).catch(()=>{});
+form.oninput=()=>{if(draftKey)localStorage.setItem(draftKey,JSON.stringify(Object.fromEntries(new FormData(form))));statusBox.textContent='草稿已保留'};
+form.onsubmit=async(e)=>{e.preventDefault();const b=form.querySelector('[type=submit]');b.disabled=true;try{const row=Object.fromEntries(new FormData(form));row.package=await packagePromise;const r=await fetch('/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(row)});if(!r.ok)throw Error();const receipt=await r.json();if(!receipt.saved)throw Error();statusBox.textContent='已保存到本机';if(draftKey)localStorage.setItem(draftKey,JSON.stringify({...row,saved:true}));}catch{statusBox.textContent='保存失败，请保留页面后重试'}finally{b.disabled=false}};
+</script></body></html>

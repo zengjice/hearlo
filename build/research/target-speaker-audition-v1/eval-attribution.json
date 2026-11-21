@@ -1,0 +1,55 @@
+{
+  "native_frontend_error": 3.5762786865234375e-07,
+  "native_posterior_error": 6.556510925292969e-07,
+  "std": {
+    "long_target": {
+      "seconds": 25.71,
+      "changed_sec": 3.93,
+      "fraction": 0.1528588098016336
+    },
+    "non_target": {
+      "seconds": 53.84,
+      "changed_sec": 0.04,
+      "fraction": 0.0007429420505200594
+    },
+    "overlap": {
+      "seconds": 9.14,
+      "changed_sec": 0.0,
+      "fraction": 0.0
+    }
+  },
+  "timely": {
+    "long_target": {
+      "seconds": 25.71,
+      "changed_sec": 7.82,
+      "fraction": 0.3041618047452353
+    },
+    "non_target": {
+      "seconds": 53.84,
+      "changed_sec": 0.08,
+      "fraction": 0.0014858841010401188
+    },
+    "overlap": {
+      "seconds": 9.14,
+      "changed_sec": 0.03,
+      "fraction": 0.0032822757111597373
+    }
+  },
+  "identity_only": {
+    "long_target": {
+      "seconds": 25.71,
+      "changed_sec": 12.27,
+      "fraction": 0.47724620770128356
+    },
+    "non_target": {
+      "seconds": 53.84,
+      "changed_sec": 0.08,
+      "fraction": 0.0014858841010401188
+    },
+    "overlap": {
+      "seconds": 9.14,
+      "changed_sec": 0.61,
+      "fraction": 0.06673960612691467
+    }
+  }
+}

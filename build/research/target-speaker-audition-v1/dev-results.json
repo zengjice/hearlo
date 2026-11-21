@@ -1,0 +1,362 @@
+[
+  {
+    "model": "pvad",
+    "threshold": 0.5,
+    "long_target": {
+      "seconds": 52.21,
+      "changed_sec": 29.17,
+      "fraction": 0.5587052288833557
+    },
+    "target": {
+      "seconds": 53.8,
+      "changed_sec": 30.09,
+      "fraction": 0.5592936802973978
+    },
+    "non_target": {
+      "seconds": 32.54,
+      "changed_sec": 11.93,
+      "fraction": 0.36662569145666873
+    },
+    "overlap": {
+      "seconds": 0.41,
+      "changed_sec": 0.11,
+      "fraction": 0.2682926829268293
+    },
+    "silence": {
+      "seconds": 2.25,
+      "changed_sec": 0.06,
+      "fraction": 0.02666666666666667
+    },
+    "wrong_turns_proxy": [],
+    "onset_ms_long_target": [
+      930,
+      0,
+      500,
+      10,
+      1460,
+      310,
+      1180
+    ],
+    "false_sec_before_overlap_and_deadline_gate": 32.54,
+    "overlap_veto_recall_at_point20": 0.14634146341463414,
+    "deadline_misses": 11,
+    "blocks": 2225,
+    "compute_ms_p95": 6.524641416035593,
+    "utterance_proxy": "continuous same non-target speaker alone >=0.5s and >=90% changed"
+  },
+  {
+    "model": "pvad",
+    "threshold": 0.75,
+    "long_target": {
+      "seconds": 52.21,
+      "changed_sec": 29.17,
+      "fraction": 0.5587052288833557
+    },
+    "target": {
+      "seconds": 53.8,
+      "changed_sec": 30.09,
+      "fraction": 0.5592936802973978
+    },
+    "non_target": {
+      "seconds": 32.54,
+      "changed_sec": 11.79,
+      "fraction": 0.3623232944068838
+    },
+    "overlap": {
+      "seconds": 0.41,
+      "changed_sec": 0.11,
+      "fraction": 0.2682926829268293
+    },
+    "silence": {
+      "seconds": 2.25,
+      "changed_sec": 0.06,
+      "fraction": 0.02666666666666667
+    },
+    "wrong_turns_proxy": [],
+    "onset_ms_long_target": [
+      930,
+      0,
+      500,
+      10,
+      1460,
+      310,
+      1180
+    ],
+    "false_sec_before_overlap_and_deadline_gate": 32.32,
+    "overlap_veto_recall_at_point20": 0.14634146341463414,
+    "deadline_misses": 11,
+    "blocks": 2225,
+    "compute_ms_p95": 6.524641416035593,
+    "utterance_proxy": "continuous same non-target speaker alone >=0.5s and >=90% changed"
+  },
+  {
+    "model": "pvad",
+    "threshold": 0.9,
+    "long_target": {
+      "seconds": 52.21,
+      "changed_sec": 24.63,
+      "fraction": 0.47174870714422523
+    },
+    "target": {
+      "seconds": 53.8,
+      "changed_sec": 25.53,
+      "fraction": 0.4745353159851301
+    },
+    "non_target": {
+      "seconds": 32.54,
+      "changed_sec": 7.99,
+      "fraction": 0.2455439459127228
+    },
+    "overlap": {
+      "seconds": 0.41,
+      "changed_sec": 0.08,
+      "fraction": 0.1951219512195122
+    },
+    "silence": {
+      "seconds": 2.25,
+      "changed_sec": 0.01,
+      "fraction": 0.0044444444444444444
+    },
+    "wrong_turns_proxy": [],
+    "onset_ms_long_target": [
+      930,
+      200,
+      500,
+      10,
+      1460,
+      310,
+      1180
+    ],
+    "false_sec_before_overlap_and_deadline_gate": 21.49,
+    "overlap_veto_recall_at_point20": 0.14634146341463414,
+    "deadline_misses": 11,
+    "blocks": 2225,
+    "compute_ms_p95": 6.524641416035593,
+    "utterance_proxy": "continuous same non-target speaker alone >=0.5s and >=90% changed"
+  },
+  {
+    "model": "pvad",
+    "threshold": 0.98,
+    "long_target": {
+      "seconds": 52.21,
+      "changed_sec": 0.0,
+      "fraction": 0.0
+    },
+    "target": {
+      "seconds": 53.8,
+      "changed_sec": 0.0,
+      "fraction": 0.0
+    },
+    "non_target": {
+      "seconds": 32.54,
+      "changed_sec": 0.0,
+      "fraction": 0.0
+    },
+    "overlap": {
+      "seconds": 0.41,
+      "changed_sec": 0.0,
+      "fraction": 0.0
+    },
+    "silence": {
+      "seconds": 2.25,
+      "changed_sec": 0.0,
+      "fraction": 0.0
+    },
+    "wrong_turns_proxy": [],
+    "onset_ms_long_target": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "false_sec_before_overlap_and_deadline_gate": 0.0,
+    "overlap_veto_recall_at_point20": 0.14634146341463414,
+    "deadline_misses": 11,
+    "blocks": 2225,
+    "compute_ms_p95": 6.524641416035593,
+    "utterance_proxy": "continuous same non-target speaker alone >=0.5s and >=90% changed"
+  },
+  {
+    "model": "campplus",
+    "threshold": 0.35,
+    "long_target": {
+      "seconds": 52.21,
+      "changed_sec": 8.2,
+      "fraction": 0.15705803485922237
+    },
+    "target": {
+      "seconds": 53.8,
+      "changed_sec": 8.55,
+      "fraction": 0.15892193308550187
+    },
+    "non_target": {
+      "seconds": 32.54,
+      "changed_sec": 0.32,
+      "fraction": 0.009834050399508297
+    },
+    "overlap": {
+      "seconds": 0.41,
+      "changed_sec": 0.04,
+      "fraction": 0.0975609756097561
+    },
+    "silence": {
+      "seconds": 2.25,
+      "changed_sec": 0.01,
+      "fraction": 0.0044444444444444444
+    },
+    "wrong_turns_proxy": [],
+    "onset_ms_long_target": [
+      1090,
+      320,
+      1700,
+      100,
+      1580,
+      790,
+      1340
+    ],
+    "false_sec_before_overlap_and_deadline_gate": 0.88,
+    "overlap_veto_recall_at_point20": 0.14634146341463414,
+    "deadline_misses": 1116,
+    "blocks": 2225,
+    "compute_ms_p95": 22.847600001841784,
+    "utterance_proxy": "continuous same non-target speaker alone >=0.5s and >=90% changed"
+  },
+  {
+    "model": "campplus",
+    "threshold": 0.5,
+    "long_target": {
+      "seconds": 52.21,
+      "changed_sec": 2.66,
+      "fraction": 0.05094809423482092
+    },
+    "target": {
+      "seconds": 53.8,
+      "changed_sec": 2.93,
+      "fraction": 0.05446096654275093
+    },
+    "non_target": {
+      "seconds": 32.54,
+      "changed_sec": 0.0,
+      "fraction": 0.0
+    },
+    "overlap": {
+      "seconds": 0.41,
+      "changed_sec": 0.0,
+      "fraction": 0.0
+    },
+    "silence": {
+      "seconds": 2.25,
+      "changed_sec": 0.01,
+      "fraction": 0.0044444444444444444
+    },
+    "wrong_turns_proxy": [],
+    "onset_ms_long_target": [
+      2290,
+      1040,
+      1860,
+      1860,
+      null,
+      1190,
+      1660
+    ],
+    "false_sec_before_overlap_and_deadline_gate": 0.0,
+    "overlap_veto_recall_at_point20": 0.14634146341463414,
+    "deadline_misses": 1116,
+    "blocks": 2225,
+    "compute_ms_p95": 22.847600001841784,
+    "utterance_proxy": "continuous same non-target speaker alone >=0.5s and >=90% changed"
+  },
+  {
+    "model": "campplus",
+    "threshold": 0.65,
+    "long_target": {
+      "seconds": 52.21,
+      "changed_sec": 0.0,
+      "fraction": 0.0
+    },
+    "target": {
+      "seconds": 53.8,
+      "changed_sec": 0.0,
+      "fraction": 0.0
+    },
+    "non_target": {
+      "seconds": 32.54,
+      "changed_sec": 0.0,
+      "fraction": 0.0
+    },
+    "overlap": {
+      "seconds": 0.41,
+      "changed_sec": 0.0,
+      "fraction": 0.0
+    },
+    "silence": {
+      "seconds": 2.25,
+      "changed_sec": 0.0,
+      "fraction": 0.0
+    },
+    "wrong_turns_proxy": [],
+    "onset_ms_long_target": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "false_sec_before_overlap_and_deadline_gate": 0.0,
+    "overlap_veto_recall_at_point20": 0.14634146341463414,
+    "deadline_misses": 1116,
+    "blocks": 2225,
+    "compute_ms_p95": 22.847600001841784,
+    "utterance_proxy": "continuous same non-target speaker alone >=0.5s and >=90% changed"
+  },
+  {
+    "model": "campplus",
+    "threshold": 0.8,
+    "long_target": {
+      "seconds": 52.21,
+      "changed_sec": 0.0,
+      "fraction": 0.0
+    },
+    "target": {
+      "seconds": 53.8,
+      "changed_sec": 0.0,
+      "fraction": 0.0
+    },
+    "non_target": {
+      "seconds": 32.54,
+      "changed_sec": 0.0,
+      "fraction": 0.0
+    },
+    "overlap": {
+      "seconds": 0.41,
+      "changed_sec": 0.0,
+      "fraction": 0.0
+    },
+    "silence": {
+      "seconds": 2.25,
+      "changed_sec": 0.0,
+      "fraction": 0.0
+    },
+    "wrong_turns_proxy": [],
+    "onset_ms_long_target": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "false_sec_before_overlap_and_deadline_gate": 0.0,
+    "overlap_veto_recall_at_point20": 0.14634146341463414,
+    "deadline_misses": 1116,
+    "blocks": 2225,
+    "compute_ms_p95": 22.847600001841784,
+    "utterance_proxy": "continuous same non-target speaker alone >=0.5s and >=90% changed"
+  }
+]

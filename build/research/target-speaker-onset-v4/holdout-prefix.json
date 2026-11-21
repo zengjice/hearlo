@@ -1,0 +1,115 @@
+{
+  "001-M": {
+    "long": {
+      "total_s": 23.68,
+      "wet_s": 18.25,
+      "fraction": 0.7706925675675675
+    },
+    "other": {
+      "total_s": 56.13,
+      "wet_s": 0.0,
+      "fraction": 0.0
+    },
+    "overlap": {
+      "total_s": 0.0,
+      "wet_s": 0.0,
+      "fraction": null
+    },
+    "silence": {
+      "total_s": 10.19,
+      "wet_s": 0.58,
+      "fraction": 0.05691854759568204
+    },
+    "total_target": {
+      "total_s": 23.68,
+      "wet_s": 18.25,
+      "fraction": 0.7706925675675675
+    },
+    "changed_runs": 21,
+    "longest_ms": 3160,
+    "longest_correct_ms": 3160,
+    "first_hit_ms": [
+      1000,
+      210,
+      0,
+      0,
+      1920
+    ],
+    "wrong_whole_turns": [],
+    "onset": {
+      "s": 2.03,
+      "total_s": 5.0
+    },
+    "handoff": {
+      "s": 0.0,
+      "total_s": 0.0
+    },
+    "added_s": {
+      "onset": 0.0,
+      "other": 0.0,
+      "overlap": 0.0,
+      "handoff": 0.0,
+      "long": 0.0,
+      "silence": 0.0
+    },
+    "lost_long_s": 0.04,
+    "onset_reasons_s": {
+      "late_or_missing": 0.04,
+      "short_identity": 1.44,
+      "solo_or_overlap": 0.33,
+      "long_identity": 0.16,
+      "three_anchors": 0.32,
+      "wet": 2.03,
+      "post_change_800ms": 0.68
+    },
+    "turns": [
+      {
+        "start_s": 36.0,
+        "wet_s": 0.0,
+        "reasons": {
+          "late_or_missing": 0.04,
+          "short_identity": 0.32,
+          "solo_or_overlap": 0.16,
+          "long_identity": 0.16,
+          "three_anchors": 0.32
+        }
+      },
+      {
+        "start_s": 42.79,
+        "wet_s": 0.71,
+        "reasons": {
+          "solo_or_overlap": 0.05,
+          "short_identity": 0.24,
+          "wet": 0.71
+        }
+      },
+      {
+        "start_s": 48.96,
+        "wet_s": 0.64,
+        "reasons": {
+          "wet": 0.64,
+          "short_identity": 0.32,
+          "solo_or_overlap": 0.04
+        }
+      },
+      {
+        "start_s": 53.47,
+        "wet_s": 0.68,
+        "reasons": {
+          "wet": 0.68,
+          "solo_or_overlap": 0.08,
+          "short_identity": 0.24
+        }
+      },
+      {
+        "start_s": 122.36,
+        "wet_s": 0.0,
+        "reasons": {
+          "short_identity": 0.32,
+          "post_change_800ms": 0.68
+        }
+      }
+    ],
+    "added_other_intervals": []
+  }
+}

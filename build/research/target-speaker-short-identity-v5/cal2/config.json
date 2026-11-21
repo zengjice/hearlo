@@ -1,0 +1,16 @@
+{
+  "meeting": "20200708_L_R002S01C01",
+  "score": [
+    45,
+    135
+  ],
+  "references": {
+    "002-M": [
+      150,
+      156
+    ]
+  },
+  "annotation": "/Users/zengjice/Projects/hearlo/build/research/aishell4-data-pilot-v1/sources/20200708_L_R002S01C01.rttm",
+  "wav_sha256": "680d85f2388f48044913ecac918799acd953131b3972b2de480969152678fe1d",
+  "rttm_sha256": "1f9db011081916afcc67fc9fe04c510c4536c392fa90882133b88d0b77352f3f"
+}

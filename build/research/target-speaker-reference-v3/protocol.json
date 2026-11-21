@@ -1,0 +1,11 @@
+{
+  "parent": "target-speaker-continuity-v2",
+  "policy": "short_veto",
+  "selection": "Before viewing new scores: take the first continuous target-only RTTM span at least original length + 0.20s in the first 900s, excluding score and original registration with a 5s buffer; use an equal-length centered clip snapped down to 10ms. Same microphone channel, same meeting. No audio or scores used for clip selection.",
+  "branches": ["original", "replacement", "mean of two L2-normalized reference vectors, then renormalized"],
+  "frozen": ["CAM++ weights", "scoring intervals and inputs", "previous measured FIFO completion costs", "pyannote and all routing thresholds", "DSP"],
+  "primary": "per target long solo coverage and error time on other solo and overlap. Keep the existing numeric solo gates (70%, 0.5%, no whole turn); never pick a reference based on the score interval.",
+  "attribution": "For turns >=2s score the first 1.0s and remainder separately. Among missed original long solo cells, count cells recovered with replacement, still missed by both, and originally correct cells lost. Score first 1.0s of other solo following a target solo or target overlap within 0.5s separately.",
+  "source": {"dev": "20200707_L_R001S08C01", "repeat":"20200708_L_R002S03C01", "new":"L_R003S01C02"},
+  "feedback_receipt": "20c88f46089f6d79aac286d0551a62d5f08f63261e97870d57425602750fcb67"
+}

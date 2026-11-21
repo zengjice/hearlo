@@ -1,0 +1,15 @@
+{
+  "meeting": "L_R004S01C01",
+  "score": [
+    36,
+    126
+  ],
+  "references": {
+    "001-M": [
+      14,
+      20
+    ]
+  },
+  "wav_sha256": "f611f432f368e14a4b989205314bcc78cf8f104771049ee337a38d16fe288e0e",
+  "rttm_sha256": "480f09905c8e57a2e1d9124eab14099c84afbd65f92c4c99aabd59257b0a5e5f"
+}

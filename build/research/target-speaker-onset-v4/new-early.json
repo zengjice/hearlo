@@ -1,0 +1,277 @@
+{
+  "006-M": {
+    "long": {
+      "total_s": 69.61,
+      "wet_s": 38.14,
+      "fraction": 0.5479097830771441
+    },
+    "other": {
+      "total_s": 51.17,
+      "wet_s": 0.0,
+      "fraction": 0.0
+    },
+    "overlap": {
+      "total_s": 1.84,
+      "wet_s": 0.0,
+      "fraction": 0.0
+    },
+    "silence": {
+      "total_s": 7.38,
+      "wet_s": 0.22,
+      "fraction": 0.02981029810298103
+    },
+    "total_target": {
+      "total_s": 69.61,
+      "wet_s": 38.14,
+      "fraction": 0.5479097830771441
+    },
+    "changed_runs": 77,
+    "longest_ms": 3040,
+    "longest_correct_ms": 3040,
+    "first_hit_ms": [
+      3360,
+      10,
+      750,
+      1970,
+      0,
+      0,
+      0,
+      730
+    ],
+    "wrong_whole_turns": [],
+    "onset": {
+      "s": 2.94,
+      "total_s": 8.0
+    },
+    "handoff": {
+      "s": 0.0,
+      "total_s": 0.0
+    },
+    "added_s": {
+      "onset": 0.04,
+      "other": 0.0,
+      "overlap": 0.0,
+      "handoff": 0.0,
+      "long": 0.84,
+      "silence": 0.0
+    },
+    "lost_long_s": 0.0,
+    "onset_reasons_s": {
+      "late_or_missing": 0.04,
+      "short_identity": 2.69,
+      "post_change_800ms": 1.16,
+      "solo_or_overlap": 0.81,
+      "wet": 2.9,
+      "early": 0.04,
+      "long_identity": 0.12,
+      "three_anchors": 0.24
+    },
+    "turns": [
+      {
+        "start_s": 34.0,
+        "wet_s": 0.0,
+        "reasons": {
+          "late_or_missing": 0.04,
+          "short_identity": 0.4,
+          "post_change_800ms": 0.56
+        }
+      },
+      {
+        "start_s": 38.89,
+        "wet_s": 0.82,
+        "reasons": {
+          "solo_or_overlap": 0.09,
+          "wet": 0.82,
+          "short_identity": 0.09
+        }
+      },
+      {
+        "start_s": 52.13,
+        "wet_s": 0.17,
+        "reasons": {
+          "short_identity": 0.31,
+          "solo_or_overlap": 0.52,
+          "early": 0.04,
+          "wet": 0.13
+        }
+      },
+      {
+        "start_s": 58.15,
+        "wet_s": 0.0,
+        "reasons": {
+          "short_identity": 0.53,
+          "long_identity": 0.12,
+          "post_change_800ms": 0.35
+        }
+      },
+      {
+        "start_s": 63.94,
+        "wet_s": 0.14,
+        "reasons": {
+          "wet": 0.14,
+          "short_identity": 0.72,
+          "solo_or_overlap": 0.14
+        }
+      },
+      {
+        "start_s": 69.53,
+        "wet_s": 0.62,
+        "reasons": {
+          "wet": 0.62,
+          "solo_or_overlap": 0.06,
+          "short_identity": 0.32
+        }
+      },
+      {
+        "start_s": 85.89,
+        "wet_s": 0.92,
+        "reasons": {
+          "wet": 0.92,
+          "short_identity": 0.08
+        }
+      },
+      {
+        "start_s": 98.75,
+        "wet_s": 0.27,
+        "reasons": {
+          "post_change_800ms": 0.25,
+          "short_identity": 0.24,
+          "three_anchors": 0.24,
+          "wet": 0.27
+        }
+      }
+    ],
+    "added_other_intervals": []
+  },
+  "004-M": {
+    "long": {
+      "total_s": 49.85,
+      "wet_s": 39.18,
+      "fraction": 0.7859578736208626
+    },
+    "other": {
+      "total_s": 70.46,
+      "wet_s": 0.13,
+      "fraction": 0.0018450184501845018
+    },
+    "overlap": {
+      "total_s": 1.84,
+      "wet_s": 0.07,
+      "fraction": 0.03804347826086957
+    },
+    "silence": {
+      "total_s": 7.38,
+      "wet_s": 0.36,
+      "fraction": 0.04878048780487805
+    },
+    "total_target": {
+      "total_s": 50.32,
+      "wet_s": 39.18,
+      "fraction": 0.7786168521462639
+    },
+    "changed_runs": 49,
+    "longest_ms": 4160,
+    "longest_correct_ms": 4160,
+    "first_hit_ms": [
+      1150,
+      230,
+      680,
+      0,
+      940,
+      510,
+      630
+    ],
+    "wrong_whole_turns": [],
+    "onset": {
+      "s": 2.85,
+      "total_s": 7.0
+    },
+    "handoff": {
+      "s": 0.13,
+      "total_s": 0.85
+    },
+    "added_s": {
+      "onset": 0.06,
+      "other": 0.0,
+      "overlap": 0.0,
+      "handoff": 0.0,
+      "long": 0.48,
+      "silence": 0.0
+    },
+    "lost_long_s": 0.0,
+    "onset_reasons_s": {
+      "short_identity": 2.82,
+      "long_identity": 0.32,
+      "three_anchors": 0.37,
+      "wet": 2.79,
+      "solo_or_overlap": 0.64,
+      "early": 0.06
+    },
+    "turns": [
+      {
+        "start_s": 108.09,
+        "wet_s": 0.0,
+        "reasons": {
+          "short_identity": 0.75,
+          "long_identity": 0.08,
+          "three_anchors": 0.17
+        }
+      },
+      {
+        "start_s": 113.97,
+        "wet_s": 0.69,
+        "reasons": {
+          "short_identity": 0.31,
+          "wet": 0.69
+        }
+      },
+      {
+        "start_s": 124.88,
+        "wet_s": 0.32,
+        "reasons": {
+          "short_identity": 0.52,
+          "three_anchors": 0.16,
+          "wet": 0.32
+        }
+      },
+      {
+        "start_s": 137.8,
+        "wet_s": 0.92,
+        "reasons": {
+          "wet": 0.92,
+          "short_identity": 0.08
+        }
+      },
+      {
+        "start_s": 146.38,
+        "wet_s": 0.06,
+        "reasons": {
+          "short_identity": 0.62,
+          "solo_or_overlap": 0.08,
+          "long_identity": 0.24,
+          "early": 0.06
+        }
+      },
+      {
+        "start_s": 154.93,
+        "wet_s": 0.49,
+        "reasons": {
+          "short_identity": 0.39,
+          "solo_or_overlap": 0.12,
+          "wet": 0.49
+        }
+      },
+      {
+        "start_s": 159.65,
+        "wet_s": 0.37,
+        "reasons": {
+          "short_identity": 0.15,
+          "solo_or_overlap": 0.44,
+          "three_anchors": 0.04,
+          "wet": 0.37
+        }
+      }
+    ],
+    "added_other_intervals": []
+  }
+}

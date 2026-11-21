@@ -1,0 +1,4 @@
+{
+ "basis":"The previously heard 97s regression still contained a 1.56s non-target interval after speaker handoff despite three distinct confirmations. New room metrics have not been inspected. Test one additional fixed veto, not a threshold scan.",
+ "policy":"Require the latest completed 0.8s CAM++ score to meet 0.35 at every wet decision, in addition to the three-entry 1.6s policy. A short-window observation can only veto. One CPU worker per replay, per-cycle priority fast segmentation, short scoring when due, then long scoring when due. Observe release times and at most 160ms short / 240ms long observation age. No source-buffer extension. Evaluate as a separate candidate for all registrations."
+}
