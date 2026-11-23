@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="610" viewBox="0 0 1120 610" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">Hearlo 如何处理会议声音</title>
+  <desc id="desc">会议应用的声音经 Core Audio 接入后分成两路。一路缓冲原声，另一路将 16 kHz 单声道副本送入选定的检测模型。默认千问模型用 Log-Mel、三层卷积、十八层 Transformer 和投影层提取共享特征，再交给两个 CPU 检测头。起始头决定何时开始弱化，任一头都可以接续相邻区间。可选轻量模型用 MFCC、LDA 和 GRU 判断填充音。播放器按照模型返回的时间区间调低原声音量，再送到耳机或扬声器。指定发言者变声处于规划中。</desc>
+
+  <defs>
+    <linearGradient id="canvas" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#0B0E13"/><stop offset=".55" stop-color="#10151C"/><stop offset="1" stop-color="#0A0D12"/>
+    </linearGradient>
+    <linearGradient id="panel" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#181E27"/><stop offset="1" stop-color="#12171E"/>
+    </linearGradient>
+    <linearGradient id="model" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#151E23"/><stop offset="1" stop-color="#10161B"/>
+    </linearGradient>
+    <linearGradient id="result" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#17232C"/><stop offset="1" stop-color="#101820"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#FFF" stroke-opacity=".025"/>
+    </pattern>
+    <filter id="glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#62D8FF"/>
+    </marker>
+    <marker id="return-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#76E8A5"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #F2F5F8; }
+      .title { font-size: 30px; font-weight: 700; }
+      .section { font-size: 25px; font-weight: 700; }
+      .heading { font-size: 21px; font-weight: 650; }
+      .node { font-size: 18px; font-weight: 600; }
+      .detail { font-size: 16px; fill: #B8C5D0; }
+      .small { font-size: 15px; fill: #A8B4BF; }
+      .cyan { fill: #88E2FF; }
+      .green { fill: #76E8A5; }
+      .lavender { fill: #E6DDFF; }
+      .amber { fill: #FCE7AE; }
+      .wire { fill: none; stroke: #62D8FF; stroke-width: 2.25; stroke-linejoin: round; }
+      .feedback { fill: none; stroke: #76E8A5; stroke-width: 2.25; stroke-linejoin: round; }
+      .icon { fill: none; stroke: #C5D2DD; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="610" rx="22" fill="url(#canvas)"/>
+  <rect width="1120" height="610" rx="22" fill="url(#grid)"/>
+
+  <text class="title" x="32" y="48">Hearlo 如何处理会议声音</text>
+  <g class="icon" stroke-width="1.6">
+    <path d="M843 32h19m-19 7h19m-19 7h19"/>
+    <path d="M848 29v6m9 1v6m-7 1v6" stroke="#88E2FF" stroke-width="3"/>
+  </g>
+  <text class="detail" x="1088" y="46" text-anchor="end">菜单栏选择应用、模型与输出</text>
+
+  <!-- Buffered playback and its separate analysis copy. -->
+  <g class="wire">
+    <path d="M247 122H319" marker-end="url(#arrow)"/>
+    <path d="M528 122H682" marker-end="url(#arrow)"/>
+    <path d="M896 122H935" marker-end="url(#arrow)"/>
+    <path d="M275 122V215" marker-end="url(#arrow)"/>
+  </g>
+  <circle cx="275" cy="122" r="3.6" fill="#62D8FF"/>
+  <text class="small cyan" x="291" y="198">分析副本 · 16 kHz 单声道</text>
+  <path class="feedback" d="M998 289V196H790V170" marker-end="url(#return-arrow)"/>
+  <text class="small green" x="805" y="186">返回命中区间</text>
+
+  <g fill="url(#panel)" stroke="#475665">
+    <rect x="32" y="78" width="215" height="87" rx="17"/>
+    <rect x="325" y="78" width="202" height="87" rx="17"/>
+    <rect x="688" y="78" width="207" height="87" rx="17"/>
+    <rect x="941" y="78" width="147" height="87" rx="17"/>
+  </g>
+  <g class="icon">
+    <rect x="50" y="100" width="27" height="18" rx="3"/>
+    <path d="M63.5 119v5m-7 0h14"/>
+    <path d="m344 105 13-7 13 7-13 7Zm0 7 13 7 13-7m-26 7 13 7 13-7"/>
+    <path d="M706 106h26m-26 11h26"/>
+    <rect x="713" y="102" width="4" height="8" rx="2" fill="#171F27"/>
+    <rect x="722" y="113" width="4" height="8" rx="2" fill="#171F27"/>
+    <path d="M958 116v-5a10 10 0 0 1 20 0v5"/>
+    <rect x="957" y="113" width="5.5" height="10" rx="2"/>
+    <rect x="973.5" y="113" width="5.5" height="10" rx="2"/>
+  </g>
+  <text class="heading" x="88" y="118">会议应用</text>
+  <text class="detail" x="50" y="148">Core Audio Process Tap</text>
+  <text class="heading" x="382" y="118">原声缓冲</text>
+  <text class="detail" x="343" y="148">48 kHz 音频 · 100 ms</text>
+  <text class="heading" x="743" y="118">调节片段音量</text>
+  <text class="detail" x="706" y="148">轻柔 · 强力 · 静音</text>
+  <text class="heading" x="988" y="118">声音输出</text>
+  <text class="detail" x="958" y="148">耳机或扬声器</text>
+
+  <!-- Two selectable detectors share the same input and interval interface. -->
+  <rect x="24" y="230" width="814" height="271" rx="20" fill="#0E1218" stroke="#34404D"/>
+  <rect x="29" y="225" width="814" height="271" rx="20" fill="#11161D" stroke="#3B4754"/>
+  <rect x="34" y="220" width="814" height="271" rx="20" fill="url(#panel)" stroke="#556271"/>
+  <circle cx="59" cy="248" r="5" fill="#61E294"/>
+  <text class="section" x="75" y="257">本地填充音检测</text>
+  <text class="detail" x="829" y="254" text-anchor="end">每次运行一种模型</text>
+
+  <rect x="52" y="273" width="778" height="143" rx="13" fill="url(#model)" stroke="#4C6870"/>
+  <rect x="52" y="284" width="4" height="121" rx="2" fill="#61E294"/>
+  <text class="heading green" x="70" y="304">千问 GPU</text>
+  <text class="small" x="175" y="302">默认 · 实验</text>
+  <text class="small" x="705" y="303" text-anchor="middle">双检测头 · ONNX / CPU</text>
+
+  <rect x="70" y="331" width="137" height="64" rx="10" fill="#13252E" stroke="#315F70"/>
+  <rect x="238" y="323" width="303" height="80" rx="10" fill="#14242C" stroke="#3B6473"/>
+  <rect x="600" y="323" width="210" height="35" rx="8" fill="#211D2F" stroke="#54477C"/>
+  <rect x="600" y="368" width="210" height="35" rx="8" fill="#272318" stroke="#6D5B31"/>
+  <g text-anchor="middle">
+    <text class="node cyan" x="138.5" y="357">Log-Mel</text>
+    <text class="small" x="138.5" y="381">128 维 · CPU</text>
+    <text class="node" x="389.5" y="347">Qwen3-ASR-0.6B 编码器</text>
+    <text class="small" x="389.5" y="371">3 层卷积 → 18 层 Transformer → 投影</text>
+    <text class="small cyan" x="389.5" y="393">Metal GPU · 共享 1024 维特征</text>
+    <text class="node lavender" x="705" y="347">起始头 · 确认新片段</text>
+    <text class="node amber" x="705" y="392">延续头 · 辅助接续</text>
+  </g>
+  <g class="wire">
+    <path d="M208 363H233" marker-end="url(#arrow)"/>
+    <path d="M542 363H566V341H595" marker-end="url(#arrow)"/>
+    <path d="M566 363V386H595" marker-end="url(#arrow)"/>
+  </g>
+  <circle cx="566" cy="363" r="3" fill="#62D8FF"/>
+
+  <rect x="52" y="427" width="778" height="50" rx="12" fill="#111820" stroke="#344651"/>
+  <text class="heading" x="70" y="460">轻量 CPU</text>
+  <text class="small" x="175" y="458">可选</text>
+  <path d="M231 437v30" stroke="#32424E"/>
+  <text class="node" x="286" y="459" text-anchor="middle">MFCC</text>
+  <text class="detail" x="451" y="459" text-anchor="middle">LDA 投影 + 原始 MFCC</text>
+  <text class="node" x="705" y="459" text-anchor="middle">GRU · 32 维隐藏状态</text>
+  <g class="wire">
+    <path d="M326 452H351" marker-end="url(#arrow)"/>
+    <path d="M549 452H592" marker-end="url(#arrow)"/>
+  </g>
+
+  <g class="feedback">
+    <path d="M811 341H855V386H811"/>
+    <path d="M855 363H902" marker-end="url(#return-arrow)"/>
+    <path d="M811 452H873V363"/>
+  </g>
+  <g fill="#76E8A5">
+    <circle cx="855" cy="363" r="3"/><circle cx="873" cy="363" r="3"/>
+  </g>
+  <rect x="908" y="293" width="180" height="142" rx="18" fill="url(#result)" stroke="#3B6A7B"/>
+  <circle cx="998" cy="322" r="17" fill="#132B35" stroke="#62D8FF" filter="url(#glow)"/>
+  <path d="M993 315h-5v14h5m10-14h5v14h-5m-10-7h10" fill="none" stroke="#88E2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g text-anchor="middle">
+    <text class="heading" x="998" y="368">填充音区间</text>
+    <text class="detail" x="998" y="393">对齐原声时间轴</text>
+    <path d="M926 405h144" stroke="#32424E"/>
+    <text class="small green" x="998" y="425">仅调整尚未播放的部分</text>
+  </g>
+
+  <!-- Planned voice conversion is independent of the active playback path. -->
+  <rect x="34" y="524" width="1054" height="57" rx="14" fill="#12171F" stroke="#596074" stroke-dasharray="6 5"/>
+  <text class="heading" x="54" y="560">指定发言者变声</text>
+  <rect x="221" y="539" width="70" height="27" rx="7" fill="#211D2F" stroke="#54477C"/>
+  <text class="small lavender" x="256" y="558" text-anchor="middle">规划中</text>
+  <path d="M322 537v31" stroke="#39414E"/>
+  <g text-anchor="middle">
+    <text class="detail" x="413" y="559">区分发言者</text>
+    <text class="detail" x="594" y="559">提取目标人声</text>
+    <text class="detail" x="765" y="559">转换音色</text>
+    <text class="detail" x="965" y="559">与其余声音混合</text>
+  </g>
+  <g fill="none" stroke="#9C92AF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M479 552h30m-5-4 5 4-5 4"/>
+    <path d="M664 552h30m-5-4 5 4-5 4"/>
+    <path d="M830 552h30m-5-4 5 4-5 4"/>
+  </g>
+</svg>
