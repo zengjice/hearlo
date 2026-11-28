@@ -4,6 +4,7 @@
 #include <atomic>
 #include <stdexcept>
 #include <sys/event.h>
+#include <thread>
 #include <time.h>
 
 static constexpr AudioObjectID fakeObject = 0x7fff0011;
@@ -16,12 +17,14 @@ static NSURL* matchingExecutable;
 static std::atomic_bool* cancelOnRead;
 static unsigned cancelAfterRead;
 static uint64_t simulatedSleepNs;
+static bool slowStandby;
+static unsigned standbyScans;
 
 static uint64_t testClock(clockid_t clock) {
     return clock_gettime_nsec_np(clock) + (clock == CLOCK_MONOTONIC_RAW ? simulatedSleepNs : 0);
 }
 
-static int testKqueue() { return matchingExecutable ? -1 : kqueue(); }
+static int testKqueue() { return matchingExecutable && !slowStandby ? -1 : kqueue(); }
 static OSStatus testGuest(SecCodeRef host, CFDictionaryRef attributes, SecCSFlags flags, SecCodeRef* guest) {
     if (!matchingExecutable) return SecCodeCopyGuestWithAttributes(host, attributes, flags, guest);
     *guest = static_cast<SecCodeRef>(const_cast<void*>(CFRetain(CFSTR("fixture"))));
@@ -44,6 +47,11 @@ static OSStatus testPropertySize(AudioObjectID object, const AudioObjectProperty
 static OSStatus testProperty(AudioObjectID object, const AudioObjectPropertyAddress* address, UInt32 qualifierSize,
                              const void* qualifier, UInt32* size, void* value) {
     if (matchingExecutable && object == kAudioObjectSystemObject && address->mSelector == kAudioHardwarePropertyProcessObjectList) {
+        if (slowStandby && standbyScans++ == 0) std::this_thread::sleep_for(std::chrono::milliseconds(1500));
+        *static_cast<AudioObjectID*>(value) = fakeObject;
+        return noErr;
+    }
+    if (slowStandby && object == kAudioObjectSystemObject && address->mSelector == kAudioHardwarePropertyTranslatePIDToProcessObject) {
         *static_cast<AudioObjectID*>(value) = fakeObject;
         return noErr;
     }
@@ -82,9 +90,24 @@ static void require(bool condition, const char* reason) { if (!condition) throw 
 static void passed(const char* name) { std::printf("PASS %s\n", name); }
 
 int main(int argc, const char* argv[]) {
-    (void)argc;
     @autoreleasepool {
         try {
+            if (argc == 3 && std::string_view(argv[1]) == "--standby-fixture") {
+                std::signal(SIGTERM, handleSignal);
+                NSBundle* app = appForPath(@(argv[2]));
+                fakePID = getppid();
+                matchingExecutable = app.executableURL;
+                slowStandby = true;
+                hearlo::ProcessExitWatch owner(fakePID);
+                hearlo::ControlHeartbeat heartbeat;
+                hearlo::ProcessingControlInput input(STDIN_FILENO, &heartbeat);
+                hearlo::ProcessingControl control;
+                AppDiscovery discovery;
+                const bool ready = waitForSelectedPlayback(app, SourceClock::now() + std::chrono::seconds(5),
+                                                          owner, heartbeat, input, control, discovery);
+                emit(@{@"event":ready ? @"fixture_ready" : @"fixture_stopped", @"processing_enabled":@(control.enabled(control.value()))});
+                return 0;
+            }
             fakePID = getpid();
             NSString* path = [NSURL fileURLWithPath:@(argv[0])].URLByResolvingSymlinksInPath.path;
             hearlo::ProcessExclusionCache cache;
@@ -172,8 +195,27 @@ int main(int argc, const char* argv[]) {
                     [appSourceActivity(unresolved)[@"state"] isEqual:@"unknown"],
                     "A matching playing process with an unavailable lifetime watch cannot certify idle");
                 passed("failed_matching_pid_revalidation_is_unknown");
+
+                fakePlaying = 0;
+                NSDictionary* stopped = appProcesses(app, true, nullptr, &selection);
+                const auto observedAt = hearlo::continuousMicroseconds();
+                const AppSourceObservation idleAfterMeeting{appSourceActivity(stopped), observedAt};
+                require(selection.empty() && [stopped[@"unresolved_pids"] isEqual:@[@(fakePID)]] &&
+                    idleAfterMeeting.idle(observedAt),
+                    "A stopped output must not keep the route in unknown while waiting to revalidate membership");
+                SourceProgress stopProgress;
+                require(stopProgress.shouldReport(idleAfterMeeting, observedAt, false), "Publish stopped playback promptly");
+                hearlo::PlaybackWatchdog stopWatchdog(0);
+                stopWatchdog.observe({hearlo::WorkerEventKind::started}, 0);
+                stopWatchdog.observe({hearlo::WorkerEventKind::progress, 1, 4800}, .05);
+                stopWatchdog.observe({hearlo::WorkerEventKind::progress, 1, 4800, 0, false, false,
+                                      idleAfterMeeting.idle(observedAt)}, .45);
+                require(!stopWatchdog.expired(.56), "Stopped output keeps the confirmed route connected");
+                require(stopWatchdog.expired(.96), "The worker still needs fresh reports while waiting");
+                passed("unverified_stopped_output_keeps_the_route_waiting");
             } @finally {
                 matchingExecutable = nil;
+                fakePlaying = 1;
                 [manager removeItemAtURL:fixture error:nil];
             }
             NSDictionary* idle = appSourceActivity(@{@"processes":@[@{@"playing":@NO}], @"unresolved_pids":@[]});

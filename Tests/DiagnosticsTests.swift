@@ -36,11 +36,29 @@ struct DiagnosticsTests {
         }
         let sentinel = "PRIVATE_SENTINEL_会议内容_设备序列号_/Users/private"
         let tests: [(String, () throws -> Void)] = [
+            ("idle_recovery_waiting_is_neutral", {
+                var state = healthyState()
+                state["phase"] = "waiting_for_source"
+                state["probe"] = ["event":"source_observed", "source_activity":["state":"idle", "playing_processes":0]]
+                try require(try health(state).code == "waiting_for_source" && !health(state).attention && !health(state).inferenceObserved,
+                    "An idle recovery should report waiting without claiming playback or inference")
+                state["probe"] = ["event":"source_observed", "source_activity":["state":"unknown"], "source_scan_pending_ms":1500]
+                try require(try health(state).code == "source_check_pending" && !health(state).attention && !health(state).inferenceObserved,
+                    "Slow source discovery is distinct from a failed audio route")
+                state["phase"] = "failed"
+                state["error"] = "Audio callback progress deadline expired"
+                state["failure_progress"] = ["snapshot_event":"route_prepared", "watchdog_phase":"activating", "frames":0]
+                let (_, output) = try report(snapshot(state))
+                let failure = (output["state"] as! [String: Any])["failure_progress"] as! [String: Any]
+                try require(failure["snapshot_event"] as? String == "route_prepared" && failure["watchdog_phase"] as? String == "activating",
+                    "An activation timeout should identify the last startup event")
+            }),
             ("confirmed_source_idle_is_neutral_but_failures_stay_visible", {
                 var state = healthyState()
                 var probe = state["probe"] as! [String: Any]
                 probe["source_activity"] = ["state":"idle", "observation_age_us":100000,
-                    "playing_processes":0, "selected_processes":1, "private_process":sentinel]
+                    "playing_processes":0, "selected_processes":1, "private_process":sentinel,
+                    "unresolved_processes":1, "unresolved_playing_processes":0]
                 state["probe"] = probe; state["has_audio"] = false; state["waiting_for_source"] = true
                 try require(try health(state).code == "source_idle" && !health(state).attention && !health(state).inferenceObserved,
                     "Stopped playback is normal waiting, not inferred model activity")
@@ -52,10 +70,19 @@ struct DiagnosticsTests {
                 state["probe_age_us"] = 320000
                 try require(try health(state).code == "no_audio",
                     "A newly received snapshot may already have stale idle evidence")
-                let (data, _) = try report(snapshot(state))
+                let (data, exported) = try report(snapshot(state))
                 try require(!String(decoding:data,as:UTF8.self).contains(sentinel), "Source diagnostics retain only status and counts")
+                let exportedState = exported["state"] as? [String: Any]
+                let exportedProbe = exportedState?["probe"] as? [String: Any]
+                let activity = exportedProbe?["source_activity"] as? [String: Any]
+                try require(activity?["unresolved_processes"] as? Int == 1 &&
+                    activity?["unresolved_playing_processes"] as? Int == 0, "Export both unresolved process counts")
                 try require(try health(state, elapsed:3).code == "stale_snapshot", "Idle cannot hide a frozen bridge snapshot")
                 state["phase"] = "failed"; state["error"] = "Audio callback progress deadline expired"
+                state["idle_recovery_attempts"] = 1
+                let (_, failedReport) = try report(snapshot(state))
+                try require((failedReport["state"] as? [String: Any])?["idle_recovery_attempts"] as? Int == 1,
+                    "Keep the completed idle restart count in the failure export")
                 try require(try health(state).code == "route_failed" && health(state).attention,
                     "A real route failure takes priority over old idle data")
                 try require(!DiagnosticSnapshot.routeFailureMessage(state["error"] as? String).contains("尚未识别"),

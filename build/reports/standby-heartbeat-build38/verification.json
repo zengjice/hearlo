@@ -1,0 +1,15 @@
+{
+  "build": 38,
+  "version": "0.2.0",
+  "namespace": "com.gravtice.hearlo",
+  "signing_team": "2DD2PWDD7Y",
+  "signed_code_objects": 9,
+  "size_bytes": 402910458,
+  "sha256": "d738724a45bfb0af27bd0f6bd94ec38735e3246e1ce20b47134a6dc69b213bc0",
+  "ctest_passed": 53,
+  "disk_image_verified": true,
+  "mounted_payload_matches_build": true,
+  "model_payloads_and_icon_match_build37": true,
+  "feishu_airpods_live_tested": false,
+  "notarized": false
+}

@@ -32,7 +32,7 @@ struct DiagnosticSnapshot {
         capturedAtContinuousUs = Self.continuousMicroseconds()
         snapshotContinuousUs = Self.counts(state, keys: ["snapshot_continuous_us"])["snapshot_continuous_us"] as? UInt64
         var result = Self.flags(state, keys: ["processing_requested", "waiting_for_source", "has_audio", "switching"])
-        result["phase"] = Self.choice(state["phase"], allowed: ["stopped", "restoring", "starting", "running", "stopping", "reconnecting", "failed"])
+        result["phase"] = Self.choice(state["phase"], allowed: ["stopped", "restoring", "starting", "waiting_for_source", "running", "stopping", "reconnecting", "failed"])
         result["recovery"] = Self.choice(state["recovery"], allowed: ["idle", "waiting", "retrying", "exhausted"])
         result["processing_model"] = Self.choice(state["processing_model"], allowed: ["light", "qwen-metal"])
         if let strength = state["processing_strength"] {
@@ -40,7 +40,8 @@ struct DiagnosticSnapshot {
         }
         result["has_error"] = Self.hasError(state["error"])
         result.merge(Self.failure(state["error"])) { _, new in new }
-        result.merge(Self.counts(state, keys: ["retry_attempts", "probe_age_us", "controller_timeout_count"])) { _, new in new }
+        result.merge(Self.counts(state, keys: ["retry_attempts", "probe_age_us", "controller_timeout_count",
+                                               "idle_recovery_attempts"])) { _, new in new }
         result["resources"] = Self.resources(state["resources"])
         if let sample = state["effect_sample"] as? [String: Any] {
             var status = Self.counts(sample, keys: ["frames", "retained_frames", "retained_segments", "retained_bytes", "cache_limit_bytes", "minimum_free_bytes", "evicted_segments", "marker_count", "segment_seconds"])
@@ -51,8 +52,8 @@ struct DiagnosticSnapshot {
         if let failure = state["failure_progress"] as? [String: Any] {
             var fields = Self.counts(failure, keys: ["snapshot_age_us", "stream_epoch", "frames"])
             fields.merge(Self.flags(failure, keys: ["progressed"])) { _, new in new }
-            fields["snapshot_event"] = Self.choice(failure["snapshot_event"], allowed: ["none", "progress", "finished"])
-            fields["watchdog_phase"] = Self.choice(failure["watchdog_phase"], allowed: ["preparing", "activating", "running", "stopping"])
+            fields["snapshot_event"] = Self.choice(failure["snapshot_event"], allowed: ["none", "source_observed", "route_prepared", "progress", "finished"])
+            fields["watchdog_phase"] = Self.choice(failure["watchdog_phase"], allowed: ["waiting_for_source", "preparing", "activating", "running", "stopping"])
             fields["scope"] = "supervisor_receive_clock_at_failure"
             result["failure_progress"] = fields
         }
@@ -63,11 +64,12 @@ struct DiagnosticSnapshot {
         }
         if let probe = state["probe"] as? [String: Any] {
             var metrics = Self.counts(probe, keys: ["callbacks", "frames", "layout_errors", "stream_epoch", "nonzero_input_frames", "nonzero_output_frames",
-                "source_input_streams", "disabled_physical_input_streams"])
+                "source_input_streams", "disabled_physical_input_streams", "source_scan_pending_ms"])
             metrics["resources"] = Self.resources(probe["resources"])
-            metrics["event"] = Self.choice(probe["event"], allowed: ["started", "progress", "finished", "stopped", "error"])
+            metrics["event"] = Self.choice(probe["event"], allowed: ["source_observed", "route_prepared", "started", "progress", "finished", "stopped", "error"])
             if let source = probe["source_activity"] as? [String: Any] {
-                var activity = Self.counts(source, keys: ["selected_processes", "playing_processes", "observation_age_us"])
+                var activity = Self.counts(source, keys: ["selected_processes", "playing_processes", "observation_age_us",
+                                                          "unresolved_processes", "unresolved_playing_processes"])
                 if state["snapshot_uptime_us"] != nil && snapshotContinuousUs == nil {
                     // An older running Bridge cannot account for time spent asleep.
                     activity.removeValue(forKey: "observation_age_us")
@@ -186,6 +188,15 @@ struct DiagnosticSnapshot {
         if phase == "failed" {
             return ProcessingHealth(code: "route_failed", title: "自检：接入失败，未处理声音",
                 detail: "请按设备提示恢复接入；历史模型统计不代表当前正在处理。", attention: true)
+        }
+        if phase == "waiting_for_source" {
+            let probe = fields["probe"] as? [String: Any] ?? [:]
+            if count(probe, "source_scan_pending_ms") >= 1000 {
+                return ProcessingHealth(code: "source_check_pending", title: "正在确认应用播放状态",
+                    detail: "系统音源查询仍在进行，应用声音保持原声。")
+            }
+            return ProcessingHealth(code: "waiting_for_source", title: "等待应用播放",
+                detail: "应用恢复播放后会自动接入。")
         }
         guard phase == "running", fields["switching"] as? Bool != true else {
             return ProcessingHealth(code: "not_running", title: "自检：尚未进入处理", detail: "接入成功并收到应用声音后，自动检查识别和弱化是否生效。")

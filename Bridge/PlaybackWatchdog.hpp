@@ -6,7 +6,7 @@
 
 namespace hearlo {
 
-enum class WorkerEventKind { prepared, started, progress, finished, rebuilt, membership, processing, controlStage };
+enum class WorkerEventKind { prepared, started, progress, finished, rebuilt, membership, processing, controlStage, sourceObserved };
 enum class WorkerPhase { preparing, activating, running, stopping };
 struct WorkerEvent {
     WorkerEventKind kind;
@@ -14,6 +14,7 @@ struct WorkerEvent {
     bool layoutError = false, oldRouteReleased = false;
     bool sourceIdle = false;
     bool membershipBacklogged = false;
+    bool sourcePlaying = false;
 };
 
 // Monotonic seconds supplied by the supervisor. Only advancing audio callbacks
@@ -21,21 +22,32 @@ struct WorkerEvent {
 // worker liveness while Core Audio is allowed to suspend an unused source.
 class PlaybackWatchdog {
 public:
-    explicit PlaybackWatchdog(double now, uint32_t rebuildLimit = 2)
-        : deadline_(now + 5), rebuildLimit_(rebuildLimit) {}
+    explicit PlaybackWatchdog(double now, uint32_t rebuildLimit = 2, bool waitForSource = false)
+        : deadline_(now + 5), rebuildLimit_(rebuildLimit), waitingForSource_(waitForSource) {}
 
     bool expired(double now) const noexcept { return now >= std::max(deadline_, membershipDeadline_); }
     uint64_t epoch() const noexcept { return epoch_; }
     uint64_t frames() const noexcept { return frames_; }
     bool progressed() const noexcept { return progressed_; }
     WorkerPhase phase() const noexcept { return phase_; }
+    bool waitingForSource() const noexcept { return waitingForSource_; }
 
     void observe(const WorkerEvent& event, double now) {
         if (expired(now)) throw std::runtime_error("Audio callback progress deadline expired");
         if (event.kind != WorkerEventKind::rebuilt && event.epoch != epoch_)
             throw std::runtime_error("Audio worker reported an unexpected stream epoch");
         switch (event.kind) {
+        case WorkerEventKind::sourceObserved:
+            if (!waitingForSource_) throw std::runtime_error("Unexpected audio source observation");
+            // Standby has no open audio route. Monitor liveness is independent of scan latency.
+            deadline_ = now + 1;
+            if (event.sourcePlaying) {
+                waitingForSource_ = false;
+                deadline_ = now + 5;
+            }
+            break;
         case WorkerEventKind::prepared:
+            if (waitingForSource_) throw std::runtime_error("Audio route prepared before playback resumed");
             if (phase_ == WorkerPhase::preparing) {
                 phase_ = WorkerPhase::activating;
                 if (epoch_ == 1) deadline_ = std::min(deadline_, now + .5);
@@ -44,6 +56,7 @@ public:
             }
             break;
         case WorkerEventKind::started:
+            if (waitingForSource_) throw std::runtime_error("Audio route started before playback resumed");
             if (phase_ == WorkerPhase::preparing || phase_ == WorkerPhase::activating) {
                 if (epoch_ == 1 && phase_ == WorkerPhase::preparing) deadline_ = std::min(deadline_, now + .5);
                 phase_ = WorkerPhase::running;
@@ -106,6 +119,7 @@ private:
     WorkerPhase phase_ = WorkerPhase::preparing;
     bool progressed_ = false;
     bool routeConfirmed_ = false;
+    bool waitingForSource_ = false;
 };
 
 }

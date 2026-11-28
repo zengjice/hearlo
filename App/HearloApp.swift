@@ -8,7 +8,7 @@ struct HearloApp: App {
     var body: some Scene {
         Window("Hearlo", id: "settings") {
             ScrollView { SettingsContent(model: model) }
-                .frame(width: 470, height: min(960, (NSScreen.main?.visibleFrame.height ?? 1000) - 40))
+                .frame(width: 470, height: min(840, (NSScreen.main?.visibleFrame.height ?? 880) - 40))
         }
         .windowResizability(.contentSize)
 
@@ -31,6 +31,13 @@ private struct StatusContent: View {
                     .foregroundStyle(.tint)
                 Text("Hearlo").font(.title2.bold())
                 Spacer()
+                if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
+                   let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String {
+                    Text("\(version) · Build \(build)")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("hearlo.version")
+                }
                 Text("工程试用")
                     .font(.caption)
                     .padding(.horizontal, 8)

@@ -15,6 +15,7 @@
 
 namespace {
 constexpr double controllerLeaseSeconds = 5;
+enum class IdleRecovery { available, releasingWorker, attempted };
 #if defined(HEARLO_MFA_LINEAR_MODEL)
 NSString *const acousticThresholdArgument = @"0.9872376885394987";
 #elif defined(HEARLO_RAW10_MODEL)
@@ -47,7 +48,7 @@ uint64_t number(NSDictionary *event, NSString *key) {
 }
 NSDictionary *sourceActivityAtReceipt(NSDictionary *event, uint64_t receivedAtUs) {
     NSDictionary *source = event[@"source_activity"];
-    if (![event[@"event"] isEqual:@"progress"] || ![source isKindOfClass:NSDictionary.class]) return event;
+    if (![source isKindOfClass:NSDictionary.class]) return event;
     NSMutableDictionary *activity = [source mutableCopy];
     [activity removeObjectForKey:@"observation_age_us"];
     if (source[@"observed_at_continuous_us"]) {
@@ -72,6 +73,7 @@ hearlo::WorkerEvent parseEvent(NSDictionary *event) {
     else if ([name isEqual:@"route_rebuild"]) kind = K::rebuilt;
     else if ([name isEqual:@"app_sources_changed"]) kind = K::membership;
     else if ([name isEqual:@"processing_requested"]) kind = K::processing;
+    else if ([name isEqual:@"source_observed"]) kind = K::sourceObserved;
     else if ([name isEqual:@"control_stage"]) {
         if (![@[@"app_discovery", @"tap_update", @"idle"] containsObject:event[@"stage"] ?: NSNull.null])
             throw std::runtime_error("Invalid audio control stage");
@@ -89,15 +91,20 @@ hearlo::WorkerEvent parseEvent(NSDictionary *event) {
     if (kind == K::progress) {
         result.frames = number(event, @"frames");
         result.layoutError = number(event, @"layout_errors") != 0;
+    }
+    if (kind == K::progress || kind == K::sourceObserved) {
         NSDictionary *source = event[@"source_activity"];
+        if (kind == K::sourceObserved && !source) throw std::runtime_error("Missing standby source activity");
         if (source) {
             if (![source isKindOfClass:NSDictionary.class] ||
                 ![@[@"idle", @"playing", @"unknown"] containsObject:source[@"state"] ?: NSNull.null])
                 throw std::runtime_error("Invalid app source activity");
-            result.sourceIdle = [source[@"state"] isEqual:@"idle"] &&
-                source[@"observation_age_us"] &&
-                number(source, @"observation_age_us") <= hearlo::maximumSourceObservationAgeUs &&
+            const bool fresh = source[@"observation_age_us"] &&
+                number(source, @"observation_age_us") <= hearlo::maximumSourceObservationAgeUs;
+            result.sourceIdle = fresh && [source[@"state"] isEqual:@"idle"] &&
                 number(source, @"playing_processes") == 0;
+            result.sourcePlaying = fresh && [source[@"state"] isEqual:@"playing"] &&
+                number(source, @"playing_processes") > 0;
             result.membershipBacklogged = [source[@"state"] isEqual:@"unknown"] &&
                 [event[@"source_membership_backlogged"] isEqual:@YES];
         }
@@ -200,7 +207,8 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
     HearloOutputSwitch *_switch;
     std::optional<hearlo::PlaybackWatchdog> _watchdog;
     hearlo::DetectorRecovery _recovery;
-    uint64_t _controlRevision, _controllerTimeoutCount;
+    IdleRecovery _idleRecovery;
+    uint64_t _controlRevision, _controllerTimeoutCount, _idleRecoveryAttempts;
     BOOL _processing, _waiting, _queryActive, _stopRequested, _outputEnded;
     BOOL _outputLost, _routeConfirmed, _fallbackAttempted;
     double _lastAudio, _stopDeadline, _nextHeartbeat, _controllerDeadline;
@@ -297,7 +305,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
                     selection.deadline = now() + 2;
                     self->_switch = selection;
                 }
-                NSString *startError = [self startWorker:app.bundlePath outputUID:target processingEnabled:NO attempts:0];
+                NSString *startError = [self startWorker:app.bundlePath outputUID:target processingEnabled:NO attempts:0 waitForSource:NO];
                 if (startError && !self->_task) {
                     self->_switch = nil; self->_phase = @"failed"; self->_error = startError;
                 }
@@ -323,6 +331,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
             @"recovery":@(recovery[static_cast<unsigned>(self->_recovery.phase())]),
             @"retry_attempts":@(self->_recovery.attempts()),
             @"controller_timeout_count":@(self->_controllerTimeoutCount),
+            @"idle_recovery_attempts":@(self->_idleRecoveryAttempts),
             @"switching":@(self->_switch != nil), @"pending_output_uid":self->_switch.targetUID ?: @"",
             @"notice":self->_notice ?: NSNull.null,
             @"control_stage":self->_controlStage ?: NSNull.null,
@@ -358,7 +367,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
                 @"snapshot_event":_latest[@"event"] ?: @"none",
                 @"stream_epoch":@(_watchdog->epoch()), @"frames":@(_watchdog->frames()),
                 @"progressed":@(_watchdog->progressed()),
-                @"watchdog_phase":@(phases[static_cast<unsigned>(_watchdog->phase())])};
+                @"watchdog_phase":_watchdog->waitingForSource() ? @"waiting_for_source" : @(phases[static_cast<unsigned>(_watchdog->phase())])};
         }
     }
     _phase = @"failed";
@@ -367,8 +376,29 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
     if (_task.running) kill(_task.processIdentifier, SIGKILL);
 }
 
+- (void)callbackDeadlineExpired {
+    // An idle report was verified when received. Missing later reports still
+    // require releasing the old route even if its last source was quiet.
+    if (_idleRecovery == IdleRecovery::available && !_stopRequested && !_switch &&
+        _waiting && _watchdog->phase() == hearlo::WorkerPhase::running && _watchdog->frames() &&
+        [_latest[@"event"] isEqual:@"progress"] && parseEvent(_latest).sourceIdle) {
+        _idleRecovery = IdleRecovery::releasingWorker;
+        ++_idleRecoveryAttempts;
+        _phase = @"reconnecting";
+        _stopDeadline = now() + .5;
+        _recovery.cancel();
+        if (_task.running) kill(_task.processIdentifier, SIGKILL);
+        return;
+    }
+    [self failWorker:@"Audio callback progress deadline expired"];
+}
+
+- (BOOL)canControlWorker {
+    return _task.running && !_stopRequested && !_error && _idleRecovery != IdleRecovery::releasingWorker;
+}
+
 - (NSString *)writeProcessing:(BOOL)enabled {
-    if (!_task.running || _stopRequested || _error) return @"Audio routing is not running";
+    if (![self canControlWorker] || (enabled && _watchdog->waitingForSource())) return @"Audio routing is not running";
     const char *command = enabled ? "resume\n" : "pause\n";
     const size_t size = enabled ? 7 : 6;
     if (write(_input.fileHandleForWriting.fileDescriptor, command, size) != static_cast<ssize_t>(size)) {
@@ -399,7 +429,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
 - (void)setProcessingStrength:(NSString *)strength reply:(void (^)(NSString *))reply {
     dispatch_async(_queue, ^{ @autoreleasepool {
         if (![@[@"gentle", @"strong", @"mute"] containsObject:strength] || self->_switch ||
-            !self->_task.running || self->_stopRequested || self->_error) {
+            ![self canControlWorker] || self->_watchdog->waitingForSource()) {
             reply(@"Choose a processing strength while audio routing is running"); return;
         }
         if (NSString *error = processingConfigurationError(YES, strength)) {
@@ -424,7 +454,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
 - (void)setProcessingModel:(NSString *)model reply:(void (^)(NSString *))reply {
     dispatch_async(_queue, ^{ @autoreleasepool {
         if (![@[@"light", @"qwen-metal"] containsObject:model] || self->_switch ||
-            !self->_task.running || self->_stopRequested || self->_error) {
+            ![self canControlWorker] || self->_watchdog->waitingForSource()) {
             reply(@"Choose a model while audio routing is running"); return;
         }
 #ifndef HEARLO_QWEN_METAL
@@ -444,7 +474,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
 
 - (void)setEffectSamplingEnabled:(BOOL)enabled reply:(void (^)(NSString *))reply {
     dispatch_async(_queue, ^{ @autoreleasepool {
-        if (!self->_task.running || self->_stopRequested || self->_error || self->_switch ||
+        if (![self canControlWorker] || self->_switch ||
             (enabled && ![self->_phase isEqual:@"running"])) {
             reply(@"请先接入应用，再开始效果采样。"); return;
         }
@@ -467,7 +497,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
 
 - (void)markEffectSampleWithReply:(void (^)(NSString *))reply {
     dispatch_async(_queue, ^{ @autoreleasepool {
-        if (!self->_task.running || self->_stopRequested || self->_error ||
+        if (![self canControlWorker] ||
             ![self->_effectSample[@"state"] isEqual:@"capturing"]) {
             reply(@"请先开启诊断录音。");return;
         }
@@ -479,7 +509,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
 }
 
 - (void)pauseForControllerLoss {
-    if (_task.running && !_stopRequested && !_error &&
+    if ([self canControlWorker] &&
         [@[@"preparing",@"capturing",@"ending"] containsObject:_effectSample[@"state"] ?: NSNull.null])
         (void)write(_input.fileHandleForWriting.fileDescriptor,"finish\n",7);
     _controllerDeadline = 0;
@@ -487,7 +517,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
     else _switch.processing = NO;
     _recovery.cancel();
     _processing = NO;
-    if (_task.running && !_stopRequested && !_error) [self writeProcessing:NO];
+    if ([self canControlWorker]) [self writeProcessing:NO];
 }
 
 - (void)expireControllerLease {
@@ -528,19 +558,34 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
     const auto receivedAtUs = hearlo::continuousMicroseconds();
     event = sourceActivityAtReceipt(event, receivedAtUs);
     const auto parsed = parseEvent(event);
-    _watchdog->observe(parsed, now());
+    const auto receivedAt = now();
+    if (_watchdog->expired(receivedAt)) {
+        [self callbackDeadlineExpired];
+        return;
+    }
+    _watchdog->observe(parsed, receivedAt);
     if (parsed.kind == hearlo::WorkerEventKind::controlStage) {
         // Stage notifications never replace the audio snapshot or renew its deadline.
         _controlStage = @{@"stage":event[@"stage"], @"stream_epoch":@(parsed.epoch)};
     } else if (parsed.kind == hearlo::WorkerEventKind::membership) {
         _waiting = number(event, @"waiting_for_source") != 0;
+    } else if (parsed.kind == hearlo::WorkerEventKind::sourceObserved) {
+        _latest = event;
+        _latestAtUs = receivedAtUs;
+        if (!_stopRequested && parsed.sourcePlaying) _phase = @"starting";
+        if (!_stopRequested && !parsed.sourcePlaying) _phase = @"waiting_for_source";
     } else if (parsed.kind == hearlo::WorkerEventKind::progress) {
         if (_switch && _switch.phase >= StartingOutput && now() >= _switch.deadline) {
             [self failWorker:@"Output switch deadline expired"];
             return;
         }
         const auto nonzero = number(event, @"nonzero_input_frames");
-        if (nonzero > _nonzeroFrames) _lastAudio = now();
+        if (nonzero > _nonzeroFrames) {
+            _lastAudio = now();
+            // A later stop may recover once as well, after live audio resumes.
+            if (_idleRecovery == IdleRecovery::attempted && parsed.sourcePlaying)
+                _idleRecovery = IdleRecovery::available;
+        }
         _nonzeroFrames = nonzero;
         _latest = event;
         _latestAtUs = receivedAtUs;
@@ -565,7 +610,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
             _recovery.observe(number(detector, @"applied_control_revision"),
                 [detector[@"state"] isEqual:@"failed"],
                 [detector[@"state"] isEqual:@"ready"] || [detector[@"state"] isEqual:@"idle"], now());
-    } else if (parsed.kind == hearlo::WorkerEventKind::finished) {
+    } else if (parsed.kind == hearlo::WorkerEventKind::finished || parsed.kind == hearlo::WorkerEventKind::prepared) {
         _latest = event;
         _latestAtUs = receivedAtUs;
     } else if (parsed.kind == hearlo::WorkerEventKind::rebuilt) {
@@ -577,7 +622,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
 }
 
 - (void)readWorker {
-    if (!_task || !_output || !_watchdog || _outputEnded) return;
+    if (!_task || !_output || !_watchdog || _outputEnded || _idleRecovery == IdleRecovery::releasingWorker) return;
     char bytes[8192];
     const auto count = read(_output.fileHandleForReading.fileDescriptor, bytes, sizeof(bytes));
     if (count < 0 && (errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR)) return;
@@ -600,7 +645,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
             NSDictionary *event = [NSJSONSerialization JSONObjectWithData:line options:0 error:nil];
             if (![event isKindOfClass:NSDictionary.class]) throw std::runtime_error("Malformed audio worker event");
             [self consumeEvent:event];
-            if (_error) break;
+            if (_error || _idleRecovery == IdleRecovery::releasingWorker) break;
         }
     } catch (const std::exception& error) {
         [self failWorker:@(error.what())];
@@ -611,10 +656,15 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
     if (task != _task) return;
     if (task.terminationReason == NSTaskTerminationReasonExit &&
         task.terminationStatus == hearlo::ControlHeartbeat::exitStatus &&
-        (!_error || [_error isEqual:@"Audio callback progress deadline expired"]))
+        (!_error || [_error isEqual:@"Audio callback progress deadline expired"])) {
+        [self failWorker:@"Audio supervisor heartbeat expired"];
         _error = @"Audio supervisor heartbeat expired";
+    }
     // Drain the last bounded diagnostics block before closing the read end.
     if (!_error && !_outputEnded) [self readWorker];
+    const bool retryIdleRoute = _idleRecovery == IdleRecovery::releasingWorker && !_stopRequested && !_error;
+    const bool retryProcessing = _processing;
+    if (_idleRecovery == IdleRecovery::releasingWorker) _idleRecovery = IdleRecovery::attempted;
     if ([@[@"preparing",@"capturing",@"ending",@"saving"] containsObject:_effectSample[@"state"] ?: NSNull.null])
     {
         NSMutableDictionary *sample=[_effectSample mutableCopy];
@@ -624,7 +674,8 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
     else if (!_outputEnded) [_output.fileHandleForReading closeFile];
     if (_timer) { dispatch_source_cancel(_timer); _timer = nil; }
     [_input.fileHandleForWriting closeFile];
-    if (!_stopRequested && !_error) _error = [NSString stringWithFormat:@"Audio worker exited unexpectedly (%d)", task.terminationStatus];
+    if (!retryIdleRoute && !_stopRequested && !_error)
+        _error = [NSString stringWithFormat:@"Audio worker exited unexpectedly (%d)", task.terminationStatus];
     _phase = _error ? @"failed" : @"stopped";
     _processing = NO;
     _recovery.cancel();
@@ -634,11 +685,17 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
         void (^reply)(NSString *) = _stopReply;
         _stopReply = nil;
         reply(_error);
+    } else if (retryIdleRoute) {
+        if (NSString *error = [self startWorker:_application outputUID:_outputUID
+                                processingEnabled:retryProcessing attempts:_recovery.attempts() waitForSource:YES]) {
+            _error = error;
+            _phase = @"failed";
+        }
     } else if (_switch) {
         if (!_switch.automatic && _switch.phase == StartingOutput && now() < _switch.deadline) {
             _switch.phase = RestoringOutput;
             NSString *error = [self startWorker:_application outputUID:_switch.originalUID
-                processingEnabled:_switch.processing attempts:_switch.attempts];
+                processingEnabled:_switch.processing attempts:_switch.attempts waitForSource:NO];
             if (error && !_task) { _switch = nil; _notice = @"输出切换及恢复失败，声音接入已停止。"; }
         } else {
             const BOOL automatic = _switch.automatic;
@@ -684,7 +741,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
             operation.targetUID = target;
             operation.phase = StartingOutput;
             operation.deadline = now() + 2;
-            NSString *startError = [self startWorker:self->_application outputUID:target processingEnabled:NO attempts:operation.attempts];
+            NSString *startError = [self startWorker:self->_application outputUID:target processingEnabled:NO attempts:operation.attempts waitForSource:NO];
             if (startError && !self->_task) {
                 self->_switch = nil;
                 self->_notice = @"备用输出未能恢复，声音接入已停止。请重新选择输出。";
@@ -737,11 +794,11 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
                     }
                     operation.phase = StartingOutput;
                     NSString *startError = [self startWorker:self->_application outputUID:operation.targetUID
-                        processingEnabled:operation.processing attempts:operation.attempts];
+                        processingEnabled:operation.processing attempts:operation.attempts waitForSource:NO];
                     if (startError && !self->_task) {
                         operation.phase = RestoringOutput;
                         NSString *restoreError = [self startWorker:self->_application outputUID:operation.originalUID
-                            processingEnabled:operation.processing attempts:operation.attempts];
+                            processingEnabled:operation.processing attempts:operation.attempts waitForSource:NO];
                         if (restoreError && !self->_task) {
                             self->_switch = nil;
                             self->_notice = @"输出切换及恢复失败，声音接入已停止。";
@@ -775,9 +832,11 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
         self->_strength = [strength copy];
         self->_restoreAttempted = YES;
         self->_fallbackAttempted = NO;
+        self->_idleRecovery = IdleRecovery::available;
+        self->_idleRecoveryAttempts = 0;
         self->_notice = nil;
         self->_controllerDeadline = enabled ? now() + controllerLeaseSeconds : 0;
-        NSString *error = [self startWorker:applicationPath outputUID:outputUID processingEnabled:enabled attempts:0];
+        NSString *error = [self startWorker:applicationPath outputUID:outputUID processingEnabled:enabled attempts:0 waitForSource:NO];
         if (error) self->_controllerDeadline = 0;
         if (!error) self->_preferredOutputUID = [outputUID copy];
         reply(error);
@@ -786,7 +845,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
 
 // Called only on the supervision queue, after the preceding worker has exited.
 - (NSString *)startWorker:(NSString *)applicationPath outputUID:(NSString *)outputUID
-       processingEnabled:(BOOL)enabled attempts:(uint32_t)attempts {
+       processingEnabled:(BOOL)enabled attempts:(uint32_t)attempts waitForSource:(BOOL)waitForSource {
     [self expireControllerLease];
     if (!_controllerDeadline) enabled = NO;
     if (!enabled) _controllerDeadline = 0;
@@ -815,6 +874,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
         @"--processing-strength", _strength, @"--detector-model", _model,
         @"--processing-enabled", enabled ? @"1" : @"0", @"--owner-pid", [@(getpid()) stringValue]];
     if (_routeLockURL) task.arguments = [task.arguments arrayByAddingObjectsFromArray:@[@"--route-lock", _routeLockURL.path]];
+    if (waitForSource) task.arguments = [task.arguments arrayByAddingObjectsFromArray:@[@"--wait-for-source", @"1"]];
     task.standardInput = _input; task.standardOutput = _output;
     task.standardError = NSFileHandle.fileHandleWithNullDevice;
     __weak HearloBridgeController *weakSelf = self;
@@ -830,7 +890,7 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
     }
     _task = task;
     _nextHeartbeat = now();
-    _watchdog.emplace(now(), 2);
+    _watchdog.emplace(now(), 2, waitForSource);
     const int input = _input.fileHandleForWriting.fileDescriptor;
     const int output = _output.fileHandleForReading.fileDescriptor;
     if (fcntl(input, F_SETFL, fcntl(input, F_GETFL) | O_NONBLOCK) < 0 ||
@@ -850,17 +910,22 @@ typedef NS_ENUM(NSUInteger, OutputSwitchPhase) { CheckingOutput, ReleasingOutput
     dispatch_source_set_event_handler(_timer, ^{ @autoreleasepool {
         HearloBridgeController *controller = weakSelf;
         if (!controller || controller->_task != task || controller->_error) return;
+        if (controller->_idleRecovery == IdleRecovery::releasingWorker) {
+            if (now() >= controller->_stopDeadline) [controller failWorker:@"Audio callback progress deadline expired"];
+            return;
+        }
         [controller expireControllerLease];
         if (controller->_error) return;
         if (controller->_switch && controller->_switch.phase >= ReleasingOutput && now() >= controller->_switch.deadline)
             [controller failWorker:@"Output switch deadline expired"];
         else if (controller->_watchdog->expired(now()) || (controller->_stopRequested && now() >= controller->_stopDeadline))
-            [controller failWorker:@"Audio callback progress deadline expired"];
+            [controller callbackDeadlineExpired];
         else if (!controller->_stopRequested && controller->_watchdog->phase() == hearlo::WorkerPhase::running &&
                  controller->_recovery.due(now())) {
             if (![controller writeProcessing:YES]) controller->_recovery.sent(controller->_controlRevision);
         }
-        if (!controller->_error && !controller->_stopRequested && now() >= controller->_nextHeartbeat) {
+        if (!controller->_error && !controller->_stopRequested && controller->_idleRecovery != IdleRecovery::releasingWorker &&
+            now() >= controller->_nextHeartbeat) {
             controller->_nextHeartbeat = now() + .1;
             if (write(controller->_input.fileHandleForWriting.fileDescriptor, "ping\n", 5) != 5)
                 [controller failWorker:@"Processing control pipe is unavailable"];

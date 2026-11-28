@@ -1,0 +1,18 @@
+{
+  "build": 35,
+  "version": "0.2.0",
+  "namespace": "com.gravtice.hearlo",
+  "signing_team": "2DD2PWDD7Y",
+  "signed_code_objects": 9,
+  "size_bytes": 402907623,
+  "sha256": "64d540262d7ce92890577cc53cf5f8bf100fe94081cd080127dfbf28ef8785f5",
+  "ctest_passed": 52,
+  "disk_image_verified": true,
+  "mounted_payload_matches_build": true,
+  "model_payloads_and_icon_match_build34": true,
+  "feishu_airpods_live_tested": false,
+  "notarized": false,
+  "package": "dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b35-Gravtice.dmg",
+  "profile_check": "PASS: delivered source lock, native parameters, 16 profiles, 48 model files verified",
+  "checkout_profile_check": "PASS: delivered source lock, native parameters, 16 profiles, 0 model files verified\nModel payloads not checked; use --artifacts with Inbox mounted. No audio or training executed."
+}

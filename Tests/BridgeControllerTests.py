@@ -18,16 +18,24 @@ def fake_worker():
     options = dict(zip(args[1::2], args[2::2]))
     assert options["--seconds"] == "0"
     assert options["--control-stdin"] == "1"
-    assert options["--processing-enabled"] == "0"
+    scenario = os.environ["HEARLO_TEST_WORKER_SCENARIO"]
+    recovering_idle = scenario in ("source_idle_recovery", "source_idle_recovery_stop")
+    recovery_marker = Path(os.environ["HEARLO_TEST_STAGE_MARKER"]) if recovering_idle else None
+    recovery_count = int(recovery_marker.read_text()) if recovering_idle and recovery_marker.exists() else 0
+    is_replacement = recovery_count > 0
+    assert options["--processing-enabled"] == ("1" if is_replacement else "0")
     model = options.get("--detector-model", "light")
     strength = options["--processing-strength"]
     assert strength == "strong"
     assert int(options["--owner-pid"]) == os.getppid()
-    scenario = os.environ["HEARLO_TEST_WORKER_SCENARIO"]
     epoch = 1
 
     def emit(event, **fields):
         print(json.dumps(dict(event=event, stream_epoch=epoch, **fields)), flush=True)
+
+    def source_activity(playing):
+        return dict(state="playing" if playing else "idle", selected_processes=3, playing_processes=int(playing),
+                    observed_at_continuous_us=time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW) // 1000 - 122616)
 
     def finish(*_):
         emit("finished")
@@ -48,6 +56,23 @@ def fake_worker():
             emit("control_stage", stage="app_discovery")
             time.sleep(.05)
     else:
+        if options.get("--wait-for-source") == "1":
+            assert is_replacement or scenario == "source_idle_hang"
+            signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+            for tick in range(120 if scenario == "source_idle_recovery_stop" else 18):
+                if scenario == "source_idle_hang":
+                    emit("source_observed", source_activity=source_activity(False))
+                else:
+                    emit("source_observed", source_activity={"state": "unknown"}, source_scan_pending_ms=tick * 80)
+                if scenario == "source_idle_hang":
+                    time.sleep(10)
+                time.sleep(.08)
+            emit("source_observed", source_activity=source_activity(True))
+            signal.signal(signal.SIGTERM, finish)
+        elif is_replacement:
+            # Build 36 immediately activates the empty route and never reaches started.
+            emit("route_prepared")
+            time.sleep(10)
         if scenario == "stage_normal":
             emit("control_stage", stage="app_discovery")
             emit("control_stage", stage="tap_update")
@@ -75,7 +100,7 @@ def fake_worker():
                 emit("control_stage", stage="app_discovery")
         frames = requests = accepted = 0
         revision = 1
-        enabled = False
+        enabled = options["--processing-enabled"] == "1"
         sample_id = None
         source_idle_at = None
         while True:
@@ -126,7 +151,12 @@ def fake_worker():
                 emit("started")
             source_fields = {}
             source_stalled = False
-            if scenario.startswith("source_") and (frames >= 60000 or scenario in ("source_idle_start", "source_idle_stop")):
+            simulate_gap = False
+            if recovering_idle:
+                simulate_gap = recovery_count < 2 and frames >= (60000, 120000)[recovery_count]
+                source_stalled = simulate_gap
+                source_fields["source_activity"] = source_activity(not source_stalled)
+            elif scenario.startswith("source_") and (frames >= 60000 or scenario in ("source_idle_start", "source_idle_stop")):
                 if source_idle_at is None:
                     source_idle_at = time.monotonic()
                 elapsed = time.monotonic() - source_idle_at
@@ -146,6 +176,8 @@ def fake_worker():
                     activity = {"state": "unknown"}
                     source_fields["source_membership_backlogged"] = True
                 source_fields["source_activity"] = activity
+            if simulate_gap:
+                recovery_marker.write_text(str(recovery_count + 1))
             if scenario != "static_callbacks" and not source_stalled:
                 frames += 4800
             if enabled:
@@ -156,6 +188,8 @@ def fake_worker():
                  analysis={"detector": {"state": "ready" if enabled else "disabled", "requests": requests,
                                          "applied_model": model, "applied_control_revision": revision, "applied_strength": strength}},
                  playback={"detection": {"accepted": accepted}})
+            if simulate_gap:
+                time.sleep(10)
     time.sleep(10)
 
 
@@ -180,18 +214,24 @@ def main():
             mode = ("hang_worker" if scenario == "stage_restart" else
                     "normal" if scenario in ("stage_normal", "stage_rebuild") else
                     "source_idle_resume" if scenario == "source_exit_backlog" else
-                    scenario if scenario in ("normal", "strength", "sampling", "model_switch", "hang_worker", "controller_lease", "controller_lease_failure", "launch_failure", "source_idle_resume", "source_idle_start", "source_idle_stop") else "expect_failure")
+                    scenario if scenario in ("normal", "strength", "sampling", "model_switch", "hang_worker", "controller_lease", "controller_lease_failure", "launch_failure", "source_idle_resume", "source_idle_start", "source_idle_stop", "source_idle_recovery", "source_idle_recovery_stop") else "expect_failure")
             started = time.monotonic()
             worker_path = root / "missing-worker" if scenario == "launch_failure" else worker
             completed = subprocess.run([probe, str(worker_path), str(app), mode, str(root / "controls.log")], capture_output=True,
                 text=True, timeout=25 if scenario == "controller_lease" else 15, env=dict(os.environ, HEARLO_TEST_WORKER_SCENARIO=scenario,
                     HEARLO_TEST_CONTROL_LOG=str(root / "controls.log"),
-                    HEARLO_TEST_STAGE_MARKER=str(root / "stage-marker")))
+                    HEARLO_TEST_STAGE_MARKER=str(root / f"stage-marker-{scenario}")))
             report = json.loads(completed.stdout)
             assert completed.returncode == 0 and report["status"] == "passed", (scenario, report, completed.stderr)
             if scenario == "source_exit_backlog":
                 assert any(entry["state"]["probe"].get("source_membership_backlogged") for entry in report["trace"]), report
                 assert report["idle"]["worker_pid"] == report["resumed"]["worker_pid"], report
+            if scenario == "source_idle_recovery":
+                assert report["resumed"]["idle_recovery_attempts"] == 2, report
+                assert all(entry["state"]["phase"] != "failed" for entry in report["trace"]), report
+            if scenario == "source_idle_recovery_stop":
+                assert report["stopped"]["idle_recovery_attempts"] == 1, report
+                assert all(entry["state"]["phase"] != "failed" for entry in report["trace"]), report
             expected_error = {"malformed": "Malformed audio worker event",
                 "overlong": "Audio worker event exceeded its size limit",
                 "wrong_epoch": "Audio worker reported an unexpected stream epoch",
@@ -210,6 +250,10 @@ def main():
                 expected_error = "Invalid audio callback progress"
             if expected_error:
                 assert report["failure"]["error"] == expected_error, (scenario, report["failure"])
+            if scenario == "source_idle_hang":
+                assert report["failure"]["idle_recovery_attempts"] == 1, report
+            if scenario in ("source_idle_stale", "source_idle_delayed", "source_playing_stall"):
+                assert report["failure"]["idle_recovery_attempts"] == 0, report
             if scenario == "source_idle_delayed":
                 assert all(entry["state"]["phase"] != "running" for entry in report["trace"]), report
                 failure = report["failure"]

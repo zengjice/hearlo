@@ -1,0 +1,16 @@
+{
+  "build": 33,
+  "package": "dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b33-Gravtice.dmg",
+  "size_bytes": 402906198,
+  "sha256": "c0ecb13d9eb87b0d03ecd09d0563539d91a5e8d1bae7c161c10799a08121fed1",
+  "namespace": "com.gravtice.hearlo",
+  "team": "2DD2PWDD7Y",
+  "readonly_image_matches_signed_app": true,
+  "model_payloads_and_icon_match_build32": true,
+  "app_build_script_test_passed": true,
+  "default_content_height_points": 840,
+  "window_visual_retest": false,
+  "profile_check": "PASS: delivered source lock, native parameters, 14 profiles, 42 model files verified",
+  "checkout_profile_check": "PASS: delivered source lock, native parameters, 14 profiles, 0 model files verified\nModel payloads not checked; use --artifacts with Inbox mounted. No audio or training executed.",
+  "actual_feishu_exit_tested": false
+}

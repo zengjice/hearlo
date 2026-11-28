@@ -417,6 +417,41 @@ int main(int argc, char **argv) {
                                 [s[@"worker_pid"] intValue] == worker &&
                                 [s[@"probe"][@"frames"] unsignedLongLongValue] > frames + 48000;
                         });
+                    } else if ([scenario hasPrefix:@"source_idle_recovery"]) {
+                        const bool stopWhileWaiting = [scenario isEqual:@"source_idle_recovery_stop"];
+                        require(!action(^(ErrorReply reply) { [controller setProcessingEnabled:YES reply:reply]; }),
+                                "Prepare processing before automatic idle recovery");
+                        int activeWorker = worker;
+                        for (int attempt = 1; attempt <= 2; ++attempt) {
+                            wait(controller, trace, [activeWorker](NSDictionary* s) {
+                                return [s[@"waiting_for_source"] boolValue] && [s[@"worker_pid"] intValue] == activeWorker &&
+                                    [s[@"probe"][@"source_activity"][@"state"] isEqual:@"idle"];
+                            });
+                            auto regained = wait(controller, trace, [activeWorker](NSDictionary* s) {
+                                return [s[@"phase"] isEqual:@"waiting_for_source"] && [s[@"waiting_for_source"] boolValue] &&
+                                    [s[@"worker_pid"] intValue] != activeWorker && [s[@"worker_pid"] intValue] > 0;
+                            });
+                            require(kill(activeWorker, 0) != 0 && errno == ESRCH,
+                                    "The replaced Tap worker must have exited before the new route");
+                            require(regained[@"error"] == NSNull.null && [regained[@"processing_requested"] boolValue] &&
+                                    [regained[@"idle_recovery_attempts"] intValue] == attempt,
+                                    "Recover once per confirmed playback stop and preserve the requested mode");
+                            activeWorker = [regained[@"worker_pid"] intValue];
+                            std::this_thread::sleep_for(std::chrono::milliseconds(650));
+                            const auto waiting = state(controller);
+                            require([waiting[@"phase"] isEqual:@"waiting_for_source"] &&
+                                    [waiting[@"probe"][@"event"] isEqual:@"source_observed"] &&
+                                    ![waiting[@"has_audio"] boolValue] && [waiting[@"worker_pid"] intValue] == activeWorker,
+                                    "Idle recovery must wait past the activation deadline without starting audio I/O");
+                            if (stopWhileWaiting) {
+                                stop(controller);
+                                report[@"stopped"] = state(controller);
+                                break;
+                            }
+                            report[@"resumed"] = wait(controller, trace, [activeWorker](NSDictionary *s) {
+                                return healthy(s) && ![s[@"waiting_for_source"] boolValue] && [s[@"worker_pid"] intValue] == activeWorker;
+                            });
+                        }
                     } else if ([scenario isEqual:@"model_switch"]) {
                         require(!action(^(ErrorReply reply) { [controller setProcessingModel:@"qwen-metal" reply:reply]; }), "Qwen selection rejected");
                         auto qwen = wait(controller, trace, [](NSDictionary *s) {

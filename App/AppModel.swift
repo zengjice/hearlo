@@ -197,7 +197,9 @@ final class AppModel {
 
     deinit { polling?.cancel() }
 
-    var routeActive: Bool { state.map { $0.switching || ["restoring", "starting", "running", "stopping"].contains($0.phase) } ?? false }
+    var routeActive: Bool { state.map {
+        $0.switching || ["restoring", "starting", "waiting_for_source", "running", "stopping", "reconnecting"].contains($0.phase)
+    } ?? false }
     var processingMode: ProcessingMode {
         let enabled = routeActive ? state?.processingRequested == true : experimentalProcessing
         guard enabled else { return .off }
@@ -237,6 +239,7 @@ final class AppModel {
         if state.phase == "failed" { return "声音接入已停止" }
         if state.phase == "stopping" { return "正在恢复直接播放" }
         if state.phase == "restoring" { return "正在恢复原声连接" }
+        if state.phase == "waiting_for_source" { return "等待应用播放" }
         if state.phase == "starting" { return "正在连接声音" }
         if state.phase == "stopped" { return "尚未接入声音" }
         let hasAudio = !state.waitingForSource && state.hasAudio

@@ -341,9 +341,11 @@ struct AppSourceObservation {
     NSDictionary* activity = nil;
     uint64_t observedAtUs = 0;
 
+    bool fresh(uint64_t nowUs) const {
+        return observedAtUs && nowUs >= observedAtUs && nowUs - observedAtUs <= hearlo::maximumSourceObservationAgeUs;
+    }
     bool idle(uint64_t nowUs) const {
-        return [activity[@"state"] isEqual:@"idle"] && nowUs >= observedAtUs &&
-            nowUs - observedAtUs <= hearlo::maximumSourceObservationAgeUs;
+        return [activity[@"state"] isEqual:@"idle"] && fresh(nowUs);
     }
     void update(const AppSourceObservation& next) {
         if (next.observedAtUs >= observedAtUs) *this = next;
@@ -427,8 +429,12 @@ NSDictionary* appSourceActivity(NSDictionary* selection) {
     NSUInteger playing = 0;
     for (NSDictionary* process in selection[@"processes"])
         if ([process[@"playing"] boolValue]) ++playing;
-    return @{@"state":playing ? @"playing" : [selection[@"unresolved_pids"] count] ? @"unknown" : @"idle",
-        @"selected_processes":@([selection[@"processes"] count]), @"playing_processes":@(playing)};
+    NSNumber* unresolvedPlaying = selection[@"unresolved_playing_processes"];
+    const auto unresolved = [selection[@"unresolved_pids"] count];
+    const auto possiblyPlaying = unresolvedPlaying ? unresolvedPlaying.unsignedIntegerValue : unresolved;
+    return @{@"state":playing ? @"playing" : possiblyPlaying ? @"unknown" : @"idle",
+        @"selected_processes":@([selection[@"processes"] count]), @"playing_processes":@(playing),
+        @"unresolved_processes":@(unresolved), @"unresolved_playing_processes":@(possiblyPlaying)};
 }
 
 NSDictionary* sourceActivity(NSDictionary* observation, uint64_t observedAtUs) {
@@ -443,6 +449,7 @@ NSDictionary* appProcesses(NSBundle* app, bool revalidate, hearlo::ProcessExclus
     NSString* prefix = [app.bundlePath stringByAppendingString:@"/Contents/"];
     NSMutableArray* values = [NSMutableArray array];
     NSMutableArray* unresolved = [NSMutableArray array];
+    NSUInteger unresolvedPlaying = 0;
     const auto objects = list<AudioObjectID>(kAudioObjectSystemObject, kAudioHardwarePropertyProcessObjectList,
                                             kAudioObjectPropertyScopeGlobal, cancelled);
     if (cancelled && cancelled->load()) return nil;
@@ -458,7 +465,12 @@ NSDictionary* appProcesses(NSBundle* app, bool revalidate, hearlo::ProcessExclus
             auto watch = exclusions ? exclusions->watch(pid) : nullptr;
             NSString* executable = processExecutable(pid);
             if (cancelled && cancelled->load()) return nil;
-            if (!executable) { [unresolved addObject:details[@"pid"]]; continue; }
+            const bool wasPlaying = [details[@"playing"] boolValue];
+            if (!executable) {
+                [unresolved addObject:details[@"pid"]];
+                unresolvedPlaying += wasPlaying;
+                continue;
+            }
             if (![executable hasPrefix:prefix]) {
                 if (exclusions) exclusions->remember(process, pid, executable.fileSystemRepresentation, std::move(watch), [&] {
                     return [processExecutable(pid) isEqualToString:executable];
@@ -469,7 +481,11 @@ NSDictionary* appProcesses(NSBundle* app, bool revalidate, hearlo::ProcessExclus
             NSDictionary* selectedDetails = details;
             if (revalidate) {
                 lifetime = std::make_unique<hearlo::ProcessExclusionCache::Watch>(pid);
-                if (!lifetime->unchanged()) { [unresolved addObject:details[@"pid"]]; continue; }
+                if (!lifetime->unchanged()) {
+                    [unresolved addObject:details[@"pid"]];
+                    unresolvedPlaying += wasPlaying;
+                    continue;
+                }
                 auto property = address(kAudioHardwarePropertyTranslatePIDToProcessObject);
                 AudioObjectID current = kAudioObjectUnknown;
                 UInt32 size = sizeof(current);
@@ -483,6 +499,7 @@ NSDictionary* appProcesses(NSBundle* app, bool revalidate, hearlo::ProcessExclus
                 if (status != noErr || current != process || !latest || [latest[@"pid"] intValue] != pid ||
                     !lifetime->unchanged() || ![processExecutable(pid) isEqualToString:executable] || !lifetime->unchanged()) {
                     [unresolved addObject:details[@"pid"]];
+                    unresolvedPlaying += wasPlaying || [latest[@"playing"] boolValue];
                     continue;
                 }
                 selectedDetails = latest;
@@ -497,7 +514,7 @@ NSDictionary* appProcesses(NSBundle* app, bool revalidate, hearlo::ProcessExclus
     }
     if (app) {
         return @{@"processes":values, @"app_path":app.bundlePath, @"app_bundle_id":app.bundleIdentifier,
-               @"unresolved_pids":unresolved, @"audio_started":@NO,
+               @"unresolved_pids":unresolved, @"unresolved_playing_processes":@(unresolvedPlaying), @"audio_started":@NO,
                @"selection":@"executable_within_selected_app", @"requires_revalidation":@(!revalidate)};
     }
     return @{@"processes":values};
@@ -505,6 +522,19 @@ NSDictionary* appProcesses(NSBundle* app, bool revalidate, hearlo::ProcessExclus
 
 void showProcesses(NSString* appPath) {
     emit(appProcesses(appPath ? appForPath(appPath) : nil, false));
+}
+
+bool requestAppDiscovery(NSBundle* app, AppDiscovery& discovery) {
+    return discovery.membership.request([app, exclusions = discovery.exclusions](const std::atomic_bool& cancelled) {
+        AppProcessDiscovery result;
+        // Include time spent in Core Audio when evaluating observation freshness.
+        result.source.observedAtUs = hearlo::continuousMicroseconds();
+        NSDictionary* selection = appProcesses(app, true, exclusions.get(), &result.candidates, &cancelled);
+        if (!selection) return result;
+        result.complete = [selection[@"unresolved_pids"] count] == 0;
+        result.source.activity = appSourceActivity(selection);
+        return result;
+    });
 }
 
 constexpr UInt32 maxFrames = 8192;
@@ -1019,18 +1049,6 @@ SegmentResult runSegment(const std::string& mode, NSString* uid, double seconds,
     AppSourceObservation source;
     SourceProgress sourceProgress;
     bool membershipBacklogged = false;
-    const auto requestDiscovery = [app, &discovery] {
-        return discovery.membership.request([app, exclusions = discovery.exclusions](const std::atomic_bool& cancelled) {
-            AppProcessDiscovery result;
-            // Age starts before the query: a slow Core Audio read cannot look fresh.
-            result.source.observedAtUs = hearlo::continuousMicroseconds();
-            NSDictionary* selection = appProcesses(app, true, exclusions.get(), &result.candidates, &cancelled);
-            if (!selection) return result;
-            result.complete = [selection[@"unresolved_pids"] count] == 0;
-            result.source.activity = appSourceActivity(selection);
-            return result;
-        });
-    };
     std::unique_ptr<Context> context;
     Session session;
     std::vector<AudioDeviceID> outputAggregates;
@@ -1092,7 +1110,7 @@ SegmentResult runSegment(const std::string& mode, NSString* uid, double seconds,
     if (app) {
         sourcesChanged.store(false);
         updateAppTap(session.tap, app, &selectedProcesses, epoch, candidates);
-        if (requestDiscovery()) nextDiscovery = SourceClock::now() + std::chrono::milliseconds(250);
+        if (requestAppDiscovery(app, discovery)) nextDiscovery = SourceClock::now() + std::chrono::milliseconds(250);
     }
     if (targetProcess && targetProcess->exited())
         throw std::runtime_error("Target process exited during route setup");
@@ -1218,7 +1236,7 @@ SegmentResult runSegment(const std::string& mode, NSString* uid, double seconds,
                 }
                 auto completed = discovery.membership.take();
                 if (changed || invalid) {
-                    membershipBacklogged = !requestDiscovery();
+                    membershipBacklogged = !requestAppDiscovery(app, discovery);
                     if (!membershipBacklogged) nextDiscovery = now + std::chrono::milliseconds(250);
                 }
                 if (completed) {
@@ -1251,7 +1269,7 @@ SegmentResult runSegment(const std::string& mode, NSString* uid, double seconds,
                     if (checked->error) std::rethrow_exception(checked->error);
                     source.update(*checked->value);
                 }
-                if (now >= nextDiscovery && requestDiscovery())
+                if (now >= nextDiscovery && requestAppDiscovery(app, discovery))
                     nextDiscovery = now + std::chrono::milliseconds(250);
                 const bool recheck = sourcePoll.recheckDue(now, context->frames.load(),
                                                            source.idle(hearlo::continuousMicroseconds()));
@@ -1323,12 +1341,53 @@ SegmentResult runSegment(const std::string& mode, NSString* uid, double seconds,
     return {};
 }
 
+// A recovery worker observes the selected app before opening a Tap or output device.
+bool waitForSelectedPlayback(NSBundle* app, SourceClock::time_point end, hearlo::ProcessExitWatch& owner,
+                             hearlo::ControlHeartbeat& heartbeat, hearlo::ProcessingControlInput& input,
+                             hearlo::ProcessingControl& control, AppDiscovery& discovery) {
+    heartbeat.arm();
+    SourceClock::time_point nextScan{}, nextReport{};
+    std::optional<SourceClock::time_point> scanStarted;
+    AppSourceObservation source;
+    while (!interrupted && !owner.exited() && SourceClock::now() < end) {
+        @autoreleasepool {
+            input.poll([&](hearlo::ProcessingCommand command) {
+                // While waiting, the Bridge only sends pings and a safety pause if the UI lease ends.
+                if (command == hearlo::ProcessingCommand::pause || command == hearlo::ProcessingCommand::disconnected)
+                    control.request(false);
+            });
+            if (auto completed = discovery.membership.take()) {
+                scanStarted.reset();
+                if (completed->error) std::rethrow_exception(completed->error);
+                source = completed->value->source;
+            }
+            if (interrupted || owner.exited()) return false;
+            const auto now = SourceClock::now();
+            const bool fresh = source.fresh(hearlo::continuousMicroseconds());
+            const bool playing = fresh && [source.activity[@"state"] isEqual:@"playing"];
+            if (!playing && !scanStarted && now >= nextScan && requestAppDiscovery(app, discovery)) {
+                scanStarted = now;
+                nextScan = now + std::chrono::milliseconds(250);
+            }
+            if (playing || now >= nextReport) {
+                const auto pendingMs = scanStarted ? std::chrono::duration_cast<std::chrono::milliseconds>(now - *scanStarted).count() : 0;
+                emit(@{@"event":@"source_observed", @"stream_epoch":@1, @"source_scan_pending_ms":@(pendingMs),
+                       @"source_activity":sourceActivity(fresh ? source.activity : nil, source.observedAtUs)});
+                if (playing) return true;
+                nextReport = now + std::chrono::milliseconds(100);
+            }
+            [[NSRunLoop currentRunLoop] runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.05]];
+            std::this_thread::sleep_until(now + std::chrono::milliseconds(50));
+        }
+    }
+    return false;
+}
+
 void run(const std::string& mode, NSString* uid, double seconds, pid_t pid, UInt32 delay, double metricsMilliseconds,
          bool analysisEnabled, UInt32 analysisStallMilliseconds, UInt32 playbackStallMilliseconds,
          UInt32 rebuilds, UInt32 rebuildAfterMilliseconds, bool workgroup, NSBundle* app, std::optional<float> threshold,
          bool controlStdin, bool initiallyEnabled, pid_t ownerPID, bool controlHeartbeat,
-         hearlo::ProcessingStrength strength, bool qwen) {
-    const AudioActivity activity;
+         hearlo::ProcessingStrength strength, bool qwen, bool waitForSource) {
     hearlo::ProcessingControl control(initiallyEnabled, strength, qwen);
     std::unique_ptr<hearlo::ControlHeartbeat> heartbeat;
     if (controlHeartbeat) heartbeat = std::make_unique<hearlo::ControlHeartbeat>();
@@ -1342,6 +1401,8 @@ void run(const std::string& mode, NSString* uid, double seconds, pid_t pid, UInt
     if (ownerPID) ownerProcess.emplace(ownerPID);
     uint64_t recoveryStartedAt = 0;
     AppDiscovery discovery;
+    if (waitForSource && !waitForSelectedPlayback(app, end, *ownerProcess, *heartbeat, *controlInput, control, discovery)) return;
+    const AudioActivity activity;
     for (uint64_t epoch = 1; ; ++epoch) {
         if (epoch > 1) discovery.invalidate();
         const double remaining = std::chrono::duration<double>(end - std::chrono::steady_clock::now()).count();
@@ -1442,6 +1503,7 @@ int main(int argc, char** argv) {
             double metricsMilliseconds = 0;
             bool analysisEnabled = false, workgroup = true;
             bool controlStdin = false, controlHeartbeat = false;
+            bool waitForSource = false;
             bool initiallyEnabled = true, initialEnabledSpecified = false;
             auto strength = hearlo::ProcessingStrength::strong;
             bool qwen = false;
@@ -1492,6 +1554,11 @@ int main(int argc, char** argv) {
                     if (value != "0" && value != "1") throw std::runtime_error("--control-heartbeat must be 0 or 1");
                     controlHeartbeat = value == "1";
                 }
+                else if (key == "--wait-for-source") {
+                    const std::string value = argv[i + 1];
+                    if (value != "1") throw std::runtime_error("--wait-for-source must be 1");
+                    waitForSource = true;
+                }
                 else if (key == "--processing-enabled") {
                     const std::string value = argv[i + 1];
                     if (value != "0" && value != "1") throw std::runtime_error("--processing-enabled must be 0 or 1");
@@ -1525,6 +1592,8 @@ int main(int argc, char** argv) {
                 throw std::runtime_error("Owner PID must identify the supervising parent of a controlled tap");
             if (controlHeartbeat && (!ownerPID || !controlStdin))
                 throw std::runtime_error("Control heartbeat requires a supervising parent and control input");
+            if (waitForSource && (!appPath || !controlHeartbeat))
+                throw std::runtime_error("Waiting for playback requires a supervised application tap");
             if (routeLockPath && (!ownerPID || !appPath || !routeLockPath.isAbsolutePath || routeLockPath.length > 4096))
                 throw std::runtime_error("Route ownership lock requires an absolute path and a supervised application tap");
             if (appPath && (mode != "tap" || pidSpecified))
@@ -1552,7 +1621,7 @@ int main(int argc, char** argv) {
             run(mode, uid, seconds, pid, static_cast<UInt32>(delay * 48), metricsMilliseconds,
                 analysisEnabled, static_cast<UInt32>(analysisStallMilliseconds), static_cast<UInt32>(playbackStallMilliseconds),
                 static_cast<UInt32>(rebuilds), static_cast<UInt32>(rebuildAfterMilliseconds), workgroup, app, acousticThreshold,
-                controlStdin, initiallyEnabled, static_cast<pid_t>(ownerPID), controlHeartbeat, strength, qwen);
+                controlStdin, initiallyEnabled, static_cast<pid_t>(ownerPID), controlHeartbeat, strength, qwen, waitForSource);
             return 0;
         } catch (const OutputUnavailable& error) {
             emit(@{@"event":@"error", @"code":@"output_unavailable", @"message":@(error.what())});

@@ -1,5 +1,17 @@
 # Hearlo v0.2 S3：配置与分发
 
+2026-11-26 Build38 已交付。异机 Build37 诊断显示恢复进程在首个音源观测之前因心跳超时退出。原生回归注入 1.5 秒 Core Audio 查询，在旧代码复现退出码 75。等待恢复时，音源查询在独立队列运行。等待进程持续收发心跳，可接受暂停和停止，只有有效的播放观测才能触发接入。查询较慢时界面显示「正在确认应用播放状态」；诊断记录查询已等待时长和超时所处阶段。53 项 CTest、Developer ID 签名及只读 DMG 核验通过，模型与图标和 Build37 的摘要一致。飞书配 AirPods 的退会和重新播放待实机复测。包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b38-Gravtice.dmg`，SHA256 `d738724a45bfb0af27bd0f6bd94ec38735e3246e1ce20b47134a6dc69b213bc0`。核验见 [Build38 记录](../../build/reports/standby-heartbeat-build38/verification.json)。
+
+2026-11-25 Build37 已交付。异机 Build36 诊断确认已重试一次，新路由准备完成后在 AudioDeviceStart 阶段超时，回调仍是零帧。恢复进程先观察选中的应用，界面显示「等待应用播放」。确认恢复播放后才启动音频设备，等待期间可以手动停止，播放中的回调时限保持 500 毫秒。本机原生探针确认等待时不打开音频设备、可正常停止，并能在测试应用开始静音播放后发起接入。受控测试覆盖两轮恢复、等待中停止、监测中断和播放中回调中断。52 项 CTest、Developer ID 签名及只读 DMG 核验通过，模型与图标和 Build36 的摘要一致。飞书配 AirPods 的会议结束场景待实机复测。包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b37-Gravtice.dmg`，SHA256 `e7227498fce9de09ed2d8d469cff9ba1b1cea5cfd69908282cc461db038a45f6`。核验见 [Build37 记录](../../build/reports/deferred-idle-recovery-build37/verification.json)。
+
+2026-11-25 Build36 已交付。异机 Build35 诊断确认飞书的 3 个音频进程均已停播，随后后台超过 500 毫秒没有新进度报告，接入因此断开。Build36 在同一轮已确认停播后自动重建接入一次。确认音频恢复后，下次停播可以再次恢复。受控测试覆盖连续两轮停播与恢复、持续不上报，以及播放中失去回调。诊断新增 `idle_recovery_attempts`。52 项 CTest、Developer ID 签名及只读 DMG 核验通过，模型与图标和 Build35 的摘要一致。飞书配 AirPods 的会议结束场景待实机复测。包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b36-Gravtice.dmg`，SHA256 `7b0b17a569c2a3d29f8f03a70efcd4d975133e031d0706bd0b6e7345a1ec21c8`。核验见 [Build36 记录](../../build/reports/idle-recovery-build36/verification.json)。
+
+2026-11-25 Build35 已交付。Core Audio 已确认停播时，暂未复核身份的进程不再触发回调超时误报。接入保持等待，应用再次播放时自动恢复处理。诊断导出增加待复核进程及其中正在输出的数量。52 项 CTest、Developer ID 签名和只读 DMG 核验通过，包内模型与 Build34 的摘要一致。飞书配 AirPods 的会议结束场景待实机复测。包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b35-Gravtice.dmg`，SHA256 `64d540262d7ce92890577cc53cf5f8bf100fe94081cd080127dfbf28ef8785f5`。核验见 [Build35 记录](../../build/reports/idle-output-build35/verification.json)。
+
+2026-11-18 Build34已交付。主窗口和菜单栏面板在「工程试用」旁显示 `0.2.0 · Build 34`，版本和构建号取自应用包。Mac构建、打包脚本检查、签名、只读DMG和版本元数据核验通过。包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b34-Gravtice.dmg`，SHA256 `6dcecfef388a925af74510e8c1d84face02c6203de61106e6a246b7146d95ce6`，核验 `build/reports/visible-version-build34/verification.json`。
+
+2026-11-18 Build33已交付。主窗口默认内容高度由960点收紧为840点，减少底部留白。小屏幕或展开诊断内容时可滚动。Mac构建、打包脚本检查、签名、只读DMG和模型载荷核验通过。包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b33-Gravtice.dmg`，SHA256 `c0ecb13d9eb87b0d03ecd09d0563539d91a5e8d1bae7c161c10799a08121fed1`，核验 `build/reports/compact-window-build33/verification.json`。
+
 2026-11-18 Build32已交付。Build31复审的1项P1和1项P2均已处理。完整扫描和已选进程复查在每次Core Audio属性读取前检查取消标志。模拟在PID及播放状态读取中取消后，原生回归确认不再发起后续读取。Worker、Bridge和界面统一用计入系统休眠的CLOCK_MONOTONIC_RAW计算观测及快照年龄。模拟休眠一小时后，原观测过期，导出的当前和历史快照均计入休眠时长。14组相关CTest、Raw10后台、参数校验、当前团队签名和只读DMG均通过。休眠唤醒、飞书退出视频和物理输出切换待实机复测。包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b32-Gravtice.dmg`，SHA256 `459ec441d5f4b4b5c858600647748a1cf38db914bb402c49cbca26eda441477c`，核验 `build/reports/source-idle-review-build32/verification.json`。
 
 2026-11-18 Build31已交付。Build30复审的1项P1和1项P2均已处理。作废扫描在系统调用之间主动退出。两条仍未退出的扫描占满名额时，已确认接入的路由可短暂等待最新结果。普通回调期限500ms，扫描积压最多额外200ms，须有持续进度报告且上限不滚动。连续两次变更和原连接恢复的回归通过。界面和诊断用系统单调时钟计入Bridge回复耗时，360ms观测再延迟109ms后判为过期。14组相关CTest、Raw10后台、参数校验、当前团队签名和只读DMG均通过。飞书退出视频和物理输出切换待实机复测。包 `dist/Hearlo-0.2.0-Dual-Model-GPU-Trial-b31-Gravtice.dmg`，SHA256 `a64eb681a088fc29bc5fa9309078d9595e189a2185eea3c15a0b5a6af71c8288`，核验 `build/reports/source-idle-review-build31/verification.json`。

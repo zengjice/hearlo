@@ -46,6 +46,23 @@ int main() {
     activating.observe({WorkerEventKind::prepared}, .1);
     activating.observe({WorkerEventKind::controlStage}, .59);
     require(activating.expired(.6), "Stage notifications cannot extend activation");
+    PlaybackWatchdog pending(0, 2, true);
+    WorkerEvent observation{WorkerEventKind::sourceObserved};
+    observation.sourceIdle = true;
+    for (double tick : {.1, .6, 1.1, 1.6, 2.1}) pending.observe(observation, tick);
+    require(pending.waitingForSource() && !pending.expired(3.09) && pending.expired(3.11),
+        "Recovery can wait while fresh idle observations arrive");
+    observation.sourceIdle = false;
+    for (double tick : {2.6, 3.1, 3.6, 4.1}) pending.observe(observation, tick);
+    require(pending.waitingForSource() && !pending.expired(5.09) && pending.expired(5.11),
+        "Standby liveness is independent of stalled source discovery");
+    rejects([&] { pending.observe({WorkerEventKind::prepared}, 4.7); }, "Recovery cannot activate while waiting");
+    observation.sourcePlaying = true;
+    pending.observe(observation, 4.8);
+    require(!pending.waitingForSource() && !pending.expired(5.11), "Verified playback begins ordinary route preparation");
+    pending.observe({WorkerEventKind::prepared}, 5.2);
+    require(!pending.expired(5.69) && pending.expired(5.71), "Playback resuming does not relax the activation deadline");
+    rejects([&] { startup.observe(observation, 4.95); }, "Ordinary startup cannot be kept alive by source observations");
     watch = running();
     watch.observe({WorkerEventKind::finished}, .4);
     rejects([&] { watch.observe({WorkerEventKind::membership}, .41); }, "Membership cannot change a finished route");

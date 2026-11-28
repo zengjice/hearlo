@@ -25,6 +25,9 @@ target_link_libraries(bridge-controller-probe PRIVATE HearloBridgeController)
 target_compile_options(bridge-controller-probe PRIVATE -fobjc-arc -Wall -Wextra -Werror)
 
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
+add_test(NAME audio-source-standby COMMAND "${Python3_EXECUTABLE}"
+    "${CMAKE_SOURCE_DIR}/Tests/SourceStandbyTests.py" "$<TARGET_FILE:process-details-tests>")
+set_tests_properties(audio-source-standby PROPERTIES TIMEOUT 15)
 if(HEARLO_ACOUSTIC_MODEL_KIND STREQUAL "raw10")
     add_executable(raw10-bridge-config-probe ../Tests/Raw10BridgeConfigProbe.mm)
     target_link_libraries(raw10-bridge-config-probe PRIVATE HearloBridgeController)
@@ -38,8 +41,8 @@ add_test(NAME bridge-controller COMMAND "${Python3_EXECUTABLE}"
 set_tests_properties(bridge-controller PROPERTIES TIMEOUT 45)
 add_test(NAME bridge-source-idle COMMAND "${Python3_EXECUTABLE}"
     "${CMAKE_SOURCE_DIR}/Tests/BridgeControllerTests.py" "$<TARGET_FILE:bridge-controller-probe>"
-    source_idle_resume source_idle_start source_idle_stop source_idle_hang source_idle_stale source_idle_delayed source_exit_backlog source_playing_stall source_idle_chatter source_idle_layout)
-set_tests_properties(bridge-source-idle PROPERTIES TIMEOUT 30)
+    source_idle_resume source_idle_start source_idle_stop source_idle_recovery source_idle_recovery_stop source_idle_hang source_idle_stale source_idle_delayed source_exit_backlog source_playing_stall source_idle_chatter source_idle_layout)
+set_tests_properties(bridge-source-idle PROPERTIES TIMEOUT 40)
 add_test(NAME controller-lease COMMAND "${Python3_EXECUTABLE}"
     "${CMAKE_SOURCE_DIR}/Tests/BridgeControllerTests.py" "$<TARGET_FILE:bridge-controller-probe>"
     controller_lease controller_lease_failure)
