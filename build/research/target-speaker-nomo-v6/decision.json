@@ -1,0 +1,102 @@
+{
+  "eligible_for_audition": false,
+  "protocol_sha256": "065cfcb3aed1c9776b42b10bc3f78fff349707e0e4ba2067864660337832a099",
+  "results": {
+    "blind": {
+      "005-F": {
+        "criteria": {
+          "fresh_onset_gain_15pp": null,
+          "fresh_long_70pc": null,
+          "fresh_other_at_most_0_5pc": null,
+          "no_wrong_whole_turn": true,
+          "no_added_overlap": true,
+          "no_added_handoff": true
+        },
+        "pass_all": true,
+        "first_second_gain_pp": -11.375,
+        "long_solo_fraction": 0.0,
+        "inference_p95_ms": 65.74340765364468
+      }
+    },
+    "repeat": {
+      "004-M": {
+        "criteria": {
+          "fresh_onset_gain_15pp": null,
+          "fresh_long_70pc": null,
+          "fresh_other_at_most_0_5pc": null,
+          "no_wrong_whole_turn": true,
+          "no_added_overlap": true,
+          "no_added_handoff": true
+        },
+        "pass_all": true,
+        "first_second_gain_pp": -14.1667,
+        "long_solo_fraction": 0.0,
+        "inference_p95_ms": 69.238427298842
+      }
+    },
+    "cal2": {
+      "002-M": {
+        "criteria": {
+          "fresh_onset_gain_15pp": null,
+          "fresh_long_70pc": null,
+          "fresh_other_at_most_0_5pc": null,
+          "no_wrong_whole_turn": true,
+          "no_added_overlap": false,
+          "no_added_handoff": true
+        },
+        "pass_all": false,
+        "first_second_gain_pp": 10.0,
+        "long_solo_fraction": 0.5834970530451866,
+        "inference_p95_ms": 91.88693392788991
+      }
+    },
+    "holdout": {
+      "001-M": {
+        "criteria": {
+          "fresh_onset_gain_15pp": null,
+          "fresh_long_70pc": null,
+          "fresh_other_at_most_0_5pc": null,
+          "no_wrong_whole_turn": true,
+          "no_added_overlap": true,
+          "no_added_handoff": true
+        },
+        "pass_all": true,
+        "first_second_gain_pp": -38.2,
+        "long_solo_fraction": 0.19256756756756757,
+        "inference_p95_ms": 116.04671612149104
+      }
+    },
+    "room3": {
+      "001-M": {
+        "criteria": {
+          "fresh_onset_gain_15pp": false,
+          "fresh_long_70pc": false,
+          "fresh_other_at_most_0_5pc": false,
+          "no_wrong_whole_turn": true,
+          "no_added_overlap": true,
+          "no_added_handoff": false
+        },
+        "pass_all": false,
+        "first_second_gain_pp": -25.6429,
+        "long_solo_fraction": 0.00605831124574025,
+        "inference_p95_ms": 115.45065421378239
+      }
+    },
+    "room4": {
+      "001-M": {
+        "criteria": {
+          "fresh_onset_gain_15pp": false,
+          "fresh_long_70pc": false,
+          "fresh_other_at_most_0_5pc": false,
+          "no_wrong_whole_turn": true,
+          "no_added_overlap": true,
+          "no_added_handoff": true
+        },
+        "pass_all": false,
+        "first_second_gain_pp": 11.3333,
+        "long_solo_fraction": 0.568041237113402,
+        "inference_p95_ms": 92.8168881102465
+      }
+    }
+  }
+}

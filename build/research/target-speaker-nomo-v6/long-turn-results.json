@@ -1,0 +1,1399 @@
+{
+  "dev": {
+    "meeting": "20200707_L_R001S08C01",
+    "score": [
+      76,
+      165
+    ],
+    "people": {
+      "007-M": {
+        "turns_4s": 6,
+        "base": {
+          "long": {
+            "total_s": 52.21,
+            "wet_s": 9.28,
+            "fraction": 0.17774372725531506
+          },
+          "other": {
+            "total_s": 32.54,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "overlap": {
+            "total_s": 0.41,
+            "wet_s": 0.08,
+            "fraction": 0.1951219512195122
+          },
+          "silence": {
+            "total_s": 2.25,
+            "wet_s": 0.03,
+            "fraction": 0.013333333333333334
+          },
+          "total_target": {
+            "total_s": 53.8,
+            "wet_s": 10.14,
+            "fraction": 0.18847583643122676
+          },
+          "changed_runs": 33,
+          "longest_ms": 1320,
+          "longest_correct_ms": 1320,
+          "first_hit_ms": [
+            2130,
+            3440,
+            2500,
+            2100,
+            null,
+            3510,
+            0
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 0.14,
+            "total_s": 7.0
+          },
+          "handoff": {
+            "wet_s": 0.0,
+            "total_s": 1.0
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 9.28,
+            "total_s": 49.15,
+            "fraction": 0.18880976602238048
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 9.14,
+            "total_s": 41.95,
+            "fraction": 0.21787842669845053
+          },
+          "passes_restricted_numeric": false
+        },
+        "settled": {
+          "long": {
+            "total_s": 52.21,
+            "wet_s": 5.14,
+            "fraction": 0.09844857307029305
+          },
+          "other": {
+            "total_s": 32.54,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "overlap": {
+            "total_s": 0.41,
+            "wet_s": 0.08,
+            "fraction": 0.1951219512195122
+          },
+          "silence": {
+            "total_s": 2.25,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "total_target": {
+            "total_s": 53.8,
+            "wet_s": 5.24,
+            "fraction": 0.09739776951672863
+          },
+          "changed_runs": 15,
+          "longest_ms": 1320,
+          "longest_correct_ms": 1320,
+          "first_hit_ms": [
+            2130,
+            null,
+            3450,
+            2100,
+            null,
+            4950,
+            7490
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 0.0,
+            "total_s": 7.0
+          },
+          "handoff": {
+            "wet_s": 0.0,
+            "total_s": 1.0
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 5.14,
+            "total_s": 49.15,
+            "fraction": 0.10457782299084435
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 5.14,
+            "total_s": 41.95,
+            "fraction": 0.12252681764004768
+          },
+          "passes_restricted_numeric": false
+        }
+      }
+    }
+  },
+  "cal1": {
+    "meeting": "20200706_L_R001S01C01",
+    "score": [
+      15,
+      105
+    ],
+    "people": {
+      "003-M": {
+        "turns_4s": 3,
+        "base": {
+          "long": {
+            "total_s": 20.85,
+            "wet_s": 8.03,
+            "fraction": 0.3851318944844125
+          },
+          "other": {
+            "total_s": 40.66,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "overlap": {
+            "total_s": 0.82,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "silence": {
+            "total_s": 26.02,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "total_target": {
+            "total_s": 22.5,
+            "wet_s": 8.03,
+            "fraction": 0.35688888888888887
+          },
+          "changed_runs": 21,
+          "longest_ms": 1920,
+          "longest_correct_ms": 1920,
+          "first_hit_ms": [
+            2540,
+            620,
+            240
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 0.5,
+            "total_s": 3.0
+          },
+          "handoff": {
+            "wet_s": 0.0,
+            "total_s": 1.0
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 8.03,
+            "total_s": 20.85,
+            "fraction": 0.3851318944844125
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 7.19,
+            "total_s": 17.25,
+            "fraction": 0.41681159420289854
+          },
+          "passes_restricted_numeric": false
+        },
+        "settled": {
+          "long": {
+            "total_s": 20.85,
+            "wet_s": 1.78,
+            "fraction": 0.0853717026378897
+          },
+          "other": {
+            "total_s": 40.66,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "overlap": {
+            "total_s": 0.82,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "silence": {
+            "total_s": 26.02,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "total_target": {
+            "total_s": 22.5,
+            "wet_s": 1.78,
+            "fraction": 0.0791111111111111
+          },
+          "changed_runs": 5,
+          "longest_ms": 810,
+          "longest_correct_ms": 810,
+          "first_hit_ms": [
+            null,
+            2340,
+            1970
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 0.0,
+            "total_s": 3.0
+          },
+          "handoff": {
+            "wet_s": 0.0,
+            "total_s": 1.0
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 1.78,
+            "total_s": 20.85,
+            "fraction": 0.0853717026378897
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 1.78,
+            "total_s": 17.25,
+            "fraction": 0.10318840579710145
+          },
+          "passes_restricted_numeric": false
+        }
+      }
+    }
+  },
+  "cal2": {
+    "meeting": "20200708_L_R002S01C01",
+    "score": [
+      45,
+      135
+    ],
+    "people": {
+      "002-M": {
+        "turns_4s": 2,
+        "base": {
+          "long": {
+            "total_s": 15.27,
+            "wet_s": 10.04,
+            "fraction": 0.6574983628028814
+          },
+          "other": {
+            "total_s": 48.34,
+            "wet_s": 1.28,
+            "fraction": 0.026479106330161355
+          },
+          "overlap": {
+            "total_s": 2.49,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "silence": {
+            "total_s": 21.6,
+            "wet_s": 0.62,
+            "fraction": 0.028703703703703703
+          },
+          "total_target": {
+            "total_s": 17.57,
+            "wet_s": 10.56,
+            "fraction": 0.6010244735344337
+          },
+          "changed_runs": 17,
+          "longest_ms": 2960,
+          "longest_correct_ms": 2750,
+          "first_hit_ms": [
+            1590,
+            790
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 0.21,
+            "total_s": 2.0
+          },
+          "handoff": {
+            "wet_s": 0.27,
+            "total_s": 2.0
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 10.04,
+            "total_s": 15.27,
+            "fraction": 0.6574983628028814
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 9.63,
+            "total_s": 12.87,
+            "fraction": 0.7482517482517482
+          },
+          "passes_restricted_numeric": false
+        },
+        "settled": {
+          "long": {
+            "total_s": 15.27,
+            "wet_s": 6.64,
+            "fraction": 0.4348395546823838
+          },
+          "other": {
+            "total_s": 48.34,
+            "wet_s": 0.4,
+            "fraction": 0.008274720728175424
+          },
+          "overlap": {
+            "total_s": 2.49,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "silence": {
+            "total_s": 21.6,
+            "wet_s": 0.21,
+            "fraction": 0.009722222222222222
+          },
+          "total_target": {
+            "total_s": 17.57,
+            "wet_s": 6.64,
+            "fraction": 0.37791690381331816
+          },
+          "changed_runs": 7,
+          "longest_ms": 2130,
+          "longest_correct_ms": 2130,
+          "first_hit_ms": [
+            5260,
+            1380
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 0.0,
+            "total_s": 2.0
+          },
+          "handoff": {
+            "wet_s": 0.0,
+            "total_s": 2.0
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 6.64,
+            "total_s": 15.27,
+            "fraction": 0.4348395546823838
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 6.64,
+            "total_s": 12.87,
+            "fraction": 0.515928515928516
+          },
+          "passes_restricted_numeric": false
+        }
+      }
+    }
+  },
+  "repeat": {
+    "meeting": "20200708_L_R002S03C01",
+    "score": [
+      54,
+      151
+    ],
+    "people": {
+      "004-M": {
+        "turns_4s": 4,
+        "base": {
+          "long": {
+            "total_s": 25.71,
+            "wet_s": 13.97,
+            "fraction": 0.543368339167639
+          },
+          "other": {
+            "total_s": 53.84,
+            "wet_s": 0.12,
+            "fraction": 0.002228826151560178
+          },
+          "overlap": {
+            "total_s": 9.14,
+            "wet_s": 0.62,
+            "fraction": 0.06783369803063458
+          },
+          "silence": {
+            "total_s": 5.22,
+            "wet_s": 0.12,
+            "fraction": 0.022988505747126436
+          },
+          "total_target": {
+            "total_s": 28.8,
+            "wet_s": 14.55,
+            "fraction": 0.5052083333333334
+          },
+          "changed_runs": 36,
+          "longest_ms": 2240,
+          "longest_correct_ms": 2240,
+          "first_hit_ms": [
+            2040,
+            1030,
+            2400,
+            150,
+            2150,
+            1070
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 0.85,
+            "total_s": 6.0
+          },
+          "handoff": {
+            "wet_s": 0.12,
+            "total_s": 4.07
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 12.8,
+            "total_s": 20.48,
+            "fraction": 0.625
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 11.58,
+            "total_s": 15.68,
+            "fraction": 0.7385204081632653
+          },
+          "passes_restricted_numeric": true
+        },
+        "settled": {
+          "long": {
+            "total_s": 25.71,
+            "wet_s": 4.26,
+            "fraction": 0.16569428238039674
+          },
+          "other": {
+            "total_s": 53.84,
+            "wet_s": 0.12,
+            "fraction": 0.002228826151560178
+          },
+          "overlap": {
+            "total_s": 9.14,
+            "wet_s": 0.46,
+            "fraction": 0.05032822757111598
+          },
+          "silence": {
+            "total_s": 5.22,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "total_target": {
+            "total_s": 28.8,
+            "wet_s": 4.26,
+            "fraction": 0.14791666666666667
+          },
+          "changed_runs": 9,
+          "longest_ms": 1450,
+          "longest_correct_ms": 1450,
+          "first_hit_ms": [
+            2190,
+            1820,
+            2540,
+            1330,
+            null,
+            1070
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 0.0,
+            "total_s": 6.0
+          },
+          "handoff": {
+            "wet_s": 0.12,
+            "total_s": 4.07
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 4.08,
+            "total_s": 20.48,
+            "fraction": 0.19921875
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 4.08,
+            "total_s": 15.68,
+            "fraction": 0.2602040816326531
+          },
+          "passes_restricted_numeric": false
+        }
+      }
+    }
+  },
+  "new": {
+    "meeting": "L_R003S01C02",
+    "score": [
+      34,
+      164
+    ],
+    "people": {
+      "006-M": {
+        "turns_4s": 8,
+        "base": {
+          "long": {
+            "total_s": 69.61,
+            "wet_s": 37.3,
+            "fraction": 0.5358425513575635
+          },
+          "other": {
+            "total_s": 51.17,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "overlap": {
+            "total_s": 1.84,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "silence": {
+            "total_s": 7.38,
+            "wet_s": 0.22,
+            "fraction": 0.02981029810298103
+          },
+          "total_target": {
+            "total_s": 69.61,
+            "wet_s": 37.3,
+            "fraction": 0.5358425513575635
+          },
+          "changed_runs": 74,
+          "longest_ms": 3040,
+          "longest_correct_ms": 3040,
+          "first_hit_ms": [
+            3360,
+            10,
+            870,
+            1970,
+            0,
+            0,
+            0,
+            730
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 2.9,
+            "total_s": 8.0
+          },
+          "handoff": {
+            "wet_s": 0.0,
+            "total_s": 0.0
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 37.3,
+            "total_s": 69.61,
+            "fraction": 0.5358425513575635
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 33.6,
+            "total_s": 60.01,
+            "fraction": 0.55990668221963
+          },
+          "passes_restricted_numeric": false
+        },
+        "settled": {
+          "long": {
+            "total_s": 69.61,
+            "wet_s": 19.31,
+            "fraction": 0.2774026720298808
+          },
+          "other": {
+            "total_s": 51.17,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "overlap": {
+            "total_s": 1.84,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "silence": {
+            "total_s": 7.38,
+            "wet_s": 0.13,
+            "fraction": 0.017615176151761516
+          },
+          "total_target": {
+            "total_s": 69.61,
+            "wet_s": 19.31,
+            "fraction": 0.2774026720298808
+          },
+          "changed_runs": 38,
+          "longest_ms": 2690,
+          "longest_correct_ms": 2690,
+          "first_hit_ms": [
+            null,
+            2140,
+            3140,
+            2120,
+            0,
+            0,
+            660,
+            3120
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 0.51,
+            "total_s": 8.0
+          },
+          "handoff": {
+            "wet_s": 0.0,
+            "total_s": 0.0
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 19.31,
+            "total_s": 69.61,
+            "fraction": 0.2774026720298808
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 18.6,
+            "total_s": 60.01,
+            "fraction": 0.3099483419430095
+          },
+          "passes_restricted_numeric": false
+        }
+      },
+      "004-M": {
+        "turns_4s": 5,
+        "base": {
+          "long": {
+            "total_s": 49.85,
+            "wet_s": 38.7,
+            "fraction": 0.7763289869608826
+          },
+          "other": {
+            "total_s": 70.46,
+            "wet_s": 0.13,
+            "fraction": 0.0018450184501845018
+          },
+          "overlap": {
+            "total_s": 1.84,
+            "wet_s": 0.07,
+            "fraction": 0.03804347826086957
+          },
+          "silence": {
+            "total_s": 7.38,
+            "wet_s": 0.36,
+            "fraction": 0.04878048780487805
+          },
+          "total_target": {
+            "total_s": 50.32,
+            "wet_s": 38.7,
+            "fraction": 0.7690779014308426
+          },
+          "changed_runs": 49,
+          "longest_ms": 4160,
+          "longest_correct_ms": 4160,
+          "first_hit_ms": [
+            1150,
+            230,
+            680,
+            0,
+            1260,
+            510,
+            630
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 2.79,
+            "total_s": 7.0
+          },
+          "handoff": {
+            "wet_s": 0.13,
+            "total_s": 0.85
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 34.01,
+            "total_s": 43.94,
+            "fraction": 0.7740100136549841
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 31.43,
+            "total_s": 37.94,
+            "fraction": 0.8284132841328413
+          },
+          "passes_restricted_numeric": true
+        },
+        "settled": {
+          "long": {
+            "total_s": 49.85,
+            "wet_s": 23.22,
+            "fraction": 0.4657973921765296
+          },
+          "other": {
+            "total_s": 70.46,
+            "wet_s": 0.12,
+            "fraction": 0.0017030939540164632
+          },
+          "overlap": {
+            "total_s": 1.84,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "silence": {
+            "total_s": 7.38,
+            "wet_s": 0.29,
+            "fraction": 0.03929539295392954
+          },
+          "total_target": {
+            "total_s": 50.32,
+            "wet_s": 23.22,
+            "fraction": 0.46144674085850557
+          },
+          "changed_runs": 20,
+          "longest_ms": 2970,
+          "longest_correct_ms": 2970,
+          "first_hit_ms": [
+            1150,
+            600,
+            1470,
+            230,
+            1730,
+            1660,
+            1780
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 1.09,
+            "total_s": 7.0
+          },
+          "handoff": {
+            "wet_s": 0.12,
+            "total_s": 0.85
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 21.32,
+            "total_s": 43.94,
+            "fraction": 0.48520710059171596
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 19.78,
+            "total_s": 37.94,
+            "fraction": 0.5213494992092778
+          },
+          "passes_restricted_numeric": false
+        }
+      }
+    }
+  },
+  "holdout": {
+    "meeting": "L_R004S01C01",
+    "score": [
+      36,
+      126
+    ],
+    "people": {
+      "001-M": {
+        "turns_4s": 3,
+        "base": {
+          "long": {
+            "total_s": 23.68,
+            "wet_s": 18.29,
+            "fraction": 0.7723817567567568
+          },
+          "other": {
+            "total_s": 56.13,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "overlap": {
+            "total_s": 0.0,
+            "wet_s": 0.0,
+            "fraction": null
+          },
+          "silence": {
+            "total_s": 10.19,
+            "wet_s": 0.58,
+            "fraction": 0.05691854759568204
+          },
+          "total_target": {
+            "total_s": 23.68,
+            "wet_s": 18.29,
+            "fraction": 0.7723817567567568
+          },
+          "changed_runs": 21,
+          "longest_ms": 3200,
+          "longest_correct_ms": 3200,
+          "first_hit_ms": [
+            1000,
+            210,
+            0,
+            0,
+            1920
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 2.07,
+            "total_s": 5.0
+          },
+          "handoff": {
+            "wet_s": 0.0,
+            "total_s": 0.0
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 14.22,
+            "total_s": 17.13,
+            "fraction": 0.830122591943958
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 12.23,
+            "total_s": 13.53,
+            "fraction": 0.9039172209903917
+          },
+          "passes_restricted_numeric": true
+        },
+        "settled": {
+          "long": {
+            "total_s": 23.68,
+            "wet_s": 8.9,
+            "fraction": 0.37584459459459457
+          },
+          "other": {
+            "total_s": 56.13,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "overlap": {
+            "total_s": 0.0,
+            "wet_s": 0.0,
+            "fraction": null
+          },
+          "silence": {
+            "total_s": 10.19,
+            "wet_s": 0.37,
+            "fraction": 0.03631010794896958
+          },
+          "total_target": {
+            "total_s": 23.68,
+            "wet_s": 8.9,
+            "fraction": 0.37584459459459457
+          },
+          "changed_runs": 12,
+          "longest_ms": 2010,
+          "longest_correct_ms": 2010,
+          "first_hit_ms": [
+            1710,
+            1760,
+            150,
+            0,
+            2930
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 0.5,
+            "total_s": 5.0
+          },
+          "handoff": {
+            "wet_s": 0.0,
+            "total_s": 0.0
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 6.63,
+            "total_s": 17.13,
+            "fraction": 0.38704028021015763
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 5.94,
+            "total_s": 13.53,
+            "fraction": 0.43902439024390244
+          },
+          "passes_restricted_numeric": false
+        }
+      }
+    }
+  },
+  "blind": {
+    "meeting": "L_R004S03C01",
+    "score": [
+      15,
+      105
+    ],
+    "people": {
+      "005-F": {
+        "turns_4s": 4,
+        "base": {
+          "long": {
+            "total_s": 35.57,
+            "wet_s": 17.5,
+            "fraction": 0.4919876300253022
+          },
+          "other": {
+            "total_s": 50.35,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "overlap": {
+            "total_s": 2.32,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "silence": {
+            "total_s": 1.44,
+            "wet_s": 0.1,
+            "fraction": 0.06944444444444445
+          },
+          "total_target": {
+            "total_s": 35.89,
+            "wet_s": 17.5,
+            "fraction": 0.4876010030649206
+          },
+          "changed_runs": 20,
+          "longest_ms": 3160,
+          "longest_correct_ms": 3160,
+          "first_hit_ms": [
+            null,
+            1440,
+            1940,
+            0,
+            3280,
+            0,
+            1690,
+            2100
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 0.91,
+            "total_s": 8.0
+          },
+          "handoff": {
+            "wet_s": 0.0,
+            "total_s": 3.1
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 13.19,
+            "total_s": 22.19,
+            "fraction": 0.594411897251014
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 12.08,
+            "total_s": 17.39,
+            "fraction": 0.6946520989074181
+          },
+          "passes_restricted_numeric": false
+        },
+        "settled": {
+          "long": {
+            "total_s": 35.57,
+            "wet_s": 9.07,
+            "fraction": 0.2549901602473995
+          },
+          "other": {
+            "total_s": 50.35,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "overlap": {
+            "total_s": 2.32,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "silence": {
+            "total_s": 1.44,
+            "wet_s": 0.08,
+            "fraction": 0.05555555555555555
+          },
+          "total_target": {
+            "total_s": 35.89,
+            "wet_s": 9.07,
+            "fraction": 0.2527166341599331
+          },
+          "changed_runs": 12,
+          "longest_ms": 1970,
+          "longest_correct_ms": 1970,
+          "first_hit_ms": [
+            null,
+            1440,
+            2290,
+            0,
+            3550,
+            0,
+            5130,
+            2450
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 0.63,
+            "total_s": 8.0
+          },
+          "handoff": {
+            "wet_s": 0.0,
+            "total_s": 3.1
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 6.03,
+            "total_s": 22.19,
+            "fraction": 0.27174402884182064
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 5.4,
+            "total_s": 17.39,
+            "fraction": 0.3105232892466935
+          },
+          "passes_restricted_numeric": false
+        }
+      }
+    }
+  },
+  "room3": {
+    "meeting": "M_R003S04C01",
+    "score": [
+      15,
+      105
+    ],
+    "people": {
+      "001-M": {
+        "turns_4s": 11,
+        "base": {
+          "long": {
+            "total_s": 79.23,
+            "wet_s": 39.95,
+            "fraction": 0.5042281963902562
+          },
+          "other": {
+            "total_s": 7.35,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "overlap": {
+            "total_s": 0.65,
+            "wet_s": 0.2,
+            "fraction": 0.3076923076923077
+          },
+          "silence": {
+            "total_s": 2.77,
+            "wet_s": 0.56,
+            "fraction": 0.20216606498194944
+          },
+          "total_target": {
+            "total_s": 79.23,
+            "wet_s": 39.95,
+            "fraction": 0.5042281963902562
+          },
+          "changed_runs": 247,
+          "longest_ms": 1520,
+          "longest_correct_ms": 1300,
+          "first_hit_ms": [
+            1090,
+            0,
+            640,
+            140,
+            380,
+            0,
+            900,
+            930,
+            0,
+            2420,
+            390,
+            0,
+            140,
+            1750
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 3.59,
+            "total_s": 14.0
+          },
+          "handoff": {
+            "wet_s": 0.0,
+            "total_s": 1.0
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 34.57,
+            "total_s": 70.02,
+            "fraction": 0.4937160811196801
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 31.39,
+            "total_s": 56.82,
+            "fraction": 0.552446321717705
+          },
+          "passes_restricted_numeric": false
+        },
+        "settled": {
+          "long": {
+            "total_s": 79.23,
+            "wet_s": 26.41,
+            "fraction": 0.3333333333333333
+          },
+          "other": {
+            "total_s": 7.35,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "overlap": {
+            "total_s": 0.65,
+            "wet_s": 0.2,
+            "fraction": 0.3076923076923077
+          },
+          "silence": {
+            "total_s": 2.77,
+            "wet_s": 0.43,
+            "fraction": 0.1552346570397112
+          },
+          "total_target": {
+            "total_s": 79.23,
+            "wet_s": 26.41,
+            "fraction": 0.3333333333333333
+          },
+          "changed_runs": 171,
+          "longest_ms": 1490,
+          "longest_correct_ms": 1270,
+          "first_hit_ms": [
+            4240,
+            290,
+            640,
+            140,
+            380,
+            0,
+            900,
+            1840,
+            870,
+            2420,
+            2940,
+            0,
+            140,
+            1940
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 2.58,
+            "total_s": 14.0
+          },
+          "handoff": {
+            "wet_s": 0.0,
+            "total_s": 1.0
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 21.76,
+            "total_s": 70.02,
+            "fraction": 0.3107683518994573
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 19.83,
+            "total_s": 56.82,
+            "fraction": 0.3489968321013728
+          },
+          "passes_restricted_numeric": false
+        }
+      }
+    }
+  },
+  "room4": {
+    "meeting": "L_R004S06C01",
+    "score": [
+      30,
+      120
+    ],
+    "people": {
+      "001-M": {
+        "turns_4s": 2,
+        "base": {
+          "long": {
+            "total_s": 19.4,
+            "wet_s": 14.03,
+            "fraction": 0.7231958762886598
+          },
+          "other": {
+            "total_s": 51.71,
+            "wet_s": 0.56,
+            "fraction": 0.010829626764649004
+          },
+          "overlap": {
+            "total_s": 1.56,
+            "wet_s": 0.49,
+            "fraction": 0.3141025641025641
+          },
+          "silence": {
+            "total_s": 17.33,
+            "wet_s": 0.02,
+            "fraction": 0.001154068090017311
+          },
+          "total_target": {
+            "total_s": 19.4,
+            "wet_s": 14.03,
+            "fraction": 0.7231958762886598
+          },
+          "changed_runs": 12,
+          "longest_ms": 4000,
+          "longest_correct_ms": 4000,
+          "first_hit_ms": [
+            1000,
+            2030,
+            0
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 0.76,
+            "total_s": 3.0
+          },
+          "handoff": {
+            "wet_s": 0.56,
+            "total_s": 1.7
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 10.81,
+            "total_s": 15.94,
+            "fraction": 0.678168130489335
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 10.61,
+            "total_s": 13.54,
+            "fraction": 0.7836041358936484
+          },
+          "passes_restricted_numeric": false
+        },
+        "settled": {
+          "long": {
+            "total_s": 19.4,
+            "wet_s": 8.98,
+            "fraction": 0.46288659793814435
+          },
+          "other": {
+            "total_s": 51.71,
+            "wet_s": 0.56,
+            "fraction": 0.010829626764649004
+          },
+          "overlap": {
+            "total_s": 1.56,
+            "wet_s": 0.49,
+            "fraction": 0.3141025641025641
+          },
+          "silence": {
+            "total_s": 17.33,
+            "wet_s": 0.0,
+            "fraction": 0.0
+          },
+          "total_target": {
+            "total_s": 19.4,
+            "wet_s": 8.98,
+            "fraction": 0.46288659793814435
+          },
+          "changed_runs": 9,
+          "longest_ms": 3050,
+          "longest_correct_ms": 3010,
+          "first_hit_ms": [
+            1190,
+            3140,
+            60
+          ],
+          "wrong_whole_turns": [],
+          "onset": {
+            "wet_s": 0.13,
+            "total_s": 3.0
+          },
+          "handoff": {
+            "wet_s": 0.56,
+            "total_s": 1.7
+          },
+          "added_other_s": 0.0,
+          "added_overlap_s": 0.0,
+          "added_handoff_s": 0.0,
+          "added_silence_s": 0.0,
+          "added_onset_s": 0.0,
+          "wrong_segments_new": [],
+          "4s_target_full": {
+            "wet_s": 6.85,
+            "total_s": 15.94,
+            "fraction": 0.42973651191969886
+          },
+          "4s_target_after_1200ms": {
+            "wet_s": 6.84,
+            "total_s": 13.54,
+            "fraction": 0.5051698670605613
+          },
+          "passes_restricted_numeric": false
+        }
+      }
+    }
+  }
+}

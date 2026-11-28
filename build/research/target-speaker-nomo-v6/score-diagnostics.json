@@ -1,0 +1,164 @@
+{
+  "blind": {
+    "005-F": {
+      "target_solo_scores": {
+        "count": 214,
+        "median": 0.08765874430537224,
+        "max": 0.4235456585884094,
+        "hit_at_0_85": 0
+      },
+      "other_solo_scores": {
+        "count": 304,
+        "median": 0.004816141212359071,
+        "max": 0.4911995828151703,
+        "hit_at_0_85": 0
+      },
+      "overall_score_max": 0.4911995828151703,
+      "threshold_crossings": 0,
+      "zero_cpu_time_onset": {
+        "wet_s": 0.0,
+        "total_s": 8.0
+      },
+      "zero_cpu_time_long": {
+        "total_s": 35.57,
+        "wet_s": 0.0,
+        "fraction": 0.0
+      }
+    }
+  },
+  "repeat": {
+    "004-M": {
+      "target_solo_scores": {
+        "count": 171,
+        "median": 0.4095189571380615,
+        "max": 0.8095102310180664,
+        "hit_at_0_85": 0
+      },
+      "other_solo_scores": {
+        "count": 327,
+        "median": 0.060503117740154266,
+        "max": 0.4786324203014374,
+        "hit_at_0_85": 0
+      },
+      "overall_score_max": 0.8095102310180664,
+      "threshold_crossings": 0,
+      "zero_cpu_time_onset": {
+        "wet_s": 0.0,
+        "total_s": 6.0
+      },
+      "zero_cpu_time_long": {
+        "total_s": 25.71,
+        "wet_s": 0.0,
+        "fraction": 0.0
+      }
+    }
+  },
+  "cal2": {
+    "002-M": {
+      "target_solo_scores": {
+        "count": 103,
+        "median": 0.9079930186271667,
+        "max": 0.9784612059593201,
+        "hit_at_0_85": 64
+      },
+      "other_solo_scores": {
+        "count": 292,
+        "median": 0.2221469283103943,
+        "max": 0.9359471797943115,
+        "hit_at_0_85": 14
+      },
+      "overall_score_max": 0.9784612059593201,
+      "threshold_crossings": 84,
+      "zero_cpu_time_onset": {
+        "wet_s": 0.49,
+        "total_s": 2.0
+      },
+      "zero_cpu_time_long": {
+        "total_s": 15.27,
+        "wet_s": 9.21,
+        "fraction": 0.6031434184675835
+      }
+    }
+  },
+  "holdout": {
+    "001-M": {
+      "target_solo_scores": {
+        "count": 144,
+        "median": 0.7717269062995911,
+        "max": 0.943029522895813,
+        "hit_at_0_85": 34
+      },
+      "other_solo_scores": {
+        "count": 338,
+        "median": 0.1911901757121086,
+        "max": 0.4655455946922302,
+        "hit_at_0_85": 0
+      },
+      "overall_score_max": 0.943029522895813,
+      "threshold_crossings": 35,
+      "zero_cpu_time_onset": {
+        "wet_s": 0.16,
+        "total_s": 5.0
+      },
+      "zero_cpu_time_long": {
+        "total_s": 23.68,
+        "wet_s": 5.25,
+        "fraction": 0.22170608108108109
+      }
+    }
+  },
+  "room3": {
+    "001-M": {
+      "target_solo_scores": {
+        "count": 479,
+        "median": 0.5061442852020264,
+        "max": 0.8916295766830444,
+        "hit_at_0_85": 5
+      },
+      "other_solo_scores": {
+        "count": 43,
+        "median": 0.3739975094795227,
+        "max": 0.8617157340049744,
+        "hit_at_0_85": 1
+      },
+      "overall_score_max": 0.8916295766830444,
+      "threshold_crossings": 7,
+      "zero_cpu_time_onset": {
+        "wet_s": 0.0,
+        "total_s": 14.0
+      },
+      "zero_cpu_time_long": {
+        "total_s": 79.23,
+        "wet_s": 0.64,
+        "fraction": 0.008077748327653667
+      }
+    }
+  },
+  "room4": {
+    "001-M": {
+      "target_solo_scores": {
+        "count": 118,
+        "median": 0.9282646179199219,
+        "max": 0.9866597652435303,
+        "hit_at_0_85": 76
+      },
+      "other_solo_scores": {
+        "count": 307,
+        "median": 0.453664630651474,
+        "max": 0.9576882719993591,
+        "hit_at_0_85": 10
+      },
+      "overall_score_max": 0.9866597652435303,
+      "threshold_crossings": 95,
+      "zero_cpu_time_onset": {
+        "wet_s": 1.3,
+        "total_s": 3.0
+      },
+      "zero_cpu_time_long": {
+        "total_s": 19.4,
+        "wet_s": 11.63,
+        "fraction": 0.5994845360824742
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "meeting": "M_R003S04C01",
+  "score": [
+    15,
+    105
+  ],
+  "references": {
+    "001-M": [
+      188,
+      194
+    ]
+  },
+  "annotation": "/Volumes/Inbox/Hearlo/experiments/target-speaker-nomo-v6/M_R003S04C01.rttm",
+  "wav_sha256": "2d20c1d9008e7c3a6532f21550f2a868eadca4fa9463ca149da05ca4c030f092",
+  "rttm_sha256": "727f19e572ee924b4aaaa9bf8865cb0590353f2f21b9af7c8cb6720c1c89e0cc"
+}

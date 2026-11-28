@@ -1,0 +1,65 @@
+{
+  "original_reference": [
+    162,
+    170
+  ],
+  "expanded_reference": [
+    162,
+    172
+  ],
+  "maximum_probability": 0.8123272061347961,
+  "threshold_crossings": 0,
+  "route": {
+    "long": {
+      "total_s": 25.71,
+      "wet_s": 0.0,
+      "fraction": 0.0
+    },
+    "other": {
+      "total_s": 53.84,
+      "wet_s": 0.0,
+      "fraction": 0.0
+    },
+    "overlap": {
+      "total_s": 9.14,
+      "wet_s": 0.0,
+      "fraction": 0.0
+    },
+    "silence": {
+      "total_s": 5.22,
+      "wet_s": 0.0,
+      "fraction": 0.0
+    },
+    "total_target": {
+      "total_s": 28.8,
+      "wet_s": 0.0,
+      "fraction": 0.0
+    },
+    "changed_runs": 0,
+    "longest_ms": 0,
+    "longest_correct_ms": 0,
+    "first_hit_ms": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "wrong_whole_turns": [],
+    "onset": {
+      "wet_s": 0.0,
+      "total_s": 6.0
+    },
+    "handoff": {
+      "wet_s": 0.0,
+      "total_s": 4.07
+    },
+    "added_other_s": 0.0,
+    "added_overlap_s": 0.0,
+    "added_handoff_s": 0.0,
+    "added_silence_s": 0.0,
+    "added_onset_s": 0.0,
+    "wrong_segments_new": []
+  }
+}

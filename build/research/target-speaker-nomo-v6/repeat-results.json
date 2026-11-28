@@ -1,0 +1,142 @@
+{
+  "meeting": "20200708_L_R002S03C01",
+  "score": [
+    54,
+    151
+  ],
+  "people": {
+    "004-M": {
+      "base": {
+        "long": {
+          "total_s": 25.71,
+          "wet_s": 13.97,
+          "fraction": 0.543368339167639
+        },
+        "other": {
+          "total_s": 53.84,
+          "wet_s": 0.12,
+          "fraction": 0.002228826151560178
+        },
+        "overlap": {
+          "total_s": 9.14,
+          "wet_s": 0.62,
+          "fraction": 0.06783369803063458
+        },
+        "silence": {
+          "total_s": 5.22,
+          "wet_s": 0.12,
+          "fraction": 0.022988505747126436
+        },
+        "total_target": {
+          "total_s": 28.8,
+          "wet_s": 14.55,
+          "fraction": 0.5052083333333334
+        },
+        "changed_runs": 36,
+        "longest_ms": 2240,
+        "longest_correct_ms": 2240,
+        "first_hit_ms": [
+          2040,
+          1030,
+          2400,
+          150,
+          2150,
+          1070
+        ],
+        "wrong_whole_turns": [],
+        "onset": {
+          "wet_s": 0.85,
+          "total_s": 6.0
+        },
+        "handoff": {
+          "wet_s": 0.12,
+          "total_s": 4.07
+        },
+        "added_other_s": 0.0,
+        "added_overlap_s": 0.0,
+        "added_handoff_s": 0.0,
+        "added_silence_s": 0.0,
+        "added_onset_s": 0.0,
+        "wrong_segments_new": []
+      },
+      "candidate": {
+        "long": {
+          "total_s": 25.71,
+          "wet_s": 0.0,
+          "fraction": 0.0
+        },
+        "other": {
+          "total_s": 53.84,
+          "wet_s": 0.0,
+          "fraction": 0.0
+        },
+        "overlap": {
+          "total_s": 9.14,
+          "wet_s": 0.0,
+          "fraction": 0.0
+        },
+        "silence": {
+          "total_s": 5.22,
+          "wet_s": 0.0,
+          "fraction": 0.0
+        },
+        "total_target": {
+          "total_s": 28.8,
+          "wet_s": 0.0,
+          "fraction": 0.0
+        },
+        "changed_runs": 0,
+        "longest_ms": 0,
+        "longest_correct_ms": 0,
+        "first_hit_ms": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "wrong_whole_turns": [],
+        "onset": {
+          "wet_s": 0.0,
+          "total_s": 6.0
+        },
+        "handoff": {
+          "wet_s": 0.0,
+          "total_s": 4.07
+        },
+        "added_other_s": 0.0,
+        "added_overlap_s": 0.0,
+        "added_handoff_s": 0.0,
+        "added_silence_s": 0.0,
+        "added_onset_s": 0.0,
+        "wrong_segments_new": []
+      },
+      "known_errors": [
+        {
+          "kind": "overlap",
+          "source_seconds": [
+            83.16,
+            83.24
+          ],
+          "scores_available": [
+            {
+              "end_source_s": 83.12,
+              "p": 0.44469037652015686
+            }
+          ],
+          "candidate_wet_s": 0.0
+        }
+      ],
+      "cpu_chunk_cost_ms": {
+        "50": 60.79441698966548,
+        "95": 69.238427298842,
+        "99": 75.10485825478099
+      },
+      "completion_lag_p95_ms": 69.238427298842,
+      "no_recent_score_blocks": 8,
+      "eligible_blocks": 2423,
+      "onset_gain_pp": -14.1667
+    }
+  }
+}

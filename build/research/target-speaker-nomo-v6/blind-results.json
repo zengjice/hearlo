@@ -1,0 +1,150 @@
+{
+  "meeting": "L_R004S03C01",
+  "score": [
+    15,
+    105
+  ],
+  "people": {
+    "005-F": {
+      "base": {
+        "long": {
+          "total_s": 35.57,
+          "wet_s": 17.5,
+          "fraction": 0.4919876300253022
+        },
+        "other": {
+          "total_s": 50.35,
+          "wet_s": 0.0,
+          "fraction": 0.0
+        },
+        "overlap": {
+          "total_s": 2.32,
+          "wet_s": 0.0,
+          "fraction": 0.0
+        },
+        "silence": {
+          "total_s": 1.44,
+          "wet_s": 0.1,
+          "fraction": 0.06944444444444445
+        },
+        "total_target": {
+          "total_s": 35.89,
+          "wet_s": 17.5,
+          "fraction": 0.4876010030649206
+        },
+        "changed_runs": 20,
+        "longest_ms": 3160,
+        "longest_correct_ms": 3160,
+        "first_hit_ms": [
+          null,
+          1440,
+          1940,
+          0,
+          3280,
+          0,
+          1690,
+          2100
+        ],
+        "wrong_whole_turns": [],
+        "onset": {
+          "wet_s": 0.91,
+          "total_s": 8.0
+        },
+        "handoff": {
+          "wet_s": 0.0,
+          "total_s": 3.1
+        },
+        "added_other_s": 0.0,
+        "added_overlap_s": 0.0,
+        "added_handoff_s": 0.0,
+        "added_silence_s": 0.0,
+        "added_onset_s": 0.0,
+        "wrong_segments_new": []
+      },
+      "candidate": {
+        "long": {
+          "total_s": 35.57,
+          "wet_s": 0.0,
+          "fraction": 0.0
+        },
+        "other": {
+          "total_s": 50.35,
+          "wet_s": 0.0,
+          "fraction": 0.0
+        },
+        "overlap": {
+          "total_s": 2.32,
+          "wet_s": 0.0,
+          "fraction": 0.0
+        },
+        "silence": {
+          "total_s": 1.44,
+          "wet_s": 0.0,
+          "fraction": 0.0
+        },
+        "total_target": {
+          "total_s": 35.89,
+          "wet_s": 0.0,
+          "fraction": 0.0
+        },
+        "changed_runs": 0,
+        "longest_ms": 0,
+        "longest_correct_ms": 0,
+        "first_hit_ms": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "wrong_whole_turns": [],
+        "onset": {
+          "wet_s": 0.0,
+          "total_s": 8.0
+        },
+        "handoff": {
+          "wet_s": 0.0,
+          "total_s": 3.1
+        },
+        "added_other_s": 0.0,
+        "added_overlap_s": 0.0,
+        "added_handoff_s": 0.0,
+        "added_silence_s": 0.0,
+        "added_onset_s": 0.0,
+        "wrong_segments_new": []
+      },
+      "known_errors": [
+        {
+          "kind": "other",
+          "source_seconds": [
+            57.68,
+            57.76
+          ],
+          "scores_available": [
+            {
+              "end_source_s": 57.56,
+              "p": 0.03918915241956711
+            },
+            {
+              "end_source_s": 57.72,
+              "p": 0.032706119120121
+            }
+          ],
+          "candidate_wet_s": 0.0
+        }
+      ],
+      "cpu_chunk_cost_ms": {
+        "50": 59.4795000506565,
+        "95": 65.74340765364468,
+        "99": 69.12033951841295
+      },
+      "completion_lag_p95_ms": 65.74340765364468,
+      "no_recent_score_blocks": 0,
+      "eligible_blocks": 2248,
+      "onset_gain_pp": -11.375
+    }
+  }
+}

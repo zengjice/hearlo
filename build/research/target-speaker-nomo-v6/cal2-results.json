@@ -1,0 +1,189 @@
+{
+  "meeting": "20200708_L_R002S01C01",
+  "score": [
+    45,
+    135
+  ],
+  "people": {
+    "002-M": {
+      "base": {
+        "long": {
+          "total_s": 15.27,
+          "wet_s": 10.04,
+          "fraction": 0.6574983628028814
+        },
+        "other": {
+          "total_s": 48.34,
+          "wet_s": 1.28,
+          "fraction": 0.026479106330161355
+        },
+        "overlap": {
+          "total_s": 2.49,
+          "wet_s": 0.0,
+          "fraction": 0.0
+        },
+        "silence": {
+          "total_s": 21.6,
+          "wet_s": 0.62,
+          "fraction": 0.028703703703703703
+        },
+        "total_target": {
+          "total_s": 17.57,
+          "wet_s": 10.56,
+          "fraction": 0.6010244735344337
+        },
+        "changed_runs": 17,
+        "longest_ms": 2960,
+        "longest_correct_ms": 2750,
+        "first_hit_ms": [
+          1590,
+          790
+        ],
+        "wrong_whole_turns": [],
+        "onset": {
+          "wet_s": 0.21,
+          "total_s": 2.0
+        },
+        "handoff": {
+          "wet_s": 0.27,
+          "total_s": 2.0
+        },
+        "added_other_s": 0.0,
+        "added_overlap_s": 0.0,
+        "added_handoff_s": 0.0,
+        "added_silence_s": 0.0,
+        "added_onset_s": 0.0,
+        "wrong_segments_new": []
+      },
+      "candidate": {
+        "long": {
+          "total_s": 15.27,
+          "wet_s": 8.91,
+          "fraction": 0.5834970530451866
+        },
+        "other": {
+          "total_s": 48.34,
+          "wet_s": 2.04,
+          "fraction": 0.042201075713694663
+        },
+        "overlap": {
+          "total_s": 2.49,
+          "wet_s": 0.37,
+          "fraction": 0.14859437751004015
+        },
+        "silence": {
+          "total_s": 21.6,
+          "wet_s": 0.0,
+          "fraction": 0.0
+        },
+        "total_target": {
+          "total_s": 17.57,
+          "wet_s": 9.42,
+          "fraction": 0.5361411496869665
+        },
+        "changed_runs": 20,
+        "longest_ms": 2880,
+        "longest_correct_ms": 2880,
+        "first_hit_ms": [
+          1580,
+          590
+        ],
+        "wrong_whole_turns": [],
+        "onset": {
+          "wet_s": 0.41,
+          "total_s": 2.0
+        },
+        "handoff": {
+          "wet_s": 0.0,
+          "total_s": 2.0
+        },
+        "added_other_s": 2.04,
+        "added_overlap_s": 0.37,
+        "added_handoff_s": 0.0,
+        "added_silence_s": 0.0,
+        "added_onset_s": 0.2,
+        "wrong_segments_new": [
+          [
+            63.4,
+            63.56
+          ],
+          [
+            77.32,
+            77.64
+          ],
+          [
+            77.8,
+            78.64
+          ],
+          [
+            81.32,
+            81.48
+          ],
+          [
+            92.2,
+            92.36
+          ],
+          [
+            93.32,
+            93.48
+          ],
+          [
+            106.12,
+            106.2
+          ],
+          [
+            106.44,
+            106.6
+          ]
+        ]
+      },
+      "known_errors": [
+        {
+          "kind": "other",
+          "source_seconds": [
+            77.12,
+            77.2
+          ],
+          "scores_available": [
+            {
+              "end_source_s": 77.0,
+              "p": 0.8434625864028931
+            },
+            {
+              "end_source_s": 77.16,
+              "p": 0.8460375666618347
+            }
+          ],
+          "candidate_wet_s": 0.0
+        },
+        {
+          "kind": "other",
+          "source_seconds": [
+            129.76,
+            129.84
+          ],
+          "scores_available": [
+            {
+              "end_source_s": 129.64,
+              "p": 0.7872366309165955
+            },
+            {
+              "end_source_s": 129.8,
+              "p": 0.7601227760314941
+            }
+          ],
+          "candidate_wet_s": 0.0
+        }
+      ],
+      "cpu_chunk_cost_ms": {
+        "50": 82.29616703465581,
+        "95": 91.88693392788991,
+        "99": 101.57641553785649
+      },
+      "completion_lag_p95_ms": 91.88693392788991,
+      "no_recent_score_blocks": 8,
+      "eligible_blocks": 2248,
+      "onset_gain_pp": 10.0
+    }
+  }
+}
